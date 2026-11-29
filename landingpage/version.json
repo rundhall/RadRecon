@@ -26,12 +26,5 @@
     "latest_version": "1.1.8",
     "download_url": "https://radrecon.hu/downloads/RadRecon-x86_64-Installer.exe",
     "release_notes": ""
-  },
-  "linux": {
-    "latest_build": 18,
-    "min_build": 0,
-    "latest_version": "1.1.8",
-    "download_url": "https://radrecon.hu/downloads/RadRecon-linux-x64.tar.gz",
-    "release_notes": ""
   }
 }

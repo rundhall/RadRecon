@@ -1,18 +1,31 @@
 {
   "@@locale": "de",
   "appTitle": "RadRecon",
+  "@appTitle": {},
   "instrumentsTooltip": "Messgeräte",
+  "@instrumentsTooltip": {},
   "searchHint": "Suchen",
+  "@searchHint": {},
   "searchNoResults": "Keine passenden Ergebnisse",
+  "@searchNoResults": {},
   "alertThresholdsTooltip": "Alarmschwellen",
+  "@alertThresholdsTooltip": {},
   "noSurveysYet": "Noch keine Begehungen. Mit der Schaltfläche + starten.",
+  "@noSurveysYet": {},
   "newSurveyButton": "Neue Begehung",
+  "@newSurveyButton": {},
   "newSurveyDialogTitle": "Neue Begehung",
+  "@newSurveyDialogTitle": {},
   "surveyNameLabel": "Name",
+  "@surveyNameLabel": {},
   "surveyLocationLabel": "Ort (optional)",
+  "@surveyLocationLabel": {},
   "editSurveyDetailsTooltip": "Name und Ort bearbeiten",
+  "@editSurveyDetailsTooltip": {},
   "editSurveyDetailsTitle": "Begehungsdaten bearbeiten",
+  "@editSurveyDetailsTitle": {},
   "cancelButton": "Abbrechen",
+  "@cancelButton": {},
   "deletePointTooltip": "Messpunkt löschen",
   "@deletePointTooltip": {},
   "deletePointTitle": "Messpunkt löschen",
@@ -20,12 +33,25 @@
   "deletePointBody": "Diesen Messpunkt wirklich löschen? Die zugehörigen Quellzuordnungen und das Änderungsprotokoll werden ebenfalls gelöscht. Dies kann nicht rückgängig gemacht werden.",
   "@deletePointBody": {},
   "startButton": "Start",
+  "@startButton": {},
   "surveyDefaultTitle": "Begehung – {date}",
+  "@surveyDefaultTitle": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "noLocationPlaceholder": "—",
+  "@noLocationPlaceholder": {},
   "doseUnitSectionTitle": "Standardeinheit der Dosisleistung",
+  "@doseUnitSectionTitle": {},
   "doseUnitSectionHint": "Diese Einheiten sind für neue Messungen vorausgewählt. Bei der Erfassung kann aus einer Liste eine andere gewählt werden, ohne Tippen; die eingegebene Zahl wird beim Wechsel der Einheit automatisch umgerechnet. Auch die Alarmschwelle der Dosisleistung wird umgerechnet.",
+  "@doseUnitSectionHint": {},
   "unitsSectionTitle": "Einheiten",
+  "@unitsSectionTitle": {},
   "activityUnitLabel": "Standardeinheit der Aktivität",
+  "@activityUnitLabel": {},
   "decimalSeparatorLabel": "Dezimaltrennzeichen im Protokoll",
   "@decimalSeparatorLabel": {},
   "decimalSeparatorHint": "Zahlen im Protokoll (Word und PDF) verwenden dieses Zeichen. GPS-Koordinaten verwenden immer einen Punkt.",
@@ -37,124 +63,241 @@
   "decimalSeparatorDot": "Punkt (1.5)",
   "@decimalSeparatorDot": {},
   "distanceUnitLabel": "Standardeinheit der Entfernung",
+  "@distanceUnitLabel": {},
   "activityPlainLabel": "Aktivität",
+  "@activityPlainLabel": {},
   "measuredDoseRatePlainLabel": "Gemessene Dosisleistung",
+  "@measuredDoseRatePlainLabel": {},
   "distanceFromSourcePlainLabel": "Entfernung von der Quelle",
+  "@distanceFromSourcePlainLabel": {},
   "sourceDistancePlainLabel": "Entfernung vom Messpunkt",
+  "@sourceDistancePlainLabel": {},
   "activityAtManufacturePlainLabel": "Aktivität bei der Herstellung",
+  "@activityAtManufacturePlainLabel": {},
   "invalidDistancePlainError": "Eine gültige, positive Entfernung eingeben.",
+  "@invalidDistancePlainError": {},
   "invalidActivityPlainError": "Eine gültige Aktivität eingeben.",
+  "@invalidActivityPlainError": {},
   "invalidDoseRatePlainError": "Eine gültige Dosisleistung eingeben.",
+  "@invalidDoseRatePlainError": {},
   "distanceFromSourceShortLabel": "Entfernung von der Quelle",
+  "@distanceFromSourceShortLabel": {},
   "calculatedActivityResultLabel": "Berechnete Aktivität",
+  "@calculatedActivityResultLabel": {},
   "distanceIntervalPlainLabel": "Entfernungsintervall",
+  "@distanceIntervalPlainLabel": {},
   "modbusQuantityLabel": "Was das Register liefert",
+  "@modbusQuantityLabel": {},
   "modbusRegisterUnitLabel": "Einheit des Registers",
+  "@modbusRegisterUnitLabel": {},
   "modbusQuantityHelper": "Bei der Erfassung rechnet die App den Wert in die in den Einstellungen gewählte Standardeinheit um.",
+  "@modbusQuantityHelper": {},
   "autoLogTypeFromInstrument": "Die automatische Aufzeichnung erfasst die für das Messgerät eingestellte Größe.",
+  "@autoLogTypeFromInstrument": {},
   "nuclideIdSectionTitle": "Nuklididentifikation",
+  "@nuclideIdSectionTitle": {},
   "nuclideStatusNone": "Nicht angegeben",
+  "@nuclideStatusNone": {},
   "nuclideStatusIdentified": "Identifizierte(s) Nuklid(e)",
+  "@nuclideStatusIdentified": {},
   "nuclideStatusUnknown": "Unbekannt",
+  "@nuclideStatusUnknown": {},
   "nuclideStatusOther": "Anderes (nicht in der Liste)",
+  "@nuclideStatusOther": {},
   "nuclideStatusMixture": "Vermutlich mehrere Quellen (Gemisch)",
+  "@nuclideStatusMixture": {},
   "nuclideKnownListLabel": "Nuklide aus der Liste",
+  "@nuclideKnownListLabel": {},
   "nuclideCustomLabel": "Name eines anderen Nuklids",
+  "@nuclideCustomLabel": {},
   "nuclideAddButton": "Hinzufügen",
+  "@nuclideAddButton": {},
   "nuclideRequiredError": "Mindestens ein Nuklid eingeben oder „Unbekannt“ wählen.",
+  "@nuclideRequiredError": {},
   "csvHeaderNuclides": "Nuklididentifikation",
+  "@csvHeaderNuclides": {},
   "nuclideDoneButton": "Fertig",
+  "@nuclideDoneButton": {},
   "unshieldedActivityLabel": "Aktivität (ohne Abschirmung)",
+  "@unshieldedActivityLabel": {},
   "shieldingSectionTitle": "Abschirmung (optional)",
+  "@shieldingSectionTitle": {},
   "shieldingHint": "Befindet sich die Quelle hinter einer Abschirmung, Material und Dicke eingeben – die App schätzt dann auch die tatsächliche Aktivität der abgeschirmten Quelle.",
+  "@shieldingHint": {},
   "shieldingMaterialLabel": "Abschirmmaterial",
+  "@shieldingMaterialLabel": {},
   "shieldingNoneOption": "Keine Abschirmung",
+  "@shieldingNoneOption": {},
   "shieldingThicknessLabel": "Dicke der Abschirmung",
+  "@shieldingThicknessLabel": {},
   "shieldingThicknessError": "Eine positive Dicke eingeben",
+  "@shieldingThicknessError": {},
   "shieldedActivityLabel": "Geschätzte Aktivität der abgeschirmten Quelle",
+  "@shieldedActivityLabel": {},
   "shieldingDisclaimer": "Näherungsschätzung: Die Abschwächung wird mit Halbwertsschichten modelliert (jede Halbwertsschicht halbiert die Dosisleistung) und verwendet Richtwerte. Streustrahlung (Aufbaufaktor), Quellengeometrie und Spektrum sind vereinfacht, daher überschätzt das Ergebnis die Aktivität tendenziell. Für amtliche Protokolle anhand einer maßgeblichen Quelle prüfen.",
+  "@shieldingDisclaimer": {},
   "shieldingMaterialLead": "Blei",
+  "@shieldingMaterialLead": {},
   "shieldingMaterialSteel": "Stahl (Eisen)",
+  "@shieldingMaterialSteel": {},
   "shieldingMaterialConcrete": "Beton",
+  "@shieldingMaterialConcrete": {},
   "shieldingMaterialTungsten": "Wolfram",
+  "@shieldingMaterialTungsten": {},
   "shieldingMaterialAluminium": "Aluminium",
+  "@shieldingMaterialAluminium": {},
   "shieldingMaterialWater": "Wasser",
+  "@shieldingMaterialWater": {},
   "csvUnshieldedNote": "ohne Abschirmung",
+  "@csvUnshieldedNote": {},
   "csvShieldedSourceNote": "abgeschirmte Quelle",
+  "@csvShieldedSourceNote": {},
   "shieldingAddLayer": "Schicht hinzufügen",
+  "@shieldingAddLayer": {},
   "shieldingLayerLabel": "Schicht",
+  "@shieldingLayerLabel": {},
   "shieldingRemoveLayer": "Schicht entfernen",
+  "@shieldingRemoveLayer": {},
   "doseRateUnshieldedLabel": "Dosisleistung (ohne Abschirmung)",
+  "@doseRateUnshieldedLabel": {},
   "doseRateShieldedLabel": "Dosisleistung hinter der Abschirmung",
+  "@doseRateShieldedLabel": {},
   "calibrationSectionTitle": "Prüfung und Kalibrierung",
+  "@calibrationSectionTitle": {},
   "calibrationKindVerification": "Prüfung",
+  "@calibrationKindVerification": {},
   "calibrationKindCalibration": "Kalibrierung",
+  "@calibrationKindCalibration": {},
   "calibrationAddButton": "Eintrag hinzufügen",
+  "@calibrationAddButton": {},
   "calibrationDialogTitle": "Prüf-/Kalibriereintrag",
+  "@calibrationDialogTitle": {},
   "calibrationKindLabel": "Typ",
+  "@calibrationKindLabel": {},
   "calibrationPerformedOnLabel": "Durchführungsdatum",
+  "@calibrationPerformedOnLabel": {},
   "calibrationValidUntilLabel": "Gültig bis",
+  "@calibrationValidUntilLabel": {},
   "calibrationCertificateLabel": "Zertifikatsnummer",
+  "@calibrationCertificateLabel": {},
   "calibrationPerformedByLabel": "Durchgeführt von (Labor / Behörde)",
+  "@calibrationPerformedByLabel": {},
   "calibrationAttachFile": "Zertifikat anhängen",
+  "@calibrationAttachFile": {},
   "calibrationRemoveFile": "Anhang entfernen",
+  "@calibrationRemoveFile": {},
   "calibrationOpenFile": "Zertifikat öffnen / teilen",
+  "@calibrationOpenFile": {},
   "calibrationEmptyList": "Noch keine Einträge.",
+  "@calibrationEmptyList": {},
   "calibrationStatusValid": "Gültig",
+  "@calibrationStatusValid": {},
   "calibrationStatusSoon": "Läuft bald ab",
+  "@calibrationStatusSoon": {},
   "calibrationStatusExpired": "ABGELAUFEN",
+  "@calibrationStatusExpired": {},
   "calibrationStatusUnknown": "Keine Daten",
+  "@calibrationStatusUnknown": {},
   "calibrationExpiredWarning": "Achtung: Die Prüfung/Kalibrierung des gewählten Messgeräts ist abgelaufen. Gültig bis:",
+  "@calibrationExpiredWarning": {},
   "calibrationSoonWarning": "Achtung: Die Prüfung/Kalibrierung des gewählten Messgeräts läuft bald ab. Gültig bis:",
+  "@calibrationSoonWarning": {},
   "calibrationUnknownWarning": "Für das gewählte Messgerät liegen keine Prüf-/Kalibrierdaten vor.",
+  "@calibrationUnknownWarning": {},
   "calibrationSaveAnywayTitle": "Abgelaufene Prüfung/Kalibrierung",
+  "@calibrationSaveAnywayTitle": {},
   "calibrationSaveAnywayBody": "Die Messung wurde mit einem Messgerät durchgeführt, dessen Prüfung/Kalibrierung abgelaufen ist; das Protokoll kennzeichnet dies. Trotzdem speichern?",
+  "@calibrationSaveAnywayBody": {},
   "calibrationSaveAnywayConfirm": "Trotzdem speichern",
+  "@calibrationSaveAnywayConfirm": {},
   "calibrationValidUntilBeforeError": "Die Gültigkeit darf nicht vor dem Durchführungsdatum liegen",
+  "@calibrationValidUntilBeforeError": {},
   "csvHeaderInstrumentCalibration": "Prüfung/Kalibrierung des Messgeräts",
+  "@csvHeaderInstrumentCalibration": {},
   "personPhoneLabel": "Telefonnummer",
+  "@personPhoneLabel": {},
   "personEmailLabel": "E-Mail-Adresse",
+  "@personEmailLabel": {},
   "personAddEmail": "E-Mail-Adresse hinzufügen",
+  "@personAddEmail": {},
   "personRemoveEmail": "E-Mail entfernen",
+  "@personRemoveEmail": {},
   "personEmailInvalidError": "Ungültige E-Mail-Adresse",
+  "@personEmailInvalidError": {},
   "personCertificatesTitle": "Zertifikate",
+  "@personCertificatesTitle": {},
   "personCertificateAdd": "Zertifikat hinzufügen",
+  "@personCertificateAdd": {},
   "personCertificateDialogTitle": "Zertifikat",
+  "@personCertificateDialogTitle": {},
   "personCertificateNameLabel": "Bezeichnung (z. B. Strahlenschutzprüfung)",
+  "@personCertificateNameLabel": {},
   "personCertificateNumberLabel": "Zertifikatsnummer",
+  "@personCertificateNumberLabel": {},
   "personCertificateIssuerLabel": "Aussteller",
+  "@personCertificateIssuerLabel": {},
   "personCertificateIssuedLabel": "Ausstellungsdatum",
+  "@personCertificateIssuedLabel": {},
   "personCertificateNameRequired": "Die Bezeichnung des Zertifikats eingeben",
+  "@personCertificateNameRequired": {},
   "personCertificateValidBeforeError": "Die Gültigkeit darf nicht vor dem Ausstellungsdatum liegen",
+  "@personCertificateValidBeforeError": {},
   "personCertificatesEmpty": "Noch keine Zertifikate.",
+  "@personCertificatesEmpty": {},
   "sourceCertificateTitle": "Quellenzertifikat",
+  "@sourceCertificateTitle": {},
   "sourceCertificateAttach": "Zertifikat anhängen",
+  "@sourceCertificateAttach": {},
   "sourceCertificateEmpty": "Kein Zertifikat angehängt.",
+  "@sourceCertificateEmpty": {},
   "companyDocumentsTooltip": "Firmendokumente und Genehmigungen",
+  "@companyDocumentsTooltip": {},
   "companyDocumentNew": "Neues Dokument",
+  "@companyDocumentNew": {},
   "companyDocumentEdit": "Dokument bearbeiten",
+  "@companyDocumentEdit": {},
   "companyDocumentTitleLabel": "Name des Dokuments",
+  "@companyDocumentTitleLabel": {},
   "companyDocumentIdentifierLabel": "Kennung (Aktenzeichen / Genehmigungsnummer)",
+  "@companyDocumentIdentifierLabel": {},
   "companyDocumentIssuerLabel": "Aussteller / Behörde",
+  "@companyDocumentIssuerLabel": {},
   "companyDocumentIssuedLabel": "Ausstellungs-/Inkrafttretensdatum",
+  "@companyDocumentIssuedLabel": {},
   "companyDocumentValidUntilLabel": "Gültig / Überprüfung fällig bis",
+  "@companyDocumentValidUntilLabel": {},
   "companyDocumentFilesTitle": "Angehängte Dateien",
+  "@companyDocumentFilesTitle": {},
   "companyDocumentAttach": "Datei anhängen",
+  "@companyDocumentAttach": {},
   "companyDocumentsEmpty": "Noch keine Dokumente.",
+  "@companyDocumentsEmpty": {},
   "companyDocumentDeleteTitle": "Dokument löschen",
+  "@companyDocumentDeleteTitle": {},
   "companyDocumentDeleteConfirm": "Dieses Dokument löschen?",
+  "@companyDocumentDeleteConfirm": {},
   "companyDocSuggestionsLabel": "Häufige Dokumente",
+  "@companyDocSuggestionsLabel": {},
   "companyDocSuggestRadiationPolicy": "Strahlenschutzordnung des Arbeitsplatzes",
+  "@companyDocSuggestRadiationPolicy": {},
   "companyDocSuggestRadiationDescription": "Strahlenschutzbeschreibung",
+  "@companyDocSuggestRadiationDescription": {},
   "companyDocSuggestPhysicalProtection": "Plan für den physischen Schutz",
+  "@companyDocSuggestPhysicalProtection": {},
   "companyDocSuggestEmergencyPlan": "Notfallplan",
+  "@companyDocSuggestEmergencyPlan": {},
   "companyDocSuggestOfficialLicense": "Behördliche Genehmigung",
   "@companyDocSuggestOfficialLicense": {},
   "nuclideEditButton": "Nuklide bearbeiten",
+  "@nuclideEditButton": {},
   "languageSectionTitle": "Sprache",
+  "@languageSectionTitle": {},
   "languageSystemOption": "Sprache des Telefons",
+  "@languageSystemOption": {},
   "settingsTitle": "Einstellungen",
+  "@settingsTitle": {},
   "appearanceSectionTitle": "Darstellung",
+  "@appearanceSectionTitle": {},
   "autoLogChartPointsLabel": "Automatische Messung: Diagrammpunkte",
   "@autoLogChartPointsLabel": {},
   "autoLogChartPointsHint": "Das Diagramm zeigt höchstens so viele der letzten Messwerte.",
@@ -166,111 +309,341 @@
   "autoLogChartResetTooltip": "Diagramm neu starten",
   "@autoLogChartResetTooltip": {},
   "themeLight": "Hell",
+  "@themeLight": {},
   "themeDark": "Dunkel",
+  "@themeDark": {},
   "themeSystem": "System",
+  "@themeSystem": {},
   "alertThresholdExplanation": "Erreicht oder überschreitet eine erfasste Messung die hier eingestellte Schwelle, warnt die App (Ton + Pop-up). Leer lassen für keinen Alarm bei diesem Typ.",
+  "@alertThresholdExplanation": {},
   "noThresholdSetHint": "Keine Schwelle festgelegt",
+  "@noThresholdSetHint": {},
   "saveButton": "Speichern",
+  "@saveButton": {},
   "settingsSavedMessage": "Einstellungen gespeichert.",
+  "@settingsSavedMessage": {},
   "measurementTypeDoseRate": "Dosisleistung",
+  "@measurementTypeDoseRate": {},
   "measurementTypeSurfaceContamination": "Oberflächenkontamination",
+  "@measurementTypeSurfaceContamination": {},
   "measurementTypeCps": "Zählrate (cps)",
+  "@measurementTypeCps": {},
   "measurementTypeNeutronCps": "Neutronenzählrate (cps)",
+  "@measurementTypeNeutronCps": {},
   "measurementTypeSample": "Probenahme",
+  "@measurementTypeSample": {},
   "instrumentDeleteTitle": "Messgerät löschen",
+  "@instrumentDeleteTitle": {},
   "instrumentDeleteConfirm": "„{name}“ löschen? Frühere Messungen, die damit verknüpft sind, bleiben erhalten – nur der Verweis auf das Messgerät wird entfernt.",
+  "@instrumentDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "deleteButton": "Löschen",
+  "@deleteButton": {},
   "noInstrumentsYet": "Noch keine Messgeräte. Mit der Schaltfläche + hinzufügen.",
+  "@noInstrumentsYet": {},
   "noCalibrationData": "Keine Kalibrierdaten",
+  "@noCalibrationData": {},
   "nextCalibrationOn": "Nächste Kalibrierung: {date}",
+  "@nextCalibrationOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "noSerialNumber": "keine Seriennummer",
+  "@noSerialNumber": {},
   "newInstrumentButton": "Neues Messgerät",
+  "@newInstrumentButton": {},
   "editInstrumentTitle": "Messgerät bearbeiten",
+  "@editInstrumentTitle": {},
   "lastCalibrationLabel": "Datum der letzten Kalibrierung",
   "@lastCalibrationLabel": {},
   "instrumentNameLabel": "Name / Typ des Messgeräts",
+  "@instrumentNameLabel": {},
   "requiredFieldError": "Pflichtfeld",
+  "@requiredFieldError": {},
   "serialNumberLabel": "Seriennummer",
+  "@serialNumberLabel": {},
   "nextCalibrationLabel": "Datum der nächsten Kalibrierung",
+  "@nextCalibrationLabel": {},
   "notSetLabel": "Nicht festgelegt",
+  "@notSetLabel": {},
   "calibrationFactorLabel": "Kalibrierfaktor",
+  "@calibrationFactorLabel": {},
   "modbusConnectedLabel": "Über WLAN per Modbus/TCP erreichbar",
+  "@modbusConnectedLabel": {},
   "modbusHostLabel": "IP-Adresse / Host",
+  "@modbusHostLabel": {},
   "modbusPortLabel": "Port (z. B. 502)",
+  "@modbusPortLabel": {},
   "modbusUnitIdLabel": "Modbus-Unit-ID (Slave-Adresse)",
+  "@modbusUnitIdLabel": {},
   "modbusRegisterAddressLabel": "Registeradresse (z. B. 294)",
+  "@modbusRegisterAddressLabel": {},
   "modbusRegisterAddressHelper": "Start-Holding-Register des Messwerts (float32)",
+  "@modbusRegisterAddressHelper": {},
   "modbusGpsEnabledLabel": "GPS-Position über Modbus lesen",
+  "@modbusGpsEnabledLabel": {},
   "modbusGpsLatAddressLabel": "Breitengrad-Register (float32, Standard 426)",
+  "@modbusGpsLatAddressLabel": {},
   "modbusGpsLonAddressLabel": "Längengrad-Register (float32, Standard 428)",
+  "@modbusGpsLonAddressLabel": {},
   "pickPositionTitle": "Position wählen",
+  "@pickPositionTitle": {},
   "confirmPositionButton": "Position bestätigen",
+  "@confirmPositionButton": {},
   "isotopeCalculatorTitle": "Isotopenrechner",
+  "@isotopeCalculatorTitle": {},
   "gammaConstantsDisclaimer": "Die Γ-Konstanten dienen nur als Orientierung. Für ein amtliches Protokoll vor der Dokumentation des Ergebnisses anhand einer maßgeblichen Quelle prüfen.",
+  "@gammaConstantsDisclaimer": {},
   "isotopeLabel": "Isotop",
+  "@isotopeLabel": {},
   "modeDoseFromActivity": "Aktivität zu\nDosisleistung",
+  "@modeDoseFromActivity": {},
   "modeActivityFromDose": "Dosisleistung zu\nAktivität",
+  "@modeActivityFromDose": {},
   "distanceFromSourceLabel": "Entfernung von der Quelle (m)",
+  "@distanceFromSourceLabel": {},
   "activityLabel": "Aktivität (MBq)",
+  "@activityLabel": {},
   "measuredDoseRateLabel": "Gemessene Dosisleistung (µSv/h)",
+  "@measuredDoseRateLabel": {},
   "calculateButton": "Berechnen",
+  "@calculateButton": {},
   "invalidDistanceError": "Eine gültige, positive Entfernung (m) eingeben.",
+  "@invalidDistanceError": {},
   "invalidActivityError": "Eine gültige Aktivität (MBq) eingeben.",
+  "@invalidActivityError": {},
   "invalidDoseRateError": "Eine gültige Dosisleistung (µSv/h) eingeben.",
+  "@invalidDoseRateError": {},
   "calculationErrorMessage": "Berechnungsfehler: {error}",
+  "@calculationErrorMessage": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "calculatedDoseRateResult": "Berechnete Dosisleistung: {uSvH} µSv/h\n({nSvH} nSv/h)",
+  "@calculatedDoseRateResult": {
+    "placeholders": {
+      "uSvH": {
+        "type": "String"
+      },
+      "nSvH": {
+        "type": "String"
+      }
+    }
+  },
   "calculatedActivityResult": "Berechnete Aktivität: {mbq} MBq\n({gbq} GBq)",
+  "@calculatedActivityResult": {
+    "placeholders": {
+      "mbq": {
+        "type": "String"
+      },
+      "gbq": {
+        "type": "String"
+      }
+    }
+  },
   "distanceToolTitle": "Entfernungsmessung",
+  "@distanceToolTitle": {},
   "locationServiceDisabledError": "Die Ortungsdienste sind ausgeschaltet.",
+  "@locationServiceDisabledError": {},
   "locationPermissionDeniedError": "Standortberechtigung verweigert.",
+  "@locationPermissionDeniedError": {},
   "gpsErrorMessage": "GPS-Fehler: {error}",
+  "@gpsErrorMessage": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "selectTargetFirstError": "Zuerst den Zielpunkt wählen.",
+  "@selectTargetFirstError": {},
   "noGpsPositionError": "Keine GPS-Position. Aktualisieren oder einen Startpunkt wählen.",
+  "@noGpsPositionError": {},
   "selectStartPointError": "Einen Startpunkt wählen.",
+  "@selectStartPointError": {},
   "selectTargetPointError": "Den Zielpunkt wählen.",
+  "@selectTargetPointError": {},
   "startFromCurrentPositionLabel": "Start: meine aktuelle Position",
+  "@startFromCurrentPositionLabel": {},
   "noPositionFetchedYet": "Noch nicht abgerufen",
+  "@noPositionFetchedYet": {},
   "refreshGpsButton": "GPS aktualisieren",
+  "@refreshGpsButton": {},
   "startPointLabel": "Startpunkt",
+  "@startPointLabel": {},
   "targetPointLabel": "Zielpunkt",
+  "@targetPointLabel": {},
   "liveTrackingLabel": "Live-Verfolgung",
+  "@liveTrackingLabel": {},
   "liveTrackingSubtitle": "Aktualisiert Entfernung und Peilung laufend beim Gehen.",
+  "@liveTrackingSubtitle": {},
   "calculateDistanceButton": "Berechnen",
+  "@calculateDistanceButton": {},
   "liveTrackingRunningHint": "Live-Verfolgung läuft – in Pfeilrichtung gehen.",
+  "@liveTrackingRunningHint": {},
   "sourceSearchTitle": "Quellensuche",
+  "@sourceSearchTitle": {},
   "measurementTypeLabel": "Messtyp",
+  "@measurementTypeLabel": {},
   "pointsRecordedForType": "{count, plural, one{{count} Punkt erfasst} other{{count} Punkte erfasst}} für diesen Typ in dieser Begehung.",
+  "@pointsRecordedForType": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "lowConfidenceWarning": "Wenige Punkte (< 4) – die Schätzung ist unzuverlässig; weitere Messungen an verschiedenen Stellen im Suchgebiet durchführen.",
+  "@lowConfidenceWarning": {},
   "gradientEstimateLabel": "Geschätzter Gradient: {value} {unit}/m",
+  "@gradientEstimateLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "directionEstimateHint": "Der Messwert steigt voraussichtlich in dieser Richtung.",
+  "@directionEstimateHint": {},
   "sourceSearchDisclaimer": "Die vorgeschlagene Richtung beruht auf einer einfachen linearen Gradientenschätzung aus den bisher in dieser Begehung erfassten Punkten. Bei verrauschten Felddaten, wenigen Punkten oder wenn die tatsächliche Quelle im Verhältnis zur Größe des Messgebiets weit entfernt ist, kann sie ungenau sein. Nur als Orientierung – sie ersetzt nicht die fachliche Beurteilung.",
+  "@sourceSearchDisclaimer": {},
   "newMeasurementButton": "Neue Messung",
+  "@newMeasurementButton": {},
   "mapTitle": "Karte",
+  "@mapTitle": {},
   "noPointsRecordedYet": "Noch keine Messpunkte erfasst.",
+  "@noPointsRecordedYet": {},
   "saveScreenshotTooltip": "Screenshot für das Protokoll speichern",
+  "@saveScreenshotTooltip": {},
   "screenshotSavedMessage": "Karte gespeichert – sie wird beim Export des Protokolls angehängt.",
+  "@screenshotSavedMessage": {},
   "screenshotErrorMessage": "Screenshot-Fehler: {error}",
+  "@screenshotErrorMessage": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "valueLabel": "Wert: {value} {unit}",
+  "@valueLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "distanceFromSourceValue": "Entfernung von der Quelle: {value} m",
+  "@distanceFromSourceValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "timestampLabel": "Zeit: {value}",
+  "@timestampLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "sourcePositionLabel": "Quellenposition",
+  "@sourcePositionLabel": {},
   "editButton": "Bearbeiten",
+  "@editButton": {},
   "closeSurveyTitle": "Begehung abschließen",
+  "@closeSurveyTitle": {},
   "closeSurveyConfirm": "Nach dem Abschluss zeigt das Protokoll das heutige Datum als Endzeit. Die Punkte werden dadurch nicht gesperrt – sie können später noch bearbeitet werden.",
+  "@closeSurveyConfirm": {},
   "closeSurveyButton": "Abschließen",
+  "@closeSurveyButton": {},
   "surveyClosedMessage": "Begehung abgeschlossen.",
+  "@surveyClosedMessage": {},
   "listScreenshotSavedMessage": "Listen-Screenshot gespeichert – er wird beim Export des Protokolls angehängt.",
+  "@listScreenshotSavedMessage": {},
   "exportErrorMessage": "Exportfehler: {error}",
+  "@exportErrorMessage": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "importErrorMessage": "Importfehler: {error}",
+  "@importErrorMessage": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "protocolShareSubject": "Protokoll – {title}",
+  "@protocolShareSubject": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "dataExportSubject": "Messpunkte (Daten) – {title}",
+  "@dataExportSubject": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "csvExportSubject": "Messpunkte (CSV) – {title}",
+  "@csvExportSubject": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "importDoneTitle": "Import abgeschlossen",
+  "@importDoneTitle": {},
   "importedPointsMessage": "{points} Punkte importiert.\n{instruments} neue Messgeräte angelegt.\n{sources} neue Strahlenquellen angelegt.",
+  "@importedPointsMessage": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "instruments": {
+        "type": "int"
+      },
+      "sources": {
+        "type": "int"
+      }
+    }
+  },
   "okButton": "OK",
+  "@okButton": {},
   "toolsTooltip": "Werkzeuge",
+  "@toolsTooltip": {},
   "autoLogMenuItem": "Automatische Aufzeichnung",
+  "@autoLogMenuItem": {},
   "captureListScreenshotMenuItem": "Listen-Screenshot speichern",
+  "@captureListScreenshotMenuItem": {},
   "protocolFormatTitle": "Protokollformat",
   "@protocolFormatTitle": {},
   "protocolFormatWord": "Word (.docx)",
@@ -355,29 +728,80 @@
   "dosimeterDeleteMessage": "Diesen Dosimetereintrag löschen?",
   "@dosimeterDeleteMessage": {},
   "exportProtocolMenuItem": "Protokoll exportieren",
+  "@exportProtocolMenuItem": {},
   "exportJsonMenuItem": "Punkte exportieren (Daten, ZIP)",
+  "@exportJsonMenuItem": {},
   "exportCsvMenuItem": "Punkte exportieren (Tabelle, CSV)",
+  "@exportCsvMenuItem": {},
   "importJsonMenuItem": "Punkte importieren (ZIP / JSON)",
+  "@importJsonMenuItem": {},
   "newPointButton": "Neuer Punkt",
+  "@newPointButton": {},
   "sampleTakenListLabel": "Probenahme · {date}",
+  "@sampleTakenListLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "unknownModbusError": "Unbekannter Modbus-Fehler.",
+  "@unknownModbusError": {},
   "noValidPositionError": "Keine gültige Position angegeben.",
+  "@noValidPositionError": {},
   "thresholdExceededTitle": "Alarmschwelle überschritten",
+  "@thresholdExceededTitle": {},
   "thresholdExceededMessage": "Der Messwert ({value} {unit}) erreicht oder überschreitet die für {type} eingestellte Schwelle ({threshold} {unit}).",
+  "@thresholdExceededMessage": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      },
+      "threshold": {
+        "type": "String"
+      }
+    }
+  },
   "newPointTitle": "Neuer Messpunkt",
+  "@newPointTitle": {},
   "editPointTitle": "Punkt bearbeiten",
+  "@editPointTitle": {},
   "locationLabelFieldLabel": "Ortsname",
+  "@locationLabelFieldLabel": {},
   "measuredValueLabel": "Messwert",
+  "@measuredValueLabel": {},
   "numberRequiredError": "Eine Zahl eingeben",
+  "@numberRequiredError": {},
   "unitLabel": "Einheit",
+  "@unitLabel": {},
   "instrumentLabel": "Messgerät",
+  "@instrumentLabel": {},
   "addInstrumentTooltip": "Neues Messgerät hinzufügen",
+  "@addInstrumentTooltip": {},
   "queryingLabel": "Abfrage läuft...",
+  "@queryingLabel": {},
   "modbusQueryButton": "Modbus-Abfrage ({name})",
+  "@modbusQueryButton": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "sourcePositionSwitchLabel": "Dies ist die Quellenposition (Maximalwert)",
+  "@sourcePositionSwitchLabel": {},
   "sampleTakenSwitchLabel": "Hier wurde eine physische Probe genommen",
+  "@sampleTakenSwitchLabel": {},
   "sampleContainerLabel": "Behälter-ID",
+  "@sampleContainerLabel": {},
   "sampleAmountLabel": "Menge",
+  "@sampleAmountLabel": {},
   "sampleUnitLabel": "Einheit",
   "@sampleUnitLabel": {},
   "sampleUnitOther": "Sonstige",
@@ -387,123 +811,316 @@
   "sampleAmountInvalid": "Bitte eine Zahl eingeben (z. B. 2,5 oder 2.5)",
   "@sampleAmountInvalid": {},
   "sampleMethodLabel": "Probenahmeverfahren",
+  "@sampleMethodLabel": {},
   "notesLabel": "Notizen",
+  "@notesLabel": {},
   "takePhotoLabel": "Foto aufnehmen",
+  "@takePhotoLabel": {},
   "retakePhotoLabel": "Foto ersetzen",
+  "@retakePhotoLabel": {},
   "chooseFromGalleryLabel": "Aus der Galerie wählen",
+  "@chooseFromGalleryLabel": {},
   "positionLabel": "Position",
+  "@positionLabel": {},
   "latitudeLabel": "Breitengrad",
+  "@latitudeLabel": {},
   "longitudeLabel": "Längengrad",
+  "@longitudeLabel": {},
   "invalidValueError": "Ungültig",
+  "@invalidValueError": {},
   "liveGpsButton": "Live-GPS",
+  "@liveGpsButton": {},
   "onMapButton": "Auf der Karte",
+  "@onMapButton": {},
   "autoLogDisclaimer": "Die Aufzeichnung läuft nur, solange dieser Bildschirm geöffnet ist. Sperrt das Telefon oder wechselt man die App, pausiert die Messung – nach der Rückkehr muss sie neu gestartet werden.",
+  "@autoLogDisclaimer": {},
   "noModbusInstrumentMessage": "Es ist kein über Modbus/TCP erreichbares Messgerät eingerichtet. In der Messgeräteliste eines hinzufügen (Schalter WLAN Modbus/TCP an, IP, Unit-ID und Registeradresse ausgefüllt).",
+  "@noModbusInstrumentMessage": {},
   "triggerModeTime": "Zeitbasiert",
+  "@triggerModeTime": {},
   "triggerModeDistance": "Entfernungsbasiert",
+  "@triggerModeDistance": {},
   "intervalSecondsLabel": "Intervall (Sekunden)",
+  "@intervalSecondsLabel": {},
   "distanceIntervalLabel": "Entfernungsintervall (Meter)",
+  "@distanceIntervalLabel": {},
   "connectingLabel": "Verbindung wird hergestellt...",
+  "@connectingLabel": {},
   "stopButton": "Stopp",
+  "@stopButton": {},
   "loggingRunningLabel": "Aufzeichnung läuft...",
+  "@loggingRunningLabel": {},
   "loggingStoppedLabel": "Aufzeichnung gestoppt",
+  "@loggingStoppedLabel": {},
   "capturedPointsLabel": "Erfasste Punkte: {count}",
+  "@capturedPointsLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "lastValueLabel": "Letzter Wert: {value} {unit}",
+  "@lastValueLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "failedReadingsLabel": "Fehlgeschlagene Messwerte: {count}",
+  "@failedReadingsLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "lastErrorSuffix": " (letzter Fehler: {error})",
+  "@lastErrorSuffix": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "intervalMinError": "Das Intervall muss mindestens 1 Sekunde betragen.",
+  "@intervalMinError": {},
   "distanceMinError": "Die Entfernung muss mindestens 1 Meter betragen.",
+  "@distanceMinError": {},
   "modbusConnectErrorMessage": "Modbus-Verbindungsfehler: {error}",
+  "@modbusConnectErrorMessage": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "csvHeaderSerialNumber": "Nr.",
+  "@csvHeaderSerialNumber": {},
   "csvHeaderLocation": "Ort",
+  "@csvHeaderLocation": {},
   "csvHeaderType": "Typ",
+  "@csvHeaderType": {},
   "csvHeaderValue": "Wert",
+  "@csvHeaderValue": {},
   "csvHeaderUnit": "Einheit",
+  "@csvHeaderUnit": {},
   "csvHeaderDistanceFromSource": "Entfernung von der Quelle",
+  "@csvHeaderDistanceFromSource": {},
   "csvHeaderInstrument": "Messgerät",
+  "@csvHeaderInstrument": {},
   "csvHeaderGpsLatitude": "GPS-Breitengrad",
+  "@csvHeaderGpsLatitude": {},
   "csvHeaderGpsLongitude": "GPS-Längengrad",
+  "@csvHeaderGpsLongitude": {},
   "csvHeaderGpsAccuracy": "GPS-Genauigkeit",
+  "@csvHeaderGpsAccuracy": {},
   "csvHeaderTimestamp": "Zeitstempel",
+  "@csvHeaderTimestamp": {},
   "csvHeaderSample": "Probenahme",
+  "@csvHeaderSample": {},
   "csvHeaderNotes": "Notizen",
+  "@csvHeaderNotes": {},
   "csvHeaderEstimatedActivity": "Geschätzte Aktivität (aus der Messung)",
+  "@csvHeaderEstimatedActivity": {},
   "csvHeaderAttachedSources": "Zugeordnete Quelle(n)",
+  "@csvHeaderAttachedSources": {},
   "csvHeaderCalculatedDoseRate": "Berechnete Dosisleistung",
+  "@csvHeaderCalculatedDoseRate": {},
   "csvHeaderDoseRateDifference": "Differenz",
+  "@csvHeaderDoseRateDifference": {},
   "csvYes": "ja",
+  "@csvYes": {},
   "csvNo": "nein",
+  "@csvNo": {},
   "importUnknownTypeWarning": "Unbekannter Messtyp bei einem Punkt übersprungen.",
+  "@importUnknownTypeWarning": {},
   "importMissingGpsWarning": "Ein Punkt wurde wegen fehlender GPS-Koordinate übersprungen.",
+  "@importMissingGpsWarning": {},
   "manageSourcesLabel": "Radioaktive Quelle(n) verwalten",
+  "@manageSourcesLabel": {},
   "sourcesCountLabel": "{count} Quelle(n)",
+  "@sourcesCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "radiationSourcesTitle": "Quellen",
+  "@radiationSourcesTitle": {},
   "newSourceButton": "Quelle hinzufügen",
+  "@newSourceButton": {},
   "newSourceTitle": "Neue Quelle",
+  "@newSourceTitle": {},
   "editSourceTitle": "Quelle bearbeiten",
+  "@editSourceTitle": {},
   "noSourcesRecordedYet": "Diesem Punkt sind noch keine Quellen zugeordnet.",
+  "@noSourcesRecordedYet": {},
   "sourcesTooltip": "Quellen",
+  "@sourcesTooltip": {},
   "pointSourcesTitle": "Quelle(n) an diesem Punkt",
+  "@pointSourcesTitle": {},
   "attachSourceButton": "Quelle zuordnen",
+  "@attachSourceButton": {},
   "pickSourceTitle": "Quelle wählen",
+  "@pickSourceTitle": {},
   "noSourcesToAttach": "Noch keine Quellen verfügbar – zuerst in der Quellenliste des Hauptbildschirms eine hinzufügen.",
+  "@noSourcesToAttach": {},
   "noSourcesYet": "Noch keine Quellen hinzugefügt. Mit der Schaltfläche + hinzufügen.",
+  "@noSourcesYet": {},
   "enterDistanceDialogTitle": "Entfernung eingeben",
+  "@enterDistanceDialogTitle": {},
   "detachSourceConfirmTitle": "Quelle lösen",
+  "@detachSourceConfirmTitle": {},
   "detachSourceConfirmMessage": "Quelle „{identifier}“ von diesem Punkt lösen? Die Quelle bleibt im Register – nur diese Verknüpfung wird entfernt.",
+  "@detachSourceConfirmMessage": {
+    "placeholders": {
+      "identifier": {
+        "type": "String"
+      }
+    }
+  },
   "detachButton": "Lösen",
+  "@detachButton": {},
   "totalCalculatedDoseRateLabel": "Berechnete Gesamtdosisleistung (alle Quellen)",
+  "@totalCalculatedDoseRateLabel": {},
   "sourcesUnknownNuclideSkippedNote": "{count} Quelle(n) haben ein unbekanntes Nuklid und sind in der Summe nicht enthalten.",
+  "@sourcesUnknownNuclideSkippedNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "sourceIdentifierLabel": "Eindeutige Kennung",
+  "@sourceIdentifierLabel": {},
   "nuclideLabel": "Nuklid",
+  "@nuclideLabel": {},
   "customNuclideOption": "Anderes (manuelle Eingabe)",
+  "@customNuclideOption": {},
   "customNuclideNameLabel": "Nuklidname",
+  "@customNuclideNameLabel": {},
   "activityAtManufactureLabel": "Aktivität bei der Herstellung (MBq)",
+  "@activityAtManufactureLabel": {},
   "activityErrorPercentLabel": "Aktivitätsunsicherheit (±%)",
+  "@activityErrorPercentLabel": {},
   "manufactureDateLabel": "Herstellungsdatum",
+  "@manufactureDateLabel": {},
   "serviceLifeExpiryDateLabel": "Ablauf der Nutzungsdauer",
+  "@serviceLifeExpiryDateLabel": {},
   "nextInspectionDateLabel": "Nächster Prüftermin",
+  "@nextInspectionDateLabel": {},
   "sourceDistanceLabel": "Entfernung vom Messpunkt (m)",
+  "@sourceDistanceLabel": {},
   "asOfDateLabel": "Stichtag der Aktivität",
+  "@asOfDateLabel": {},
   "currentActivityResultLabel": "Aktuelle Aktivität",
+  "@currentActivityResultLabel": {},
   "calculatedDoseRateResultLabel": "Berechnete Dosisleistung",
+  "@calculatedDoseRateResultLabel": {},
   "measuredDoseRateResultLabel": "Gemessene Dosisleistung (am Punkt)",
+  "@measuredDoseRateResultLabel": {},
   "doseRateDifferenceResultLabel": "Differenz (gemessen − berechnet)",
+  "@doseRateDifferenceResultLabel": {},
   "unknownNuclideDecayWarning": "Unbekanntes Nuklid: Halbwertszeit und Gammakonstante sind nicht gespeichert, daher können aktuelle Aktivität und berechnete Dosisleistung nicht bestimmt werden. Die Quellendaten können trotzdem gespeichert werden, der Vergleich entfällt.",
+  "@unknownNuclideDecayWarning": {},
   "noMeasuredValueForComparisonNote": "Für diesen Punkt ist kein Messwert erfasst – ein Vergleich ist nicht möglich.",
+  "@noMeasuredValueForComparisonNote": {},
   "unrecognizedUnitForComparisonNote": "Die Messeinheit ({unit}) kann nicht automatisch umgerechnet werden – ein Vergleich ist nicht möglich.",
+  "@unrecognizedUnitForComparisonNote": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
   "sourceExpiredWarning": "Die Nutzungsdauer der Quelle ist abgelaufen.",
+  "@sourceExpiredWarning": {},
   "deleteSourceConfirmTitle": "Quelle löschen",
+  "@deleteSourceConfirmTitle": {},
   "deleteSourceConfirmMessage": "Die Quelle „{identifier}“ aus dem Register löschen? Sie wird dadurch auch von allen Punkten entfernt, denen sie zugeordnet ist. Das kann nicht rückgängig gemacht werden.",
+  "@deleteSourceConfirmMessage": {
+    "placeholders": {
+      "identifier": {
+        "type": "String"
+      }
+    }
+  },
   "sourceCalculationDisclaimer": "Die berechneten Werte dienen nur als Orientierung und beruhen auf Standard-Gammakonstanten und Halbwertszeiten. Für amtliche Unterlagen anhand einer maßgeblichen Quelle prüfen.",
+  "@sourceCalculationDisclaimer": {},
   "estimatedActivityFromMeasurementLabel": "Geschätzte Aktivität (aus dem Messwert)",
+  "@estimatedActivityFromMeasurementLabel": {},
   "personsTooltip": "Personen",
+  "@personsTooltip": {},
   "personsTitle": "Personen",
+  "@personsTitle": {},
   "newPersonButton": "Person hinzufügen",
+  "@newPersonButton": {},
   "newPersonTitle": "Neue Person",
+  "@newPersonTitle": {},
   "editPersonTitle": "Person bearbeiten",
+  "@editPersonTitle": {},
   "noPersonsYet": "Noch keine Personen hinzugefügt. Mit der Schaltfläche + hinzufügen.",
+  "@noPersonsYet": {},
   "personNameLabel": "Name",
+  "@personNameLabel": {},
   "medicalExamExpiryDateLabel": "Ablauf der ärztlichen Untersuchung",
+  "@medicalExamExpiryDateLabel": {},
   "trainingExpiryDateLabel": "Ablauf der Unterweisung",
+  "@trainingExpiryDateLabel": {},
   "deletePersonConfirmTitle": "Person löschen",
+  "@deletePersonConfirmTitle": {},
   "deletePersonConfirmMessage": "„{name}“ aus dem Register löschen? Die Person wird dadurch auch aus allen Begehungen entfernt, denen sie zugeordnet ist. Das kann nicht rückgängig gemacht werden.",
+  "@deletePersonConfirmMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "sessionPersonsTitle": "Personal dieser Begehung",
+  "@sessionPersonsTitle": {},
   "noPersonsAttachedYet": "Dieser Begehung sind noch keine Personen zugeordnet.",
+  "@noPersonsAttachedYet": {},
   "attachPersonButton": "Person zuordnen",
+  "@attachPersonButton": {},
   "pickPersonTitle": "Person wählen",
+  "@pickPersonTitle": {},
   "noPersonsToAttach": "Noch keine Person zum Hinzufügen verfügbar – zuerst in der Personenliste des Hauptbildschirms eine anlegen.",
+  "@noPersonsToAttach": {},
   "detachPersonConfirmTitle": "Person entfernen",
+  "@detachPersonConfirmTitle": {},
   "detachPersonConfirmMessage": "„{name}“ aus dieser Begehung entfernen? Die Person bleibt im Register – nur diese Zuordnung wird entfernt.",
+  "@detachPersonConfirmMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "expiryNotificationsSectionTitle": "Ablaufbenachrichtigungen",
+  "@expiryNotificationsSectionTitle": {},
   "expiryNotificationsSwitchTitle": "Über Ablaufdaten benachrichtigen",
+  "@expiryNotificationsSwitchTitle": {},
   "expiryNotificationsSwitchSubtitle": "Für bevorstehende Ablaufdaten von Quellen (Nutzungsdauer, Prüfung) und Personen (ärztliche Untersuchung, Unterweisung), gesendet um 8:00 Uhr morgens.",
+  "@expiryNotificationsSwitchSubtitle": {},
   "expiryLeadTimeLabel": "Wie weit im Voraus benachrichtigen",
+  "@expiryLeadTimeLabel": {},
   "expiryLeadSameDay": "Am selben Tag",
+  "@expiryLeadSameDay": {},
   "expiryLeadOneDay": "1 Tag vorher",
+  "@expiryLeadOneDay": {},
   "expiryLeadTwoDays": "2 Tage vorher",
+  "@expiryLeadTwoDays": {},
   "expiryLeadOneWeek": "1 Woche vorher",
+  "@expiryLeadOneWeek": {},
   "expiryLeadTwoWeeks": "2 Wochen vorher",
+  "@expiryLeadTwoWeeks": {},
   "expiryLeadMonths": "{count, plural, =1{1 Monat vorher} other{{count} Monate vorher}}",
   "@expiryLeadMonths": {
     "placeholders": {
@@ -513,176 +1130,488 @@
     }
   },
   "expiryNotificationsPermissionDenied": "Benachrichtigungen sind in den Telefoneinstellungen blockiert. Dort Benachrichtigungen für RadRecon erlauben.",
+  "@expiryNotificationsPermissionDenied": {},
   "expiryNotificationTitleToday": "Läuft heute ab",
+  "@expiryNotificationTitleToday": {},
   "expiryNotificationTitleUpcoming": "Läuft bald ab",
+  "@expiryNotificationTitleUpcoming": {},
   "expiryNotificationChannelName": "Ablaufbenachrichtigungen",
+  "@expiryNotificationChannelName": {},
   "expiryNotificationChannelDescription": "Bevorstehende Ablaufdaten von Quellen und Personen",
+  "@expiryNotificationChannelDescription": {},
   "importRegistryCsv": "CSV importieren",
+  "@importRegistryCsv": {},
   "exportRegistryCsv": "CSV exportieren",
+  "@exportRegistryCsv": {},
   "registryCsvExportSubject": "RadRecon-Registerdaten (CSV)",
+  "@registryCsvExportSubject": {},
   "duplicatePolicyTitle": "Wenn ein passender Datensatz existiert",
+  "@duplicatePolicyTitle": {},
   "duplicateReplace": "Vorhandenen Datensatz ersetzen",
+  "@duplicateReplace": {},
   "duplicateSkip": "Passenden Datensatz überspringen",
+  "@duplicateSkip": {},
   "duplicateKeep": "Als Duplikat importieren",
+  "@duplicateKeep": {},
   "registryImportSummary": "Importiert: {imported}, ersetzt: {replaced}, übersprungen: {skipped}",
+  "@registryImportSummary": {
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      },
+      "replaced": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
   "modbusTestConnectionButton": "Verbindung testen",
+  "@modbusTestConnectionButton": {},
   "modbusTestingLabel": "Test läuft...",
+  "@modbusTestingLabel": {},
   "modbusTestSuccessTitle": "Verbindung erfolgreich",
+  "@modbusTestSuccessTitle": {},
   "modbusTestFailureTitle": "Verbindung fehlgeschlagen",
+  "@modbusTestFailureTitle": {},
   "modbusTestValue": "Wert: {value}",
+  "@modbusTestValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "modbusTestPosition": "Breite: {lat}, Länge: {lon}",
+  "@modbusTestPosition": {
+    "placeholders": {
+      "lat": {
+        "type": "String"
+      },
+      "lon": {
+        "type": "String"
+      }
+    }
+  },
   "missingFieldMessage": "Bitte ausfüllen: {field}",
+  "@missingFieldMessage": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
   "errorTitle": "Fehler",
+  "@errorTitle": {},
   "modbusReadErrorWithCode": "Modbus-Fehler beim Lesen: {code}",
+  "@modbusReadErrorWithCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "instrumentDidNotSendValidValue": "Das Messgerät hat keinen gültigen Wert gesendet.",
+  "@instrumentDidNotSendValidValue": {},
   "gpsPositionReadFailed": "Die GPS-Position konnte nicht vom Messgerät gelesen werden.",
+  "@gpsPositionReadFailed": {},
   "instrumentIPAddressNotSet": "IP-Adresse des Messgeräts nicht festgelegt.",
+  "@instrumentIPAddressNotSet": {},
   "modbusUnitIdNotSet": "Modbus-Unit-ID nicht festgelegt.",
+  "@modbusUnitIdNotSet": {},
   "registerAddressNotSet": "Registeradresse nicht festgelegt.",
+  "@registerAddressNotSet": {},
   "failedToConnectToInstrument": "Verbindung zum Messgerät fehlgeschlagen.",
+  "@failedToConnectToInstrument": {},
   "connectionErrorWithDetails": "Verbindungsfehler: {error}",
+  "@connectionErrorWithDetails": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "modbusAccessIncomplete": "Die Modbus-Zugangsdaten des Messgeräts sind unvollständig (IP, Unit-ID, Registeradresse).",
+  "@modbusAccessIncomplete": {},
   "noDisplayableContentForScreenshot": "Kein darstellbarer Inhalt für den Screenshot.",
+  "@noDisplayableContentForScreenshot": {},
   "failedToConvertScreenshotToPng": "Der Screenshot konnte nicht in PNG umgewandelt werden.",
+  "@failedToConvertScreenshotToPng": {},
   "doseSourceOnline": "Online (vom Detektor)",
+  "@doseSourceOnline": {},
   "doseSourceManual": "Manuell",
+  "@doseSourceManual": {},
   "doseSourcePassive": "Passive Dosimetrie",
+  "@doseSourcePassive": {},
   "annualDoseLabel": "Dosis {year}",
+  "@annualDoseLabel": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
   "doseYearLabel": "Jahr",
+  "@doseYearLabel": {},
   "doseBreakdownLabel": "online {online} · manuell {manual} · passiv {passive}",
+  "@doseBreakdownLabel": {
+    "placeholders": {
+      "online": {
+        "type": "String"
+      },
+      "manual": {
+        "type": "String"
+      },
+      "passive": {
+        "type": "String"
+      }
+    }
+  },
   "personDosesTitle": "Dosen – {name}",
+  "@personDosesTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "personDosesTooltip": "Dosen verwalten",
+  "@personDosesTooltip": {},
   "noDosesYet": "Für dieses Jahr noch keine Dosiseinträge.",
+  "@noDosesYet": {},
   "addPassiveDoseButton": "Passive Dosimetrie hinzufügen",
+  "@addPassiveDoseButton": {},
   "newPassiveDoseTitle": "Neue passive Dosimetrie",
+  "@newPassiveDoseTitle": {},
   "editDoseTitle": "Dosis bearbeiten",
+  "@editDoseTitle": {},
   "doseValueLabel": "Dosis",
+  "@doseValueLabel": {},
   "dosePeriodStartLabel": "Beginn des Auswertezeitraums",
+  "@dosePeriodStartLabel": {},
   "dosePeriodEndLabel": "Ende des Auswertezeitraums",
+  "@dosePeriodEndLabel": {},
   "dosePeriodEndBeforeStartError": "Das Ende darf nicht vor dem Beginn liegen.",
+  "@dosePeriodEndBeforeStartError": {},
   "doseTotalLabel": "Gesamt",
+  "@doseTotalLabel": {},
   "doseDeleteConfirmTitle": "Dosiseintrag löschen",
+  "@doseDeleteConfirmTitle": {},
   "doseDeleteConfirmMessage": "Diesen Dosiseintrag löschen? Das kann nicht rückgängig gemacht werden.",
+  "@doseDeleteConfirmMessage": {},
   "sessionDoseDialogTitle": "Dosis von {name}",
+  "@sessionDoseDialogTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "onlineDoseLabel": "Online-Dosis",
+  "@onlineDoseLabel": {},
   "manualDoseLabel": "Manuelle Dosis",
+  "@manualDoseLabel": {},
   "closeSurveyDosesTitle": "Dosen prüfen",
+  "@closeSurveyDosesTitle": {},
   "closeSurveyDosesHint": "Vor dem Abschluss die Dosis jedes Teilnehmers prüfen oder korrigieren.",
+  "@closeSurveyDosesHint": {},
   "autoLogDoseSaved": "Dosis für {count} Person(en) gespeichert: {dose}",
+  "@autoLogDoseSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
   "autoLogDoseNoPersons": "Die gemessene Dosis ({dose}) wurde nicht gespeichert, da dieser Begehung keine Person zugeordnet ist.",
+  "@autoLogDoseNoPersons": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
   "autoLogDoseLabel": "Integrierte Dosis: {dose}",
+  "@autoLogDoseLabel": {
+    "placeholders": {
+      "dose": {
+        "type": "String"
+      }
+    }
+  },
   "autoLogDoseGaps": "{count} längere Datenlücke(n) während der Messung",
+  "@autoLogDoseGaps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "autoLogDoseOnlyDoseRate": "Die Dosis kann nur aus Dosisleistungsmessungen berechnet und gespeichert werden.",
+  "@autoLogDoseOnlyDoseRate": {},
   "importPersonDosesCsv": "Dosen importieren (CSV)",
+  "@importPersonDosesCsv": {},
   "exportPersonDosesCsv": "Dosen exportieren (CSV)",
+  "@exportPersonDosesCsv": {},
   "importPersonCsv": "Personen importieren (CSV)",
+  "@importPersonCsv": {},
   "exportPersonCsv": "Personen exportieren (CSV)",
+  "@exportPersonCsv": {},
   "dataManagementSectionTitle": "Datenverwaltung",
+  "@dataManagementSectionTitle": {},
   "saveDatabaseButton": "Datenbank in Datei speichern",
+  "@saveDatabaseButton": {},
   "loadDatabaseButton": "Datenbank aus Datei laden",
+  "@loadDatabaseButton": {},
   "clearDatabaseButton": "Datenbank löschen",
+  "@clearDatabaseButton": {},
   "companySwitchButton": "Firma wechseln",
+  "@companySwitchButton": {},
   "dataManagementHint": "Die Sicherungsdatei enthält alle Daten einschließlich Fotos, sodass man damit auf ein neues Telefon umziehen oder die Daten mehrerer Firmen getrennt halten kann.",
+  "@dataManagementHint": {},
   "saveDatabaseSubject": "RadRecon-Datenbanksicherung",
+  "@saveDatabaseSubject": {},
   "databaseSavedMessage": "Datenbank gespeichert: {path}",
+  "@databaseSavedMessage": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
   "loadDatabaseConfirmTitle": "Datenbank laden",
+  "@loadDatabaseConfirmTitle": {},
   "loadDatabaseConfirmBody": "Beim Laden werden alle aktuell auf diesem Gerät vorhandenen Daten überschrieben. Zuerst sichern, falls sie noch gebraucht werden. Fortfahren?",
+  "@loadDatabaseConfirmBody": {},
   "loadButton": "Laden",
+  "@loadButton": {},
   "databaseLoadedMessage": "Geladen: {name}",
+  "@databaseLoadedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "clearDatabaseConfirmTitle": "Datenbank löschen",
+  "@clearDatabaseConfirmTitle": {},
   "clearDatabaseConfirmBody": "Alle Begehungen, Messpunkte, Messgeräte, Quellen, Personen und Fotos werden dauerhaft von diesem Gerät gelöscht. Das kann nicht rückgängig gemacht werden – zuerst eine Sicherung erstellen!",
+  "@clearDatabaseConfirmBody": {},
   "databaseClearedMessage": "Datenbank gelöscht.",
+  "@databaseClearedMessage": {},
   "companySwitchTitle": "Firma wechseln",
+  "@companySwitchTitle": {},
   "activeCompanyLabel": "Aktive Firma",
+  "@activeCompanyLabel": {},
   "companiesFolderLabel": "Firmenordner",
+  "@companiesFolderLabel": {},
   "chooseFolderButton": "Ordner wählen",
+  "@chooseFolderButton": {},
   "resetFolderButton": "Zurück zum Standardordner",
+  "@resetFolderButton": {},
   "noCompaniesYet": "In diesem Ordner sind noch keine Firmen gespeichert. Die aktive Firma wird beim ersten Wechsel automatisch gespeichert, oder mit den Schaltflächen oben eine neue anlegen / eine Sicherungsdatei hinzufügen.",
+  "@noCompaniesYet": {},
   "companyBackupInfo": "Gespeichert: {date}",
+  "@companyBackupInfo": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "newCompanyButton": "Neue Firma",
+  "@newCompanyButton": {},
   "newCompanyDialogTitle": "Neue Firma anlegen",
+  "@newCompanyDialogTitle": {},
   "companyNameLabel": "Firmenname",
+  "@companyNameLabel": {},
   "companyNameExistsMessage": "Eine Firma mit diesem Namen existiert bereits.",
+  "@companyNameExistsMessage": {},
   "createButton": "Anlegen",
+  "@createButton": {},
   "addCompanyFromFileButton": "Firma aus Sicherungsdatei hinzufügen",
+  "@addCompanyFromFileButton": {},
   "companySwitchConfirmTitle": "Firma wechseln",
+  "@companySwitchConfirmTitle": {},
   "companySwitchConfirmBody": "Zu {company} wechseln? Die aktuellen Daten werden automatisch unter {active} gespeichert.",
+  "@companySwitchConfirmBody": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      },
+      "active": {
+        "type": "String"
+      }
+    }
+  },
   "companySwitchAction": "Wechseln",
+  "@companySwitchAction": {},
   "companySwitchedMessage": "Aktive Firma: {name}",
+  "@companySwitchedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "deleteCompanyBackupTitle": "Sicherung löschen",
+  "@deleteCompanyBackupTitle": {},
   "deleteCompanyBackupBody": "Die Sicherung von {name} aus dem Ordner löschen? Die aktuell geladenen Daten sind nicht betroffen.",
+  "@deleteCompanyBackupBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "privateFolderHint": "Die App verwendet derzeit ihren eigenen privaten Ordner, auf den andere Apps nicht zugreifen können. Einen Ordner (z. B. Downloads oder Google Drive) wählen, um die Sicherungen über den Dateimanager zu erreichen.",
+  "@privateFolderHint": {},
   "contributorsTitle": "Mitwirkende",
+  "@contributorsTitle": {},
   "contributorsThanks": "Vielen Dank an alle, die beim Testen, Entwickeln, Übersetzen und Prüfen von RadRecon helfen. RadRecon ist eine gemeinnützige Bürgerinitiative, die von Freiwilligen entwickelt wird.",
+  "@contributorsThanks": {},
   "contributorsOrganizationsTitle": "Organisationen und Unternehmen",
+  "@contributorsOrganizationsTitle": {},
   "contributorsPeopleTitle": "Personen",
+  "@contributorsPeopleTitle": {},
   "contributorsEmpty": "Die Liste ist noch leer. Sei der Erste!",
+  "@contributorsEmpty": {},
   "contributorsLoadError": "Die Liste konnte nicht geladen werden.",
+  "@contributorsLoadError": {},
   "contributorsJoinHint": "Du möchtest aufgeführt werden? Melde dich als Freiwilliger an und teile uns mit, wie du erscheinen möchtest:",
+  "@contributorsJoinHint": {},
   "contributorsCopyLink": "Link kopieren",
+  "@contributorsCopyLink": {},
   "contributorsLinkCopied": "Link kopiert.",
+  "@contributorsLinkCopied": {},
   "contributorRoleTesting": "Testen",
+  "@contributorRoleTesting": {},
   "contributorRoleDevelopment": "Entwicklung",
+  "@contributorRoleDevelopment": {},
   "contributorRoleReview": "Fachliche Prüfung",
+  "@contributorRoleReview": {},
   "contributorRoleTranslation": "Übersetzung",
+  "@contributorRoleTranslation": {},
   "contributorRoleOther": "Sonstiges",
+  "@contributorRoleOther": {},
   "regulatoryProfileLabel": "Regulatorisches Profil",
+  "@regulatoryProfileLabel": {},
   "regulatoryProfileInternational": "International (IAEA)",
+  "@regulatoryProfileInternational": {},
   "regulatoryProfileHungary": "Ungarn (OAH)",
+  "@regulatoryProfileHungary": {},
   "classificationTitle": "Einstufung (D, R, Freigrenze)",
+  "@classificationTitle": {},
   "classificationDisclaimer": "Richtwertberechnung aus Nuklidtabellen und der aktuellen (zerfallskorrigierten) Aktivität. Die amtliche Einstufung bestimmen das geltende Recht und die Behörde. Die Laborklasse nach MSZ 62-7 ist ein aus der Aktivität abgeleiteter Richtwert.",
+  "@classificationDisclaimer": {},
   "classificationUnsealedWork": "Regelmäßige Arbeit mit offenen Quellen",
+  "@classificationUnsealedWork": {},
   "classificationOutsideWorkplace": "Verwendung außerhalb des Strahlenarbeitsplatzes",
+  "@classificationOutsideWorkplace": {},
   "classificationTotal": "Summe (gewählte Quellen)",
+  "@classificationTotal": {},
   "classificationPhysCat": "Kategorie des physischen Schutzes",
+  "@classificationPhysCat": {},
   "classificationProtCat": "Strahlenschutzkategorie",
+  "@classificationProtCat": {},
   "classificationUnknownCount": "Quellen ohne R (unbekanntes Nuklid)",
+  "@classificationUnknownCount": {},
   "classificationActivity": "Aktivität",
+  "@classificationActivity": {},
   "classificationNotDecayCorrected": "nicht zerfallskorrigiert",
+  "@classificationNotDecayCorrected": {},
   "classificationDInfinite": "D = ∞ (trägt nicht zu R bei)",
+  "@classificationDInfinite": {},
   "classificationDUnknown": "Kein D-Wert für dieses Nuklid, R kann nicht berechnet werden",
+  "@classificationDUnknown": {},
   "classificationExemptUnknown": "Keine Freigrenzen für dieses Nuklid",
+  "@classificationExemptUnknown": {},
   "classificationExemptActivity": "Freigestellte Aktivität",
+  "@classificationExemptActivity": {},
   "classificationSpecificConc": "Spezifische Freigrenzenkonzentration",
+  "@classificationSpecificConc": {},
   "classificationGeneralConc": "allgemein",
+  "@classificationGeneralConc": {},
   "classificationBelowExempt": "Die Aktivität liegt bei oder unter der freigestellten Aktivität",
+  "@classificationBelowExempt": {},
   "classificationAboveExempt": "Die Aktivität liegt über der freigestellten Aktivität",
+  "@classificationAboveExempt": {},
   "classificationProtLevel": "Stufe des physischen Schutzes",
+  "@classificationProtLevel": {},
   "classificationAdrConsignmentLimit": "Grenze für freigestellte Versandstücke",
+  "@classificationAdrConsignmentLimit": {},
   "classificationAdrBelow": "die Aktivität liegt darunter (nicht Klasse 7)",
+  "@classificationAdrBelow": {},
   "classificationAdrAbove": "die Aktivität liegt darüber (auch die Konzentration ist relevant)",
+  "@classificationAdrAbove": {},
   "classificationLabIndustrial": "Industrielabor",
+  "@classificationLabIndustrial": {},
   "classificationLabMedical": "Medizinisches Labor",
+  "@classificationLabMedical": {},
   "classificationLabAboveIII": "> III",
+  "@classificationLabAboveIII": {},
   "classificationLabOps": "Zulässige Arbeitsarten",
+  "@classificationLabOps": {},
   "classificationLabUnknown": "MSZ 62-7: kein AM-Wert für dieses Nuklid",
+  "@classificationLabUnknown": {},
   "autoLogChartTitle": "Messwert über die Zeit",
+  "@autoLogChartTitle": {},
   "gpsAverageButton": "Gemitteltes GPS",
+  "@gpsAverageButton": {},
   "gpsAverageTitle": "Positionsmittelung",
+  "@gpsAverageTitle": {},
   "gpsAverageHint": "Während der Messung an einer Stelle ruhig stehen bleiben. Eine längere Mittelungszeit liefert ein verlässlicheres Ergebnis; unter freiem Himmel ist es am besten. Die Messwerte werden nach ihrer Genauigkeit gewichtet, Ausreißer werden verworfen.",
+  "@gpsAverageHint": {},
   "gpsAverageStart": "Start",
+  "@gpsAverageStart": {},
   "gpsAverageUse": "Übernehmen",
+  "@gpsAverageUse": {},
   "gpsAverageSamples": "Messwerte",
+  "@gpsAverageSamples": {},
   "gpsAverageCurrent": "Aktuelle Genauigkeit",
+  "@gpsAverageCurrent": {},
   "gpsAverageResult": "Geschätzte Genauigkeit des Mittelwerts",
+  "@gpsAverageResult": {},
   "modbusAverageButton": "Mittelwertmessung",
+  "@modbusAverageButton": {},
   "modbusAverageRunning": "Mittelung läuft",
+  "@modbusAverageRunning": {},
   "modbusAverageDone": "Fertig",
+  "@modbusAverageDone": {},
   "modbusAverageTooFew": "Für die Berechnung der Messunsicherheit sind mindestens 2 gültige Messwerte nötig; nur der Wert wurde übernommen.",
+  "@modbusAverageTooFew": {},
   "modbusNoChannelForType": "Für diesen Messwerttyp ist an diesem Messgerät kein Modbus-Register eingerichtet.",
+  "@modbusNoChannelForType": {},
   "modbusChannelsTitle": "Messgrößen und Register",
+  "@modbusChannelsTitle": {},
   "modbusChannelsHelper": "Pro Messwerttyp kann ein Register und eine Einheit angegeben werden. Abfrage, Mittelung und automatische Protokollierung lesen das Register des gewählten Typs.",
+  "@modbusChannelsHelper": {},
   "modbusAddChannelButton": "Register hinzufügen",
+  "@modbusAddChannelButton": {},
   "modbusDuplicateChannelType": "Für diese Größe ist bereits ein Register angelegt. Pro Typ ist nur eines erlaubt.",
+  "@modbusDuplicateChannelType": {},
   "modbusChannelsRequired": "Geben Sie mindestens ein Modbus-Register an.",
+  "@modbusChannelsRequired": {},
   "measurementErrorLabel": "Messunsicherheit (±)",
+  "@measurementErrorLabel": {},
   "measurementErrorHelper": "Bei einer Mittelwertmessung ist dies die Standardunsicherheit des Mittelwerts (1σ); bei manuell eingegebenen Werten kann sie auch von Hand eingetragen werden. Sie erscheint im Protokoll.",
+  "@measurementErrorHelper": {},
   "measurementAveragedLabel": "Mittelwertmessung",
+  "@measurementAveragedLabel": {},
   "csvHeaderValueError": "Messunsicherheit (±)",
+  "@csvHeaderValueError": {},
   "csvHeaderAveraging": "Mittelung (Messwerte; s)",
+  "@csvHeaderAveraging": {},
   "helpManualTitle": "Hilfe (Benutzerhandbuch)",
+  "@helpManualTitle": {},
   "helpManualOpenError": "Das Handbuch konnte nicht geöffnet werden.",
+  "@helpManualOpenError": {},
   "appVersionLabel": "Version",
+  "@appVersionLabel": {},
   "appUpdateTitle": "Neue Version verfügbar",
   "@appUpdateTitle": {},
   "appUpdateAvailableMessage": "Version {version} ist verfügbar. Aktualisiere die App für die neuesten Verbesserungen.",
@@ -1907,61 +2836,117 @@
   "rrUnitBasis": "Bezug",
   "@rrUnitBasis": {},
   "measurementTypeBiological": "Biologisches Material",
+  "@measurementTypeBiological": {},
   "rrAddBioAgent": "Biologisches Material hinzufügen",
+  "@rrAddBioAgent": {},
   "rrBioAgentName": "Bezeichnung",
+  "@rrBioAgentName": {},
   "rrBioKindLabel": "Typ",
+  "@rrBioKindLabel": {},
   "rrBioQuantityLabel": "Menge (Freitext)",
+  "@rrBioQuantityLabel": {},
   "bioKindBacterium": "Bakterium",
+  "@bioKindBacterium": {},
   "bioKindVirus": "Virus",
+  "@bioKindVirus": {},
   "bioKindToxin": "Toxin",
+  "@bioKindToxin": {},
   "bioKindFungus": "Pilz",
+  "@bioKindFungus": {},
   "bioKindOther": "Sonstiges",
+  "@bioKindOther": {},
   "pcrTargetLabel": "Ziel (Gen, Organismus)",
+  "@pcrTargetLabel": {},
   "pcrOutcomeLabel": "PCR-Ergebnis",
+  "@pcrOutcomeLabel": {},
   "pcrCtLabel": "Ct-Wert",
+  "@pcrCtLabel": {},
   "pcrOutcomePositive": "Positiv",
+  "@pcrOutcomePositive": {},
   "pcrOutcomeNegative": "Negativ",
+  "@pcrOutcomeNegative": {},
   "pcrOutcomeInvalid": "Ungültig",
+  "@pcrOutcomeInvalid": {},
   "protoBioHeading": "Biologische Materialien",
+  "@protoBioHeading": {},
   "protoSampleAnalysesHeading": "Probenanalysen",
+  "@protoSampleAnalysesHeading": {},
   "victimDetailsTooltip": "Angaben und Körperkarte der verletzten Person",
+  "@victimDetailsTooltip": {},
   "victimDetailsTitle": "Verletzte Person",
+  "@victimDetailsTitle": {},
   "victimSexLabel": "Geschlecht",
+  "@victimSexLabel": {},
   "victimSexFemale": "Weiblich",
+  "@victimSexFemale": {},
   "victimSexMale": "Männlich",
+  "@victimSexMale": {},
   "victimSexUnknown": "Unbekannt",
+  "@victimSexUnknown": {},
   "victimAgeLabel": "Alter (Jahre)",
+  "@victimAgeLabel": {},
   "victimWeightLabel": "Gewicht (kg, ca.)",
+  "@victimWeightLabel": {},
   "victimPhantomFront": "Vorderansicht",
+  "@victimPhantomFront": {},
   "victimPhantomBack": "Rückansicht",
+  "@victimPhantomBack": {},
   "victimPhantomHint": "Auf die Figur tippen, um eine Markierung zu setzen; auf eine Markierung tippen, um sie zu bearbeiten.",
+  "@victimPhantomHint": {},
   "victimMarkerTitleNew": "Neue Markierung",
+  "@victimMarkerTitleNew": {},
   "victimMarkerTitleEdit": "Markierung bearbeiten",
+  "@victimMarkerTitleEdit": {},
   "victimMarkerKindLabel": "Markierungstyp",
+  "@victimMarkerKindLabel": {},
   "victimMarkerKindInjury": "Verletzung",
+  "@victimMarkerKindInjury": {},
   "victimMarkerKindContamination": "Kontamination",
+  "@victimMarkerKindContamination": {},
   "victimMarkerIsotopeLabel": "Isotop",
+  "@victimMarkerIsotopeLabel": {},
   "victimMarkerNoteLabel": "Notiz (z. B. Verbrennung, Fraktur)",
+  "@victimMarkerNoteLabel": {},
   "victimMarkerDelete": "Markierung löschen",
+  "@victimMarkerDelete": {},
   "victimMarkersHeading": "Markierungen",
+  "@victimMarkersHeading": {},
   "victimNoMarkers": "Noch keine Markierungen.",
+  "@victimNoMarkers": {},
   "protoHandoverHeading": "Angaben zur Klinikübergabe",
+  "@protoHandoverHeading": {},
   "protoColContamination": "Kontamination (Isotop)",
+  "@protoColContamination": {},
   "protoColInjuryLocations": "Verletzungsort",
+  "@protoColInjuryLocations": {},
   "victimMarkerChemicalLabel": "Chemische Kontamination",
+  "@victimMarkerChemicalLabel": {},
   "victimMarkerBioLabel": "Biologische Kontamination",
+  "@victimMarkerBioLabel": {},
   "victimContaminantHeading": "Kontamination (optional)",
+  "@victimContaminantHeading": {},
   "victimHeightLabel": "Größe (cm)",
+  "@victimHeightLabel": {},
   "personPhysicalHeading": "Körperdaten (bei Verletzten)",
+  "@personPhysicalHeading": {},
   "victimPersonDataHeading": "Personendaten",
+  "@victimPersonDataHeading": {},
   "victimPersonDataHint": "Geschlecht, Alter, Gewicht und Größe werden im Personendatenblatt bearbeitet.",
+  "@victimPersonDataHint": {},
   "personIdentifierLabel": "Kennung",
+  "@personIdentifierLabel": {},
   "personAddressLabel": "Adresse",
+  "@personAddressLabel": {},
   "lastUsedRoleLabel": "Zuletzt",
+  "@lastUsedRoleLabel": {},
   "personPatientSheetsHeading": "Patientenblätter",
+  "@personPatientSheetsHeading": {},
   "personPatientSheetsEmpty": "Noch keine Patientenblätter.",
+  "@personPatientSheetsEmpty": {},
   "protoIdentityHeading": "Kennungen der Personen",
+  "@protoIdentityHeading": {},
   "protoPhantomHeading": "Körperkarte",
+  "@protoPhantomHeading": {},
   "btnSectionTitle": "Bluetooth-Tasten",
   "@btnSectionTitle": {},
   "btnEnabledLabel": "Steuerung per Bluetooth-Tasten",
@@ -2039,15 +3024,25 @@
   "mapColorScaleTitle": "Gefärbte Größe",
   "@mapColorScaleTitle": {},
   "mapScaleRangeSettings": "Bereich der Farbskala",
+  "@mapScaleRangeSettings": {},
   "mapScaleAutomatic": "Automatisch",
+  "@mapScaleAutomatic": {},
   "mapScaleManual": "Manuell",
+  "@mapScaleManual": {},
   "mapScaleMinimum": "Untergrenze",
+  "@mapScaleMinimum": {},
   "mapScaleMaximum": "Obergrenze",
+  "@mapScaleMaximum": {},
   "mapScaleInvalidNumber": "Geben Sie eine gültige Zahl ein.",
+  "@mapScaleInvalidNumber": {},
   "mapScaleInvalidRange": "Die Obergrenze muss größer als die Untergrenze sein.",
+  "@mapScaleInvalidRange": {},
   "mapScaleHideOutside": "Punkte außerhalb des Bereichs ausblenden",
+  "@mapScaleHideOutside": {},
   "mapScaleOutsideHint": "Andernfalls sind Punkte außerhalb des Bereichs grau. Sie werden immer von der Interpolation ausgeschlossen.",
+  "@mapScaleOutsideHint": {},
   "mapScaleOutsideLegend": "Außerhalb des Bereichs",
+  "@mapScaleOutsideLegend": {},
   "mapInterpolationTitle": "Interpolationsebene",
   "@mapInterpolationTitle": {},
   "mapInterpolationSubtitle": "Geschätzte Fläche zwischen den Punkten (IDW). Keine Messung, nur Schätzung.",

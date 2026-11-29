@@ -31,36 +31,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
-  // Coming-soon modal for download buttons
-  const modal = document.getElementById('coming-soon-modal');
-  if (modal) {
-    let lastFocus = null;
-    const openModal = (trigger) => {
-      lastFocus = trigger;
-      modal.hidden = false;
-      document.body.style.overflow = 'hidden';
-      const first = modal.querySelector('.btn');
-      if (first) first.focus();
-    };
-    const closeModal = () => {
-      modal.hidden = true;
-      document.body.style.overflow = '';
-      if (lastFocus) lastFocus.focus();
-    };
-    document.querySelectorAll('[data-coming-soon]').forEach((el) => {
-      el.addEventListener('click', (e) => {
-        e.preventDefault();
-        openModal(el);
-      });
-    });
-    modal.querySelectorAll('[data-modal-close]').forEach((b) => b.addEventListener('click', closeModal));
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.hidden) closeModal();
-    });
-  }
   // Contributors list, rendered from the shared contributors.json
   const contribSection = document.getElementById('contributors');
   const contribList = document.getElementById('contributors-list');

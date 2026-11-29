@@ -6,7 +6,7 @@ RadRecon is a free, nonprofit civic initiative. Its goal is to make the administ
 
 The app is free to use, needs no account and keeps all data on your device. We are looking for **volunteers to test and develop it** (see [Contributing](#contributing)).
 
-> **Status:** under active development. Store releases for Android, iPhone, Windows, macOS and Linux are coming soon.
+> **Status:** under active development. Available for Android, iPhone, Windows and macOS.
 
 ![RadRecon survey list](landingpage/pics/Screenshot_dark_2.png)
 
@@ -46,7 +46,7 @@ The app is free to use, needs no account and keeps all data on your device. We a
 - One-tap Word protocol with point list, map and photos.
 - Export as JSON (importable by another RadRecon installation) or CSV for Excel.
 
-**Languages:** the app is available in English and Hungarian. The website and manual are available in English, Hungarian, German, French, Italian and Spanish.
+**Languages:** the app, website and manual are available in English, Hungarian, German, French, Italian and Spanish.
 
 ## Important notice
 

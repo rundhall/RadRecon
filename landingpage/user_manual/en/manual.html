@@ -203,6 +203,8 @@
 <p><strong>Chemical substance:</strong> several compounds can be recorded at one point, chosen from the list or entered as <strong>Other</strong> with your own name. For each compound you enter the physical state (gas, liquid, solid, aerosol) and the concentration. The unit can be a ratio (ppm, ppb, vol%, %, %LEL) or mass per basis, where the mass (µg, mg, g, kg, t, oz, lb) and the basis (volume, mass or area) are chosen separately. When the physical state changes, a unit that no longer applies is switched automatically to a suitable basis.</p>
 <p><strong>Biological material:</strong> several materials can be recorded at one point: name (free text), type (bacterium, virus, toxin, fungus or other) and a free-text quantity. There is no pre-filled list of pathogens; you enter the names.</p>
 <p><strong>Sample analysis:</strong> on a sampling or biological material point, the test-tube icon opens the list of analyses. For a new analysis you enter the method (FT-IR, NIR, Raman, XRF, PCR or other), the instrument, date and time, operator, result and notes, and you can attach a file, for example a spectrum export. For PCR, the target gene or organism, the outcome (positive, negative or invalid) and the Ct value are entered in separate fields. Sample analyses also appear in the protocol.</p>
+<h3>Save and start another point</h3>
+<p>When creating a point, <strong>Save and new point</strong> saves it and opens a fresh form in the same survey, without returning to the list. If validation fails, correct the reported problem before saving.</p>
 <h2 id="m10">10. Sources at a point</h2>
 <p>In the point screen choose <strong>Manage radioactive source(s)</strong> and attach sources from the registry. For each one enter its distance from the measurement point. The App then shows:</p>
 <ul>
@@ -223,6 +225,10 @@
 <p>The <strong>Layers</strong> button on the map shows or hides measurement points, areas, source positions, distances and the interpolation layer. In the lists of areas and distances you can switch each item on or off separately, and delete it with its delete button (a confirmation is asked first). <strong>Toggle all</strong> switches every item in a list at once.</p>
 <p>In the <strong>Colored quantity</strong> list you choose what the point colors are based on; the list is grouped by <strong>Measurement types</strong>. By default the colors follow the dose rate. The choice is not saved: when you reopen the survey, you have to select it again.</p>
 <p>The <strong>Interpolation layer</strong> estimates the surface between points from the selected quantity (IDW method). It is an estimate, not a measurement; the legend shows it as "Estimated (IDW)". The calculation runs in the background, so the map stays usable meanwhile. Layer settings are saved per survey on the device and are not carried over to another phone by a database transfer.</p>
+<h3>Color scale range</h3>
+<p>Under <strong>Layers</strong>, open <strong>Color scale range</strong>. Choose <strong>Automatic</strong>, or choose <strong>Manual</strong> and enter lower and upper bounds, with the upper bound greater than the lower one. Outside values are gray unless <strong>Hide points outside the range</strong> is enabled; they are excluded from interpolation in either case. Changing the colored quantity restores the automatic range.</p>
+<h3>Time filter and playback</h3>
+<p>Open <strong>Time filter</strong> on the map and use the range slider to display measurements from a chosen period. <strong>Current moment only</strong> shows measurements at the latest recorded time up to the slider position. Use the play/pause button, speed selector and step buttons to follow the survey over time; <strong>Full time range</strong> resets the selection. Closing the filter removes the time restriction.</p>
 <h2 id="m12">12. Tools</h2>
 <p>The tools are in the survey menu (three dots).</p>
 <ul>

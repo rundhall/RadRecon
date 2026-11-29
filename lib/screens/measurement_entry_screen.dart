@@ -97,9 +97,60 @@ class MeasurementEntryScreen extends StatefulWidget {
 }
 
 class _MeasurementEntryScreenState extends State<MeasurementEntryScreen> {
+  int _formGeneration = 0;
+  bool _savedInSequence = false;
+
+  void _startNewPoint() {
+    setState(() {
+      _savedInSequence = true;
+      _formGeneration++;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PopScope<bool>(
+      canPop: !_savedInSequence,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop) Navigator.of(context).pop(true);
+      },
+      child: _MeasurementEntryForm(
+        key: ValueKey(_formGeneration),
+        surveySessionId: widget.surveySessionId,
+        existingPoint: _formGeneration == 0 ? widget.existingPoint : null,
+        templatePoint: _formGeneration == 0 ? widget.templatePoint : null,
+        savedInSequence: _savedInSequence,
+        onStartNewPoint: _startNewPoint,
+      ),
+    );
+  }
+}
+
+class _MeasurementEntryForm extends StatefulWidget {
+  final int surveySessionId;
+  final MeasurementPoint? existingPoint;
+  final MeasurementPoint? templatePoint;
+  final bool savedInSequence;
+  final VoidCallback onStartNewPoint;
+
+  const _MeasurementEntryForm({
+    super.key,
+    required this.surveySessionId,
+    required this.existingPoint,
+    required this.templatePoint,
+    required this.savedInSequence,
+    required this.onStartNewPoint,
+  });
+
+  @override
+  State<_MeasurementEntryForm> createState() => _MeasurementEntryFormState();
+}
+
+class _MeasurementEntryFormState extends State<_MeasurementEntryForm> {
   final _formKey = GlobalKey<FormState>();
   late final ButtonCommandHandler _buttonHandler = _onButtonCommand;
   bool _lastSaveOk = false;
+  bool _isSaving = false;
   DateTime? _discardArmedAt;
 
   MeasurementType _type = MeasurementType.doseRate;
@@ -1564,6 +1615,7 @@ class _MeasurementEntryScreenState extends State<MeasurementEntryScreen> {
       final position = await Geolocator.getCurrentPosition(
         desiredAccuracy: LocationAccuracy.best,
       );
+      if (!mounted) return;
       setState(() {
         _latCtrl.text = _fmt(position.latitude, 6);
         _lonCtrl.text = _fmt(position.longitude, 6);
@@ -1699,21 +1751,14 @@ class _MeasurementEntryScreenState extends State<MeasurementEntryScreen> {
     return false;
   }
 
-  /// Mentés, majd új pont ugyanabban a felmérésben. A visszatérés a szerkesztő
-  /// helyére új példányt tesz, így a lista a sikeres mentést látja.
+  /// Mentés, majd új pont ugyanabban a felmérésben.
   Future<void> _saveAndNewPoint() async {
+    if (_isSaving) return;
     await _save(popAfter: false);
     if (!_lastSaveOk || !mounted) return;
     final messenger = ScaffoldMessenger.of(context);
     final savedText = AppLocalizations.of(context)!.pointSavedMessage;
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(
-        builder: (_) => MeasurementEntryScreen(
-          surveySessionId: widget.surveySessionId,
-        ),
-      ),
-      result: true,
-    );
+    widget.onStartNewPoint();
     _notifySaved(messenger, savedText);
   }
 
@@ -1737,7 +1782,7 @@ class _MeasurementEntryScreenState extends State<MeasurementEntryScreen> {
     final armedAt = _discardArmedAt;
     if (armedAt != null &&
         now.difference(armedAt) < const Duration(seconds: 3)) {
-      Navigator.of(context).pop(false);
+      Navigator.of(context).pop(widget.savedInSequence);
       return;
     }
     _discardArmedAt = now;
@@ -2387,6 +2432,16 @@ class _MeasurementEntryScreenState extends State<MeasurementEntryScreen> {
   }
 
   Future<void> _save({bool popAfter = true}) async {
+    if (_isSaving) return;
+    setState(() => _isSaving = true);
+    try {
+      await _savePoint(popAfter: popAfter);
+    } finally {
+      if (mounted) setState(() => _isSaving = false);
+    }
+  }
+
+  Future<void> _savePoint({required bool popAfter}) async {
     _lastSaveOk = false;
     if (!_formKey.currentState!.validate()) {
       _showError(AppLocalizations.of(context)!.saveValidationError);
@@ -2581,8 +2636,14 @@ class _MeasurementEntryScreenState extends State<MeasurementEntryScreen> {
           IconButton(
             icon: const Icon(Icons.save),
             tooltip: loc.saveButton,
-            onPressed: _save,
+            onPressed: _isSaving ? null : _save,
           ),
+          if (widget.existingPoint == null)
+            IconButton(
+              icon: const Icon(Icons.playlist_add),
+              tooltip: loc.btnCommandSaveAndNew,
+              onPressed: _isSaving ? null : _saveAndNewPoint,
+            ),
         ],
       ),
       body: Form(
@@ -2946,7 +3007,18 @@ class _MeasurementEntryScreenState extends State<MeasurementEntryScreen> {
             const SizedBox(height: 16),
             _buildPhotoPicker(loc),
             const SizedBox(height: 24),
-            FilledButton(onPressed: _save, child: Text(loc.saveButton)),
+            FilledButton(
+              onPressed: _isSaving ? null : _save,
+              child: Text(loc.saveButton),
+            ),
+            if (widget.existingPoint == null) ...[
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: _isSaving ? null : _saveAndNewPoint,
+                icon: const Icon(Icons.playlist_add),
+                label: Text(loc.btnCommandSaveAndNew),
+              ),
+            ],
           ],
         ),
       ),

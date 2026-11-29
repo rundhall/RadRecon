@@ -7393,6 +7393,66 @@ abstract class AppLocalizations {
   /// **'Színezett mennyiség'**
   String get mapColorScaleTitle;
 
+  /// No description provided for @mapScaleRangeSettings.
+  ///
+  /// In hu, this message translates to:
+  /// **'Színskála tartománya'**
+  String get mapScaleRangeSettings;
+
+  /// No description provided for @mapScaleAutomatic.
+  ///
+  /// In hu, this message translates to:
+  /// **'Automatikus'**
+  String get mapScaleAutomatic;
+
+  /// No description provided for @mapScaleManual.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kézi'**
+  String get mapScaleManual;
+
+  /// No description provided for @mapScaleMinimum.
+  ///
+  /// In hu, this message translates to:
+  /// **'Alsó határ'**
+  String get mapScaleMinimum;
+
+  /// No description provided for @mapScaleMaximum.
+  ///
+  /// In hu, this message translates to:
+  /// **'Felső határ'**
+  String get mapScaleMaximum;
+
+  /// No description provided for @mapScaleInvalidNumber.
+  ///
+  /// In hu, this message translates to:
+  /// **'Adj meg egy érvényes számot.'**
+  String get mapScaleInvalidNumber;
+
+  /// No description provided for @mapScaleInvalidRange.
+  ///
+  /// In hu, this message translates to:
+  /// **'A felső határ legyen nagyobb az alsónál.'**
+  String get mapScaleInvalidRange;
+
+  /// No description provided for @mapScaleHideOutside.
+  ///
+  /// In hu, this message translates to:
+  /// **'Tartományon kívüli pontok elrejtése'**
+  String get mapScaleHideOutside;
+
+  /// No description provided for @mapScaleOutsideHint.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kikapcsolva a tartományon kívüli pontok szürkék. Az interpolációból mindenképpen kimaradnak.'**
+  String get mapScaleOutsideHint;
+
+  /// No description provided for @mapScaleOutsideLegend.
+  ///
+  /// In hu, this message translates to:
+  /// **'Tartományon kívül'**
+  String get mapScaleOutsideLegend;
+
   /// No description provided for @mapInterpolationTitle.
   ///
   /// In hu, this message translates to:

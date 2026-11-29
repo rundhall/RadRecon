@@ -4034,6 +4034,38 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mapColorScaleTitle => 'Gefärbte Größe';
 
   @override
+  String get mapScaleRangeSettings => 'Bereich der Farbskala';
+
+  @override
+  String get mapScaleAutomatic => 'Automatisch';
+
+  @override
+  String get mapScaleManual => 'Manuell';
+
+  @override
+  String get mapScaleMinimum => 'Untergrenze';
+
+  @override
+  String get mapScaleMaximum => 'Obergrenze';
+
+  @override
+  String get mapScaleInvalidNumber => 'Geben Sie eine gültige Zahl ein.';
+
+  @override
+  String get mapScaleInvalidRange =>
+      'Die Obergrenze muss größer als die Untergrenze sein.';
+
+  @override
+  String get mapScaleHideOutside => 'Punkte außerhalb des Bereichs ausblenden';
+
+  @override
+  String get mapScaleOutsideHint =>
+      'Andernfalls sind Punkte außerhalb des Bereichs grau. Sie werden immer von der Interpolation ausgeschlossen.';
+
+  @override
+  String get mapScaleOutsideLegend => 'Außerhalb des Bereichs';
+
+  @override
   String get mapInterpolationTitle => 'Interpolationsebene';
 
   @override

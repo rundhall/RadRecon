@@ -14,7 +14,9 @@ The app is free to use, needs no account and keeps all data on your device. We a
 
 **Surveys and measurement points**
 - GPS-tied point logging: position, accuracy radius, time, instrument, value and unit, plus an optional label, note and photo.
+- Save and start a fresh measurement in the same survey without returning to the list.
 - Survey map with all points, so coverage gaps and hot spots are visible on site. Map images can be saved for the report.
+- Map colors can use an automatic or manual range; readings outside a manual range can be grayed out or hidden and are excluded from interpolation. The recorded route remains visible, and changing the colored quantity restores the automatic range.
 - Measurement types: dose rate, surface contamination, count rate (cps), neutron count rate (cps) and sampling.
 - Alert thresholds per measurement type, with sound and pop-up.
 - Change history for edits to a measurement point.

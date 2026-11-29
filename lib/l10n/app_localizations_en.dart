@@ -3991,6 +3991,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mapColorScaleTitle => 'Colored quantity';
 
   @override
+  String get mapScaleRangeSettings => 'Color scale range';
+
+  @override
+  String get mapScaleAutomatic => 'Automatic';
+
+  @override
+  String get mapScaleManual => 'Manual';
+
+  @override
+  String get mapScaleMinimum => 'Lower bound';
+
+  @override
+  String get mapScaleMaximum => 'Upper bound';
+
+  @override
+  String get mapScaleInvalidNumber => 'Enter a valid number.';
+
+  @override
+  String get mapScaleInvalidRange =>
+      'The upper bound must be greater than the lower bound.';
+
+  @override
+  String get mapScaleHideOutside => 'Hide points outside the range';
+
+  @override
+  String get mapScaleOutsideHint =>
+      'When off, points outside the range are gray. They are always excluded from interpolation.';
+
+  @override
+  String get mapScaleOutsideLegend => 'Outside range';
+
+  @override
   String get mapInterpolationTitle => 'Interpolation layer';
 
   @override

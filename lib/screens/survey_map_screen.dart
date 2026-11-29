@@ -33,6 +33,7 @@ import '../services/dose_unit_converter.dart';
 import '../services/plan_georeference.dart';
 import '../services/source_search.dart';
 import '../services/display_units.dart';
+import '../services/number_input.dart';
 import '../services/unit_format.dart';
 import '../services/screenshot_service.dart';
 import 'map_area_dialog.dart';
@@ -115,6 +116,16 @@ class _ScaleOption {
   String get unit => key.unit;
 }
 
+class _ManualScale {
+  const _ManualScale(this.min, this.max, this.hideOutside);
+
+  final double min;
+  final double max;
+  final bool hideOutside;
+
+  bool contains(double value) => value >= min && value <= max;
+}
+
 /// A felmérés pontjait jeleníti meg térképen (OpenStreetMap csempék), a
 /// a kiválasztott mennyiség szerint színezve (a többi mérés egyszínű ikonnal), és
 /// a bejárt útvonalat (időrendi sorrend)
@@ -152,6 +163,8 @@ class _SurveyMapScreenState extends State<SurveyMapScreen> {
   double _zoom = 16; // a térkép nagyítása: a forrás-feliratok ettől látszanak
   static const _sourceLabelMinZoom = 17.0;
   _ScaleKey? _scaleKey; // a színezett mennyiség (nincs kiválasztva: a dózisteljesítmény)
+  _ManualScale? _manualScale;
+  _ScaleKey? _manualScaleKey;
   bool _showInterpolation = false; // becsült (IDW) felület réteg
   Object? _interpSource; // az utoljára kiszámolt felület pontlistája (_points azonossága)
   _ScaleKey? _interpKey; // és mennyisége
@@ -560,13 +573,44 @@ class _SurveyMapScreenState extends State<SurveyMapScreen> {
                     items: _scaleMenuItems(sheetContext, options),
                     onChanged: (v) {
                       if (v != null) {
-                        changed(() => _scaleKey = v);
+                        changed(() {
+                          if (v != active?.key) {
+                            _manualScale = null;
+                            _manualScaleKey = null;
+                            _invalidateInterpolation();
+                          }
+                          _scaleKey = v;
+                        });
                       } else {
                         setSheet(() {
                           scaleFieldEpoch++;
                         });
                       }
                     },
+                  ),
+                  TextButton.icon(
+                    onPressed: () async {
+                      final samples = _scaleSamples(active!.key, _points);
+                      final limits = _range(samples.map((s) => s.$2));
+                      final result = await showDialog<(_ManualScale?,)>(
+                        context: sheetContext,
+                        builder: (_) => _ScaleRangeDialog(
+                          option: active,
+                          automaticRange: limits,
+                          manual: _manualScale,
+                        ),
+                      );
+                      if (result == null || !sheetContext.mounted || !mounted) {
+                        return;
+                      }
+                      changed(() {
+                        _manualScale = result.$1;
+                        _manualScaleKey = result.$1 == null ? null : active.key;
+                        _invalidateInterpolation();
+                      });
+                    },
+                    icon: const Icon(Icons.tune),
+                    label: Text(loc.mapScaleRangeSettings),
                   ),
                   if (_showInterpolation)
                     Padding(
@@ -654,6 +698,12 @@ class _SurveyMapScreenState extends State<SurveyMapScreen> {
     if (!mounted) return;
     setState(() {
       _points = points.map(withCurrentDoseUnit).toList();
+      if (_manualScale != null &&
+          _manualScaleKey != _activeOption(_scaleOptions(context))?.key) {
+        _manualScale = null;
+        _manualScaleKey = null;
+        _invalidateInterpolation();
+      }
       _initTimeRange();
       _areas = areas;
       _lines = lines;
@@ -790,9 +840,10 @@ class _SurveyMapScreenState extends State<SurveyMapScreen> {
     return null;
   }
 
-  List<(MeasurementPoint, double)> _scaleSamples(_ScaleKey key) {
+  List<(MeasurementPoint, double)> _scaleSamples(
+      _ScaleKey key, List<MeasurementPoint> points) {
     final out = <(MeasurementPoint, double)>[];
-    for (final p in _shownPoints) {
+    for (final p in points) {
       final v = _scaleValue(key, p);
       if (v != null) out.add((p, v));
     }
@@ -811,21 +862,42 @@ class _SurveyMapScreenState extends State<SurveyMapScreen> {
 
   /// Zöld (legkisebb) → piros (legnagyobb) skála.
   static Color _scaleColor(double v, double lo, double hi) {
-    final raw = hi == lo ? 0.5 : (v - lo) / (hi - lo);
+    final span = hi - lo;
+    final raw = hi == lo
+        ? 0.5
+        : span.isFinite
+            ? (v - lo) / span
+            : (v / 2 - lo / 2) / (hi / 2 - lo / 2);
     final t = raw < 0 ? 0.0 : (raw > 1 ? 1.0 : raw);
     return Color.lerp(Colors.green, Colors.red, t)!;
+  }
+
+  (double, double) _scaleLimits(List<(MeasurementPoint, double)> samples) {
+    final manual = _manualScale;
+    return manual == null
+        ? _range(samples.map((s) => s.$2))
+        : (manual.min, manual.max);
   }
 
   Map<int, Color> _computeColors(_ScaleKey? key) {
     final colors = <int, Color>{};
     if (key == null) return colors;
-    final samples = _scaleSamples(key);
+    final samples = _scaleSamples(key, _points);
     if (samples.isEmpty) return colors;
-    final (lo, hi) = _range(samples.map((s) => s.$2));
+    final (lo, hi) = _scaleLimits(samples);
     for (final (p, v) in samples) {
-      colors[p.id!] = _scaleColor(v, lo, hi);
+      colors[p.id!] = _manualScale != null && !_manualScale!.contains(v)
+          ? Colors.grey.shade400
+          : _scaleColor(v, lo, hi);
     }
     return colors;
+  }
+
+  void _invalidateInterpolation() {
+    _interpToken++;
+    _interpSource = null;
+    _interpJobSource = null;
+    _interpPolys = const [];
   }
 
   /// A becsült felület (IDW) cellái a kiválasztott mennyiségre. A számítás
@@ -845,7 +917,12 @@ class _SurveyMapScreenState extends State<SurveyMapScreen> {
   void _startInterpolation(_ScaleKey key) {
     final src = _shownPoints;
     final token = ++_interpToken;
-    final grid = _idwPrepare(_scaleSamples(key));
+    final manual = _manualScale;
+    final samples = _scaleSamples(key, src)
+        .where((s) => manual == null || manual.contains(s.$2))
+        .toList();
+    final scaleSamples = _scaleSamples(key, _points);
+    final grid = _idwPrepare(samples, _scaleLimits(scaleSamples));
     if (grid == null) {
       _interpSource = src;
       _interpKey = key;
@@ -883,7 +960,8 @@ class _SurveyMapScreenState extends State<SurveyMapScreen> {
 
   /// Az IDW-előkészítés: a mintapontok rácskoordinátái és a rács geometriája.
   /// A fő szálon fut, mert csak O(n) munka.
-  static _IdwGrid? _idwPrepare(List<(MeasurementPoint, double)> samples) {
+  static _IdwGrid? _idwPrepare(
+      List<(MeasurementPoint, double)> samples, (double, double) limits) {
     if (samples.length < 3) return null;
     final lat0 = samples.map((s) => s.$1.latitude).reduce((a, b) => a + b) /
         samples.length;
@@ -902,7 +980,7 @@ class _SurveyMapScreenState extends State<SurveyMapScreen> {
     final cell = math.max(span / 50, 1.0);
     final nx = (maxX - minX) ~/ cell + 1;
     final ny = (maxY - minY) ~/ cell + 1;
-    final (lo, hi) = _range(vs);
+    final (lo, hi) = limits;
     return _IdwGrid(
       lat0: lat0,
       lon0: lon0,
@@ -998,22 +1076,25 @@ class _SurveyMapScreenState extends State<SurveyMapScreen> {
   }
 
   Widget _buildLegend(
-      AppLocalizations loc, _ScaleOption? active, Map<int, Color> colors) {
+      AppLocalizations loc, _ScaleOption? active, Map<int, Color> colors,
+      List<MeasurementPoint> visiblePoints) {
     final others = <MeasurementType>{};
     if (_showPoints) {
-      for (final p in _shownPoints) {
+      for (final p in visiblePoints) {
         if (!colors.containsKey(p.id)) others.add(_kindOf(p));
       }
     }
     final samples = active == null
         ? const <(MeasurementPoint, double)>[]
-        : _scaleSamples(active.key);
+        : _scaleSamples(active.key, _points);
     final hasScale = active != null &&
         samples.isNotEmpty &&
         (_showPoints || _showInterpolation);
     if (!hasScale && others.isEmpty) return const SizedBox.shrink();
-    final (lo, hi) = _range(samples.map((s) => s.$2));
-    String fmt(double v) => '${double.parse(v.toStringAsFixed(4))}';
+    final (lo, hi) = _scaleLimits(samples);
+    String fmt(double v) => _manualScale == null
+        ? '${double.parse(v.toStringAsFixed(4))}'
+        : '$v';
     const style = TextStyle(fontSize: 11, color: Colors.black87);
     return Container(
       padding: const EdgeInsets.all(8),
@@ -1048,6 +1129,15 @@ class _SurveyMapScreenState extends State<SurveyMapScreen> {
                 ],
               ),
             ),
+            if (_manualScale != null && !_manualScale!.hideOutside)
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.circle, size: 12, color: Colors.grey.shade400),
+                  const SizedBox(width: 6),
+                  Text(loc.mapScaleOutsideLegend, style: style),
+                ],
+              ),
             if (_showInterpolation)
               Padding(
                 padding: const EdgeInsets.only(top: 4),
@@ -1110,9 +1200,9 @@ class _SurveyMapScreenState extends State<SurveyMapScreen> {
   }
 
   /// Azonos koordinátájú pontok (másolatok) csoportjai: egy jelölő, számlálóval.
-  List<List<MeasurementPoint>> _pointGroups() {
+  List<List<MeasurementPoint>> _pointGroups(List<MeasurementPoint> points) {
     final byPos = <String, List<MeasurementPoint>>{};
-    for (final p in _shownPoints) {
+    for (final p in points) {
       byPos.putIfAbsent('${p.latitude}|${p.longitude}', () => []).add(p);
     }
     return byPos.values.toList();
@@ -1994,16 +2084,20 @@ class _SurveyMapScreenState extends State<SurveyMapScreen> {
       _stopPlayback();
       _manualHi = null;
       _singleMoment = on;
+      if (!on) {
+        _rangeStart = _tMin;
+        _rangeEnd = _tMax;
+      }
       _syncStart();
       _updateShown();
     });
   }
 
-  void _onMomentDragged(double ms) {
+  void _onMomentDragged(double offset) {
     setState(() {
       _stopPlayback();
       _manualHi = null;
-      _rangeEnd = _msToDate(ms);
+      _rangeEnd = _offsetToTime(offset);
       _syncStart();
       _updateShown();
     });
@@ -2224,14 +2318,17 @@ class _SurveyMapScreenState extends State<SurveyMapScreen> {
     setState(() {
       _stopPlayback();
       _manualHi = null;
-      _rangeStart = _msToDate(v.start);
-      _rangeEnd = _msToDate(v.end);
+      _rangeStart = _offsetToTime(v.start);
+      _rangeEnd = _offsetToTime(v.end);
       _updateShown();
     });
   }
 
-  DateTime _msToDate(double ms) =>
-      DateTime.fromMillisecondsSinceEpoch(ms.round());
+  double _timeOffset(DateTime time) =>
+      time.difference(_tMin!).inMicroseconds.toDouble();
+
+  DateTime _offsetToTime(double offset) =>
+      _tMin!.add(Duration(microseconds: offset.round()));
 
   void _togglePlay() {
     if (_playing) {
@@ -2244,7 +2341,9 @@ class _SurveyMapScreenState extends State<SurveyMapScreen> {
     setState(() {
       _manualHi = null;
       // A vég elérése után a lejátszás a kezdettől indul újra.
-      if (_rangeEnd == null || !_rangeEnd!.isBefore(tMax)) _rangeEnd = start;
+      if (_rangeEnd == null || !_rangeEnd!.isBefore(tMax)) {
+        _rangeEnd = _singleMoment ? _tMin : start;
+      }
       _playing = true;
       _syncStart();
       _updateShown();
@@ -2327,9 +2426,9 @@ class _SurveyMapScreenState extends State<SurveyMapScreen> {
                           Text(_dateFormat.format(end),
                               textAlign: TextAlign.center),
                           Slider(
-                            min: tMin.millisecondsSinceEpoch.toDouble(),
-                            max: tMax.millisecondsSinceEpoch.toDouble(),
-                            value: end.millisecondsSinceEpoch.toDouble(),
+                            min: 0,
+                            max: _timeOffset(tMax),
+                            value: _timeOffset(end),
                             onChanged: _onMomentDragged,
                           ),
                         ],
@@ -2350,11 +2449,11 @@ class _SurveyMapScreenState extends State<SurveyMapScreen> {
                             ],
                           ),
                           RangeSlider(
-                            min: tMin.millisecondsSinceEpoch.toDouble(),
-                            max: tMax.millisecondsSinceEpoch.toDouble(),
+                            min: 0,
+                            max: _timeOffset(tMax),
                             values: RangeValues(
-                              start.millisecondsSinceEpoch.toDouble(),
-                              end.millisecondsSinceEpoch.toDouble(),
+                              _timeOffset(start),
+                              _timeOffset(end),
                             ),
                             onChanged: _onRangeDragged,
                           ),
@@ -2431,6 +2530,13 @@ class _SurveyMapScreenState extends State<SurveyMapScreen> {
     final scaleOptions = _scaleOptions(context);
     final activeScale = _activeOption(scaleOptions);
     final colors = _computeColors(activeScale?.key);
+    final manual = _manualScale;
+    final visiblePoints = manual == null || !manual.hideOutside || activeScale == null
+        ? _shownPoints
+        : _shownPoints.where((p) {
+            final value = _scaleValue(activeScale.key, p);
+            return value == null || manual.contains(value);
+          }).toList();
     final routePoints = _shownPoints.map((p) => ll.LatLng(p.latitude, p.longitude)).toList();
     final d = _draw;
     final previewColor = d == null ? Colors.blue : Color(d.draft.colorArgb);
@@ -2654,12 +2760,20 @@ class _SurveyMapScreenState extends State<SurveyMapScreen> {
               ..._measureLayers(),
               if (_showPoints)
               MarkerLayer(
-                markers: _pointGroups().map((group) {
+                markers: _pointGroups(visiblePoints).map((group) {
                   final p = group.first;
                   // A csoport azon pontja, amelyiknek van színezhető értéke (ha van).
                   final rep = group.firstWhere(
-                      (q) => colors.containsKey(q.id),
-                      orElse: () => p);
+                      (q) {
+                        final value = activeScale == null
+                            ? null
+                            : _scaleValue(activeScale.key, q);
+                        return value != null &&
+                            (manual == null || manual.contains(value));
+                      },
+                      orElse: () => group.firstWhere(
+                          (q) => colors.containsKey(q.id),
+                          orElse: () => p));
                   final scaled = colors.containsKey(rep.id);
                   final kind = _kindOf(rep);
                   final style = _kindStyle[kind];
@@ -2703,7 +2817,7 @@ class _SurveyMapScreenState extends State<SurveyMapScreen> {
           Positioned(
               right: 8,
               bottom: 8,
-              child: _buildLegend(loc, activeScale, colors)),
+              child: _buildLegend(loc, activeScale, colors, visiblePoints)),
           if (d != null)
             Positioned(
               top: 8,
@@ -2760,6 +2874,127 @@ class _SurveyMapScreenState extends State<SurveyMapScreen> {
             ),
         ]),
       ),
+    );
+  }
+}
+
+class _ScaleRangeDialog extends StatefulWidget {
+  const _ScaleRangeDialog({
+    required this.option,
+    required this.automaticRange,
+    required this.manual,
+  });
+
+  final _ScaleOption option;
+  final (double, double) automaticRange;
+  final _ManualScale? manual;
+
+  @override
+  State<_ScaleRangeDialog> createState() => _ScaleRangeDialogState();
+}
+
+class _ScaleRangeDialogState extends State<_ScaleRangeDialog> {
+  final _formKey = GlobalKey<FormState>();
+  late final TextEditingController _minController;
+  late final TextEditingController _maxController;
+  late bool _manual;
+  late bool _hideOutside;
+
+  @override
+  void initState() {
+    super.initState();
+    final manual = widget.manual;
+    _manual = manual != null;
+    _hideOutside = manual?.hideOutside ?? false;
+    _minController = TextEditingController(
+        text: '${manual?.min ?? widget.automaticRange.$1}');
+    _maxController = TextEditingController(
+        text: '${manual?.max ?? widget.automaticRange.$2}');
+  }
+
+  @override
+  void dispose() {
+    _minController.dispose();
+    _maxController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    return AlertDialog(
+      title: Text(loc.mapScaleRangeSettings),
+      content: SingleChildScrollView(
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text('${widget.option.label} (${widget.option.unit})'),
+              const SizedBox(height: 12),
+              SegmentedButton<bool>(
+                showSelectedIcon: false,
+                segments: [
+                  ButtonSegment(value: false, label: Text(loc.mapScaleAutomatic)),
+                  ButtonSegment(value: true, label: Text(loc.mapScaleManual)),
+                ],
+                selected: {_manual},
+                onSelectionChanged: (v) => setState(() => _manual = v.first),
+              ),
+              if (_manual) ...[
+                TextFormField(
+                  controller: _minController,
+                  keyboardType: const TextInputType.numberWithOptions(
+                      signed: true, decimal: true),
+                  decoration: InputDecoration(labelText: loc.mapScaleMinimum),
+                  validator: (value) => parseDecimal(value ?? '') == null
+                      ? loc.mapScaleInvalidNumber
+                      : null,
+                ),
+                TextFormField(
+                  controller: _maxController,
+                  keyboardType: const TextInputType.numberWithOptions(
+                      signed: true, decimal: true),
+                  decoration: InputDecoration(labelText: loc.mapScaleMaximum),
+                  validator: (value) {
+                    final max = parseDecimal(value ?? '');
+                    if (max == null) return loc.mapScaleInvalidNumber;
+                    final min = parseDecimal(_minController.text);
+                    return min != null && min >= max
+                        ? loc.mapScaleInvalidRange
+                        : null;
+                  },
+                ),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(loc.mapScaleHideOutside),
+                  subtitle: Text(loc.mapScaleOutsideHint),
+                  value: _hideOutside,
+                  onChanged: (v) => setState(() => _hideOutside = v),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(loc.cancelButton),
+        ),
+        FilledButton(
+          onPressed: () {
+            if (!_formKey.currentState!.validate()) return;
+            final scale = _manual
+                ? _ManualScale(parseDecimal(_minController.text)!,
+                    parseDecimal(_maxController.text)!, _hideOutside)
+                : null;
+            Navigator.of(context).pop((scale,));
+          },
+          child: Text(loc.saveButton),
+        ),
+      ],
     );
   }
 }

@@ -4006,6 +4006,37 @@ class AppLocalizationsHu extends AppLocalizations {
   String get mapColorScaleTitle => 'Színezett mennyiség';
 
   @override
+  String get mapScaleRangeSettings => 'Színskála tartománya';
+
+  @override
+  String get mapScaleAutomatic => 'Automatikus';
+
+  @override
+  String get mapScaleManual => 'Kézi';
+
+  @override
+  String get mapScaleMinimum => 'Alsó határ';
+
+  @override
+  String get mapScaleMaximum => 'Felső határ';
+
+  @override
+  String get mapScaleInvalidNumber => 'Adj meg egy érvényes számot.';
+
+  @override
+  String get mapScaleInvalidRange => 'A felső határ legyen nagyobb az alsónál.';
+
+  @override
+  String get mapScaleHideOutside => 'Tartományon kívüli pontok elrejtése';
+
+  @override
+  String get mapScaleOutsideHint =>
+      'Kikapcsolva a tartományon kívüli pontok szürkék. Az interpolációból mindenképpen kimaradnak.';
+
+  @override
+  String get mapScaleOutsideLegend => 'Tartományon kívül';
+
+  @override
   String get mapInterpolationTitle => 'Interpolációs réteg';
 
   @override

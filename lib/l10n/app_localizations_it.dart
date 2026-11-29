@@ -4035,6 +4035,38 @@ class AppLocalizationsIt extends AppLocalizations {
   String get mapColorScaleTitle => 'Grandezza colorata';
 
   @override
+  String get mapScaleRangeSettings => 'Intervallo della scala cromatica';
+
+  @override
+  String get mapScaleAutomatic => 'Automatico';
+
+  @override
+  String get mapScaleManual => 'Manuale';
+
+  @override
+  String get mapScaleMinimum => 'Limite inferiore';
+
+  @override
+  String get mapScaleMaximum => 'Limite superiore';
+
+  @override
+  String get mapScaleInvalidNumber => 'Inserire un numero valido.';
+
+  @override
+  String get mapScaleInvalidRange =>
+      'Il limite superiore deve essere maggiore di quello inferiore.';
+
+  @override
+  String get mapScaleHideOutside => 'Nascondi i punti fuori intervallo';
+
+  @override
+  String get mapScaleOutsideHint =>
+      'Altrimenti i punti fuori intervallo sono grigi. Sono sempre esclusi dall\'interpolazione.';
+
+  @override
+  String get mapScaleOutsideLegend => 'Fuori intervallo';
+
+  @override
   String get mapInterpolationTitle => 'Livello di interpolazione';
 
   @override

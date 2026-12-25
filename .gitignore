@@ -70,3 +70,13 @@ coverage/
 landingpage/downloads/
 /dist/
 *.dmg
+
+
+
+android/key.properties
+*.jks
+# Build artifacts and local dumps (do not commit)
+*.exe
+schema_*.sql
+analyze.txt
+cold.log

@@ -4985,12 +4985,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get displayOffShort => 'apagada';
 
   @override
-  String get signBigText => 'Letras grandes';
-
-  @override
-  String get signBigTextHint =>
-      'Las letras ocupan toda la altura de la pantalla.';
-
-  @override
   String get signSpeed => 'Velocidad de desplazamiento';
+
+  @override
+  String get signTextSize => 'Tamaño de letra';
+
+  @override
+  String get signTextSizeSmall => 'pequeña';
+
+  @override
+  String get signTextSizeTall => 'alta';
+
+  @override
+  String get signTextSizeLarge => 'grande';
 }

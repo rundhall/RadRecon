@@ -35,7 +35,7 @@
       <div class="container">
 
 <h1>RadRecon Benutzerhandbuch</h1>
-<p>Zuletzt aktualisiert: 01.11.2026</p>
+<p>Zuletzt aktualisiert: 27.12.2026</p>
 <p>Die App ist in sechs Sprachen verfügbar: Ungarisch, Englisch, Deutsch, Spanisch, Französisch und Italienisch. In diesem Handbuch stehen die Bezeichnungen von Schaltflächen und Menüpunkten in fett, so wie sie in der deutschen Fassung der App erscheinen.</p>
 
 <h2>Inhalt</h2>
@@ -68,7 +68,7 @@
 <ul>
 <li><strong>Sprache:</strong> Ungarisch, Englisch, Deutsch, Spanisch, Französisch, Italienisch oder die Sprache des Telefons.</li>
 <li><strong>Darstellung:</strong> helles, dunkles oder System-Design.</li>
-<li><strong>Alarmschwellen:</strong> ein Grenzwert je Messart. Erreicht oder überschreitet ein erfasster Wert ihn, warnt die App mit Ton und Pop-up. Bleibt ein Feld leer, gibt es für diese Art keinen Alarm.</li>
+<li><strong>Alarmschwellen:</strong> je Messart eine Warn- und eine Alarmstufe. Oberhalb der Warnstufe werden die Anzeige der automatischen Erfassung und die externen Anzeigen gelb, oberhalb der Alarmstufe rot, und erreicht ein erfasster Wert die Alarmstufe, warnt die App mit Ton und Pop-up. Die Warnstufe muss unter der Alarmstufe liegen. Bleibt ein Feld leer, wird die Stufe nicht verwendet.</li>
 <li><strong>Ablaufbenachrichtigungen:</strong> standardmäßig aus. Eingeschaltet erinnert die App um 8:00 Uhr an bevorstehende Abläufe von Quellen (Nutzungsdauer, Prüfung) und Personen (ärztliche Untersuchung, Unterweisung). Sie wählen den Vorlauf: am Tag selbst, 1 Tag, 2 Tage oder 1 Woche vorher. Benachrichtigungen müssen in den Telefoneinstellungen erlaubt sein.</li>
 <li><strong>Firma wechseln:</strong> öffnet den Firmenwechsel, siehe Kapitel 7.</li>
 <li><strong>Datenbank in Datei speichern / Datenbank aus Datei laden:</strong> speichert alle Daten (Messkampagnen, Punkte, Messgeräte, Quellen, Personen, auf der Karte markierte Bereiche, Fotos und Anhänge) in einer Sicherungsdatei oder lädt eine solche Datei, zum Beispiel auf einem neuen Handy. Das Laden überschreibt alle Daten auf dem Gerät.</li>
@@ -240,10 +240,26 @@
 <li><strong>Einheitenrechner:</strong> rechnet Werte zwischen den in der App verwendeten Einheiten um: Dosis, Dosisleistung, Aktivität, Aktivitätskonzentration, Oberflächenkontamination, Zählrate, Länge, Fläche, Volumen, Masse, Temperatur, Druck, Geschwindigkeit, Zeit, Bestrahlungsstärke, Niederschlagsintensität, Aerosol-Massenkonzentration und Gaskonzentration. Tippen Sie auf eine Zeile, um den Wert in diese Einheit umzurechnen; sie wird dann zur Ausgangseinheit. Für die Umrechnung zwischen Massen- und Volumenkonzentration eines Gases wird die molare Masse benötigt: Wählen Sie das Gas aus der Liste, um sie einzutragen (die Liste umfasst 22 Gase; VOC und NOx haben keine molare Masse und müssen von Hand eingegeben werden). Die Umrechnung geht von 25 °C und 1 atm aus. Die Einheit %LEL lässt sich nicht umrechnen, weil sie vom Grenzwert des Gases abhängt.</li>
 <li><strong>Quellensuche:</strong> schätzt aus den bereits erfassten Punkten der Messkampagne die Richtung, in der die gewählte Messart ansteigt. Bei weniger als 4 Punkten wird die Schätzung als unzuverlässig gekennzeichnet. Erfassen Sie weitere Punkte an verschiedenen Stellen des Suchgebiets.</li>
 </ul>
-<p>Der Bildschirm der automatischen Aufzeichnung zeichnet während des Laufs ein Zeitdiagramm der Messwerte, mit der Alarmschwelle als rot gestrichelter Linie, sodass die Änderung des Messwerts sichtbar ist. Das Diagramm behält die letzten 2 Stunden bei einer Abtastung pro Sekunde und wird nicht gespeichert. Der Isotopenrechner kann dieselben Abschirmschichten verwenden und zeigt dann das Ergebnis ohne und mit Abschirmung.</p>
+<p>Während des Laufs zeigt der Bildschirm der automatischen Aufzeichnung eine Instrumentenanzeige (siehe unten). Das Diagramm behält die letzten 2 Stunden bei einer Abtastung pro Sekunde und wird nicht gespeichert. Der Isotopenrechner kann dieselben Abschirmschichten verwenden und zeigt dann das Ergebnis ohne und mit Abschirmung.</p>
 
 
 <p>Auf dem Bildschirm für die automatische Aufzeichnung kannst du im Abschnitt <strong>Aufzuzeichnende Kanäle</strong> Werte mehrerer Messgeräte gleichzeitig auswählen, zum Beispiel die Zählrate des einen und die Gaskonzentration des anderen. Für die Dosisberechnung kann höchstens ein Dosisleistungskanal gewählt werden.</p>
+<h3 id="instrument-display">Instrumentenanzeige</h3>
+<p>Auf dem Bildschirm der automatischen Erfassung erscheint der Wert des gewählten Kanals in großen Ziffern, daneben bis zu zwei weitere gewählte Kanäle und darunter ein Balkendiagramm der letzten Messungen. Das Diagramm ist zugleich Skala: Warn- und Alarmstufe sind gestrichelte Linien, und jeder Balken ist nach seiner Stufe blau, gelb oder rot. Die obere Leiste zeigt die höchste Stufe: Messung läuft, Warnstufe überschritten oder Alarmstufe überschritten. Das Telefon vibriert bei einer Warnung kurz und bei einem Alarm stark.</p>
+<h3 id="external-displays">Externe Anzeigen</h3>
+<p>Der Wert des in der automatischen Erfassung angezeigten Kanals kann an die LED-Anzeigen von Timer Sidekick und Match Sidekick gehen oder an ein anderes Telefon, auf dem RadRecon als Anzeige läuft. Öffnen Sie <strong>Externe Anzeigen</strong> in den Einstellungen oder in der oberen Leiste der automatischen Erfassung.</p>
+<ul>
+<li><strong>Messwert auf Anzeigen ausgeben:</strong> eingeschaltet geht jeder neue Messwert an die Anzeigen der Liste.</li>
+<li><strong>Bild auf der Anzeige:</strong> Wert und die letzten 16 Messungen als Balken, nur der Wert in doppelt hohen Ziffern oder Lauftext mit Einheit. Eine Vorschau des gewählten Bildes ist zu sehen.</li>
+<li><strong>Normale Farbe:</strong> gelb ab der Warnstufe, rot ab der Alarmstufe.</li>
+<li><strong>Oberhalb der Alarmstufe:</strong> der Wert kann blinken und der Summer der Anzeige ertönen (eine Telefonanzeige vibriert).</li>
+<li><strong>Suchen und IP-Adresse eingeben:</strong> eine Anzeige kommt per Suche oder mit ihrer Adresse in die Liste. Eine entfernte Anzeige kommt nicht von selbst zurück.</li>
+</ul>
+<p>Tippen Sie auf eine Anzeige, um ihr einen Namen zu geben (zum Beispiel Eingang) und Status, Firmware-Version und Akku zu sehen. Hier stellen Sie Helligkeit und Drehung ein, die sich die Anzeige merkt, schalten das Bild ein und aus und finden Testbild, Summertest, Entsperren mit Passwort und Firmware-Update. Eine passwortgeschützte Anzeige wird mit dem in Timer Sidekick oder Match Sidekick festgelegten Passwort entsperrt. Ist die Anzeige ohne Passwort mit dem gemeinsamen Schlüssel von Timer Sidekick/Match Sidekick eingerichtet, kann RadRecon sie nicht steuern: Legen Sie dort ein Passwort fest. LED-Anzeigen brauchen Firmware 1.1.20 oder neuer.</p>
+<h3 id="warning-sign">Warnanzeige</h3>
+<p>Die <strong>Warnanzeige</strong> in der oberen Leiste des Hauptbildschirms informiert die Anwesenden ohne Messung. Das Zeichen kann Strahlungsgefahr, Biogefährdung, Chemikalie, giftiger Stoff, allgemeine Warnung, Zutritt verboten oder Information sein, dazu ein Lauftext aus fertigen Sätzen oder eigenem Text. Die Anzeige kann nur das Zeichen, nur den Text oder beides abwechselnd zeigen. Einstellbar sind Textfarbe, Schriftgröße (klein, hoch oder groß), Lauftempo und ob das Zeichen blinkt. Wählen Sie die Anzeigen und tippen Sie auf <strong>Anzeigen</strong>. Auf diesen Anzeigen pausiert der Messwert, bis Sie das Schild mit <strong>Abnehmen</strong> entfernen. Die LED-Anzeige schreibt die Umlaute der meisten europäischen Sprachen; fehlende Buchstaben werden ersetzt.</p>
+<h3 id="phone-display">Telefon als Anzeige</h3>
+<p>Ein zweites Telefon kann Anzeige sein: Starten Sie sie mit dem Telefonsymbol in der Kopfzeile der externen Anzeigen. Sie verhält sich wie eine LED-Anzeige, das steuernde Telefon findet sie per Suche. Sie kann ein eigenes Passwort haben, das beim Entsperren auch auf dem steuernden Telefon einzugeben ist. Der Bildschirm bleibt an, solange diese Seite offen ist.</p>
 <h2 id="m13">13. Abschließen, Export und Import</h2>
 <ul>
 <li><strong>Begehung abschließen:</strong> das Protokoll zeigt dann das Datum als Endzeit. Punkte werden nicht gesperrt und lassen sich weiter bearbeiten.</li>
@@ -264,6 +280,7 @@
 <li><strong>Kein Kartenhintergrund:</strong> die Kartenkacheln benötigen eine Internetverbindung.</li>
 <li><strong>Keine Ablaufbenachrichtigungen:</strong> schalten Sie sie in den Einstellungen ein und erlauben Sie Benachrichtigungen für RadRecon in den Telefoneinstellungen.</li>
 <li><strong>Schlechte GPS-Genauigkeit:</strong> nutzen Sie im Punktbildschirm im Stehen <strong>Gemitteltes GPS</strong>, siehe Abschnitt 9.</li>
+<li><strong>Die Anzeige zeigt nichts oder reagiert nicht:</strong> Telefon und Anzeige müssen im selben WLAN sein. Entsperren Sie eine passwortgeschützte Anzeige mit ihrem Passwort. Läuft Timer Sidekick oder Match Sidekick auf demselben Telefon, schließen Sie es, da sie denselben Netzwerkport nutzen. LED-Anzeigen brauchen Firmware 1.1.20 oder neuer.</li>
 </ul>
 <p>Bleibt ein Problem bestehen, schreiben Sie an <a href="mailto:info@radrecon.hu">info@radrecon.hu</a>.</p>
 

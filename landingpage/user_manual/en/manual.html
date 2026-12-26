@@ -35,7 +35,7 @@
       <div class="container">
 
 <h1>RadRecon User Manual</h1>
-<p>Last updated: 01.11.2026</p>
+<p>Last updated: 27.12.2026</p>
 
 <h2>Contents</h2>
 <ol>
@@ -67,7 +67,7 @@
 <ul>
 <li><strong>Language:</strong> Hungarian, English, German, Spanish, French or Italian, or the phone language.</li>
 <li><strong>Appearance:</strong> light, dark or system theme.</li>
-<li><strong>Alert thresholds:</strong> a limit for each measurement type. When a recorded value reaches or exceeds it, the App warns you with a sound and a pop-up. Leave a field empty for no alert on that type.</li>
+<li><strong>Alert thresholds:</strong> a warning and an alarm level for each measurement type. Above the warning level the automatic logging display and the external displays turn yellow, above the alarm level red, and when a recorded value reaches the alarm level, the App warns you with a sound and a pop-up. The warning level must be lower than the alarm level. Leave a field empty to not use that level.</li>
 <li><strong>Expiry notifications:</strong> off by default. When switched on, the App reminds you at 8:00 about upcoming expiry dates of sources (service life, inspection) and persons (medical exam, training). Choose how far ahead: on the day, 1 day, 2 days or 1 week before. Notifications must be allowed in the phone settings.</li>
 <li><strong>Switch company:</strong> opens the company switcher, see section 7.</li>
 <li><strong>Save database to file / Load database from file:</strong> saves all data (surveys, points, instruments, sources, persons, marked map areas, photos and attached files) to one backup file, or loads such a file, for example on a new phone. Loading overwrites all data currently on the device.</li>
@@ -239,10 +239,26 @@
 <li><strong>Unit converter:</strong> converts values between the units used in the App: dose, dose rate, activity, activity concentration, surface contamination, count rate, length, area, volume, mass, temperature, pressure, speed, time, irradiance, precipitation rate, aerosol mass concentration and gas concentration. Tap a row to convert the value to that unit; it then becomes the source unit. To convert between the mass and the volume concentration of a gas, the molar mass is needed. Choose the gas from the list to fill it in: 22 gases are listed, while VOC and NOx have no molar mass and it must be entered by hand. The conversion assumes 25 °C and 1 atm. The %LEL unit cannot be converted, because it depends on the limit of the gas.</li>
 <li><strong>Source search:</strong> estimates the direction in which the selected measurement type increases, from the points already recorded in the survey. With fewer than 4 points the estimate is flagged as unreliable. Take more points at different spots in the search area.</li>
 </ul>
-<p>The automatic logging screen draws a time chart of the readings while it runs, with the alert threshold as a red dashed line, so you can see the change of the measured value. The chart keeps the last 2 hours at one-second sampling and is not saved. The isotope calculator can use the same shielding layers and then shows the unshielded and the shielded result.</p>
+<p>While it runs, the automatic logging screen shows an instrument display (see below). The chart keeps the last 2 hours at one-second sampling and is not saved. The isotope calculator can use the same shielding layers and then shows the unshielded and the shielded result.</p>
 
 
 <p>On the automatic logging screen, the <strong>Channels to record</strong> section lets you select values from several instruments at once, for example the count rate of one instrument and the gas concentration of another. At most one dose-rate channel can be selected for dose calculation.</p>
+<h3 id="instrument-display">Instrument display</h3>
+<p>On the automatic logging screen the value of the selected channel is shown in large digits, next to it up to two more selected channels, and below a bar chart of the latest readings. The chart is also a scale: the warning and alarm levels are dashed lines, and each bar is blue, yellow or red by its own level. The top strip shows the highest level: measuring, warning level exceeded or alarm level exceeded. The phone vibrates briefly at a warning and strongly at an alarm.</p>
+<h3 id="external-displays">External displays</h3>
+<p>The value of the channel shown in automatic logging can be sent to the LED displays of Timer Sidekick and Match Sidekick, or to another phone running RadRecon as a display. Open <strong>External displays</strong> in the Settings or in the top bar of the automatic logging screen.</p>
+<ul>
+<li><strong>Show the measured value on displays:</strong> when on, every new reading goes to the displays in the list.</li>
+<li><strong>Display layout:</strong> value and the last 16 readings as bars, the value alone in double-height digits, or scrolling text with the unit. A preview of the chosen layout is shown.</li>
+<li><strong>Normal colour:</strong> yellow at the warning level, red at the alarm level.</li>
+<li><strong>Above the alarm level:</strong> the value can blink and the display's buzzer can sound (a phone display vibrates).</li>
+<li><strong>Search and Enter IP address:</strong> a display is added by searching or by its address. A removed display does not come back by itself.</li>
+</ul>
+<p>Tap a display to give it a name (for example Entrance) and to see its status, firmware version and battery. Here you set the brightness and rotation, which the display remembers, switch the picture on and off, and find the test pattern, the buzzer test, unlocking with a password and the firmware update. A password protected display is unlocked with the password set in Timer Sidekick or Match Sidekick. If the display has no password and uses the shared Timer Sidekick/Match Sidekick key, RadRecon cannot control it: set a password for it there. LED displays need firmware 1.1.20 or later.</p>
+<h3 id="warning-sign">Warning display</h3>
+<p>The <strong>Warning display</strong> in the top bar of the main screen informs the people on site without a measurement. The sign can be radiation hazard, biohazard, chemical, toxic substance, general warning, no entry or information, with scrolling text from ready sentences or your own. The display can show the sign only, the text only, or both in turn. You can set the text colour, the letter size (small, tall or large), the scrolling speed, and whether the sign blinks. Select the displays and tap <strong>Show</strong>. On those displays the measured value pauses until you take the sign down with <strong>Take down</strong>. The LED display writes accented letters of most European languages; letters it lacks are replaced.</p>
+<h3 id="phone-display">Phone as display</h3>
+<p>A second phone can be a display: start it with the phone icon in the header of External displays. It behaves like an LED display and the controlling phone finds it by searching. It can have its own password, which must also be entered on the controlling phone when unlocking. The screen stays on while this page is open.</p>
 <h2 id="m13">13. Closing, exporting and importing</h2>
 <ul>
 <li><strong>Close survey:</strong> the protocol then shows the date as the end time. Points are not locked, so you can still edit them.</li>
@@ -263,6 +279,7 @@
 <li><strong>No map background:</strong> the map tiles need an internet connection.</li>
 <li><strong>No expiry notifications:</strong> switch them on in the settings and allow notifications for RadRecon in the phone settings.</li>
 <li><strong>Poor GPS accuracy:</strong> use <strong>Averaged GPS</strong> in the point screen while standing still, see section 9.</li>
+<li><strong>The display shows nothing or does not respond:</strong> the phone and the display must be on the same WiFi. Unlock a password protected display with its password. If Timer Sidekick or Match Sidekick runs on the same phone, close it, as they use the same network port. LED displays need firmware 1.1.20 or later.</li>
 </ul>
 <p>If a problem remains, write to <a href="mailto:info@radrecon.hu">info@radrecon.hu</a>.</p>
 

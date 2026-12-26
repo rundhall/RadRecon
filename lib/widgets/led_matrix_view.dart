@@ -159,7 +159,7 @@ class _LedPainter extends CustomPainter {
     final g = sign;
     if (g != null) {
       final hidden = g.blink && (ms ~/ ledBlinkMs).isOdd;
-      final span = g.text.length * 6 * g.size + ledColumns;
+      final span = g.text.length * ledSignCharWidth(g.size) + ledColumns;
       final px = g.pixelMs;
       var showIcon = false;
       var step = -1;
@@ -252,7 +252,7 @@ class _LedPainter extends CustomPainter {
           text: text,
           style: TextStyle(
             color: scrollColor,
-            fontSize: cell * 7.5 * scrollSize,
+            fontSize: cell * 7.5 * (scrollSize == 1 ? 1 : 2),
             height: 1,
             fontWeight: FontWeight.w700,
             fontFamily: 'monospace',
@@ -262,16 +262,16 @@ class _LedPainter extends CustomPainter {
         maxLines: 1,
       )..layout();
       // Mint a firmware: karakterenként 6 pixel, jobbról be, balra ki.
-      final charPx = 6 * scrollSize;
+      final charPx = ledSignCharWidth(scrollSize);
       final span = text.length * charPx + ledColumns;
       final step = scrollStep ?? (ms ~/ ledScrollPixelMs) % span;
       final widthCells = tp.width / cell;
       final scale = text.isEmpty ? 1.0 : (text.length * charPx) / widthCells;
       canvas.save();
       canvas.clipRect(Offset.zero & Size(cell * ledColumns, cell * ledColumns));
-      // Mint a firmware: kis betűnél 8 pixeles sor középen, nagynál a teljes magasság.
-      canvas.translate((ledColumns - step) * cell, (scrollSize == 2 ? 0.5 : 4) * cell);
-      canvas.scale(scale.clamp(0.5, 2.0), 1);
+      // Mint a firmware: kicsinél 8 pixeles sor középen, magasnál és nagynál a teljes magasság.
+      canvas.translate((ledColumns - step) * cell, (scrollSize == 1 ? 4 : 0.5) * cell);
+      canvas.scale(scale.clamp(0.25, 2.0), 1);
       tp.paint(canvas, Offset.zero);
       canvas.restore();
     }

@@ -4984,12 +4984,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String get displayOffShort => 'spento';
 
   @override
-  String get signBigText => 'Lettere grandi';
-
-  @override
-  String get signBigTextHint =>
-      'Le lettere occupano tutta l\'altezza del display.';
-
-  @override
   String get signSpeed => 'Velocità di scorrimento';
+
+  @override
+  String get signTextSize => 'Dimensione lettere';
+
+  @override
+  String get signTextSizeSmall => 'piccola';
+
+  @override
+  String get signTextSizeTall => 'alta';
+
+  @override
+  String get signTextSizeLarge => 'grande';
 }

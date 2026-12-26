@@ -3777,10 +3777,14 @@
   "@displayKeyForgotten": {},
   "displayOffShort": "kikapcsolva",
   "@displayOffShort": {},
-  "signBigText": "Nagy betűk",
-  "@signBigText": {},
-  "signBigTextHint": "A betűk a kijelző teljes magasságát kitöltik.",
-  "@signBigTextHint": {},
   "signSpeed": "Görgetés sebessége",
-  "@signSpeed": {}
+  "@signSpeed": {},
+  "signTextSize": "Betűméret",
+  "@signTextSize": {},
+  "signTextSizeSmall": "kicsi",
+  "@signTextSizeSmall": {},
+  "signTextSizeTall": "magas",
+  "@signTextSizeTall": {},
+  "signTextSizeLarge": "nagy",
+  "@signTextSizeLarge": {}
 }

@@ -35,7 +35,7 @@
       <div class="container">
 
 <h1>RadRecon felhasználói kézikönyv</h1>
-<p>Utolsó frissítés: 2026. 11. 01.</p>
+<p>Utolsó frissítés: 2026. 12. 27.</p>
 
 <h2>Tartalom</h2>
 <ol>
@@ -67,7 +67,7 @@
 <ul>
 <li><strong>Nyelv:</strong> magyar, angol, német, spanyol, francia vagy olasz, vagy a telefon nyelve.</li>
 <li><strong>Megjelenés:</strong> világos, sötét vagy rendszer téma.</li>
-<li><strong>Riasztási küszöbök:</strong> mérési típusonként egy határérték. Ha egy rögzített érték eléri vagy meghaladja, az app hangjelzéssel és felugró ablakkal figyelmeztet. Üresen hagyott mező esetén az adott típusra nincs riasztás.</li>
+<li><strong>Riasztási küszöbök:</strong> mérési típusonként figyelmeztetési és riasztási szint. A figyelmeztetési szint felett az automatikus mérés kijelzője és a külső kijelzők sárgára, a riasztási szint felett pirosra váltanak, és ha egy rögzített érték eléri a riasztási szintet, az app hangjelzéssel és felugró ablakkal figyelmeztet. A figyelmeztetési szintnek kisebbnek kell lennie a riasztásinál. Üresen hagyott mező esetén az adott szint nincs használatban.</li>
 <li><strong>Értesítés a lejáratokról:</strong> alapból kikapcsolt. Bekapcsolva az app reggel 8:00-kor emlékeztet a források (szolgálati idő, felülvizsgálat) és a személyek (orvosi alkalmassági vizsga, oktatás) közelgő lejáratára. Megadhatod, mennyivel előbb: aznap, 1 nappal, 2 nappal vagy 1 héttel korábban. Az értesítéseket a telefon beállításaiban engedélyezni kell.</li>
 <li><strong>Cégváltás:</strong> megnyitja a cégváltót, lásd a 7. fejezetet.</li>
 <li><strong>Adatbázis mentése fájlba / Adatbázis betöltése fájlból:</strong> az összes adatot (felméréseket, pontokat, műszereket, forrásokat, személyeket, a térképen jelölt területeket, fotókat és csatolt fájlokat) egyetlen mentésfájlba menti, vagy betölt egy ilyen fájlt, például új telefonon. A betöltés felülírja az eszközön lévő összes adatot.</li>
@@ -239,10 +239,26 @@
 <li><strong>Mértékegység-váltó:</strong> az appban használt mennyiségek egységei között vált: dózis, dózisteljesítmény, aktivitás, aktivitáskoncentráció, felületi szennyezettség, beütésszám, hossz, terület, térfogat, tömeg, hőmérséklet, nyomás, sebesség, idő, besugárzási teljesítmény, csapadékintenzitás, aeroszol tömegkoncentráció és gázkoncentráció. Koppintással egy sorra az érték átíródik arra az egységre, amely így a kiindulási egység lesz. Gáz tömeg- és térfogat-koncentrációjának átváltásához a moláris tömeg kell: a listából kiválasztott gáz kitölti, a lista 22 gázt tartalmaz; a VOC-nak és a NOx-nek nincs moláris tömege, azt kézzel kell megadni. A számítás 25 °C-on és 1 atm nyomáson történik. A %LEL egység nem váltható át, mert a gáz határértékétől függ.</li>
 <li><strong>Forráskereső:</strong> a felmérésben már rögzített pontokból megbecsli, melyik irányban nő a kiválasztott mérési típus értéke. 4-nél kevesebb pontnál a becslés megbízhatatlanként van jelölve. Vegyél fel több pontot a keresési terület különböző helyein.</li>
 </ul>
-<p>Az automatikus mérés képernyő futás közben idődiagramot rajzol az olvasott értékekről, a riasztási küszöböt piros szaggatott vonallal, így látszik a mért érték változása. A diagram az utolsó 2 órát őrzi másodpercenkénti mintavételnél, és nem mentődik. Az izotóp-kalkulátor ugyanezeket az árnyékoló rétegeket tudja használni, és ilyenkor az árnyékolt és az árnyékolás nélküli eredményt is mutatja.</p>
+<p>Az automatikus mérés képernyő futás közben műszerkijelzőt mutat (lásd lent). A diagram az utolsó 2 órát őrzi másodpercenkénti mintavételnél, és nem mentődik. Az izotóp-kalkulátor ugyanezeket az árnyékoló rétegeket tudja használni, és ilyenkor az árnyékolt és az árnyékolás nélküli eredményt is mutatja.</p>
 
 
 <p>Az automatikus rögzítés képernyőn a <strong>Rögzítendő csatornák</strong> részben egyszerre több műszer értékei is kijelölhetők, például az egyik műszer beütésszáma és a másik gázkoncentrációja. Dózisszámításhoz legfeljebb egy dózisteljesítmény-csatorna jelölhető ki.</p>
+<h3 id="instrument-display">Műszerkijelző</h3>
+<p>Az automatikus mérés képernyőn a kiválasztott csatorna értéke nagy számokkal látszik, mellette legfeljebb két további kijelölt csatornáé, alatta az utolsó mérések oszlopdiagramja. A diagram egyben skála: a figyelmeztetési és a riasztási szint szaggatott vonallal látszik, és minden oszlop a saját szintje szerint kék, sárga vagy piros. A felső sáv a legmagasabb szintet mutatja: mérés folyamatban, figyelmeztetési szint túllépve vagy riasztási szint túllépve. Figyelmeztetéskor a telefon röviden, riasztáskor erősen rezeg.</p>
+<h3 id="external-displays">Külső kijelzők</h3>
+<p>Az automatikus mérés megjelenített csatornájának értéke kiküldhető a TimerSidekick és a MatchSidekick LED-kijelzőire, vagy egy másik telefonra, amelyen a RadRecon kijelzőként fut. Megnyitás: a Beállításokban vagy az automatikus mérés képernyő felső sávjában a <strong>Külső kijelzők</strong>.</p>
+<ul>
+<li><strong>Mért érték a kijelzőkre:</strong> bekapcsolva minden új mérés kimegy a listában lévő kijelzőkre.</li>
+<li><strong>Kép a kijelzőn:</strong> érték és az utolsó 16 mérés oszlopokban, csak az érték dupla magas számokkal, vagy görgető szöveg a mértékegységgel. A választott kép előnézete látszik.</li>
+<li><strong>Normál szín:</strong> figyelmeztetési szinten sárga, riasztási szinten piros.</li>
+<li><strong>Riasztási szint felett:</strong> villoghat az érték, és megszólalhat a kijelző hangjelzője (a telefonos kijelző rezeg).</li>
+<li><strong>Keresés és IP-cím megadása:</strong> a kijelző kereséssel vagy kézzel megadott címmel kerül a listára. Egy törölt kijelző nem jön vissza magától.</li>
+</ul>
+<p>Egy kijelzőre koppintva megadható a neve (például Bejárat), és látszik az állapota, a firmware-verziója és az akku töltöttsége. Itt állítható a fényerő és a forgatás, amelyeket a kijelző megjegyez, itt kapcsolható ki és be a kép, és itt van a próbakép, a hangjelző-próba, a jelszavas feloldás és a firmware-frissítés. A jelszóval védett kijelző a TimerSidekickben vagy a MatchSidekickben beállított jelszóval oldható fel. Ha a kijelző jelszó nélkül, a TimerSidekick és a MatchSidekick közös kulcsával van beállítva, a RadRecon nem tudja vezérelni, ilyenkor ott állíts be neki jelszót. A LED-kijelzőhöz 1.1.20-as vagy újabb firmware kell.</p>
+<h3 id="warning-sign">Figyelmeztető kijelző</h3>
+<p>A főképernyő felső sávjában a <strong>Figyelmeztető kijelző</strong> mérés nélkül tájékoztatja a helyszínen lévőket. A jel lehet sugárveszély, biológiai veszély, vegyi anyag, mérgező anyag, általános figyelmeztetés, belépni tilos vagy tájékoztatás, és mellé futó szöveg írható, kész mondatokkal vagy saját szöveggel. A kijelző mutathatja csak a jelet, csak a szöveget, vagy felváltva a kettőt. Állítható a szöveg színe, a betűméret (kicsi, magas vagy nagy), a görgetés sebessége, és hogy villogjon-e a jel. Kijelölöd, melyik kijelzőkön jelenjen meg, majd <strong>Kiírás</strong>. Ezeken a kijelzőkön a mért érték szünetel, amíg a táblát a <strong>Levétel</strong> gombbal le nem veszed. A LED-kijelző a magyar ékezeteket is kiírja, az ő és ű helyett ö és ü látszik.</p>
+<h3 id="phone-display">Telefon mint kijelző</h3>
+<p>Egy második telefon is lehet kijelző: a Külső kijelzők fejlécében a telefon ikonnal indul. Úgy viselkedik, mint a LED-kijelző, a vezérlő telefon kereséssel találja meg. Saját jelszót kaphat, ezt feloldáskor a vezérlő telefonon is meg kell adni. A képernyő nem alszik el, amíg ez az oldal nyitva van.</p>
 <h2 id="m13">13. Lezárás, export és import</h2>
 <ul>
 <li><strong>Lezárás:</strong> a jegyzőkönyv ezután a dátumot mutatja befejezési időként. A pontok nem záródnak le, így még szerkeszthetők.</li>
@@ -263,6 +279,7 @@
 <li><strong>Nincs térkép háttér:</strong> a térképcsempék letöltéséhez internetkapcsolat kell.</li>
 <li><strong>Nem jönnek lejárati értesítések:</strong> kapcsold be őket a beállításokban, és engedélyezd a RadRecon értesítéseit a telefon beállításaiban.</li>
 <li><strong>Rossz GPS-pontosság:</strong> használd állva a pont képernyő <strong>Átlagolt GPS</strong> gombját, lásd a 9. fejezetet.</li>
+<li><strong>A kijelző nem mutatja az értéket vagy nem reagál:</strong> a telefon és a kijelző ugyanazon a wifin legyen. Jelszóval védett kijelzőt oldj fel a jelszavával. Ha ugyanezen a telefonon fut a TimerSidekick vagy a MatchSidekick, zárd be, mert ugyanazt a hálózati portot használják. A LED-kijelzőn 1.1.20-as vagy újabb firmware kell.</li>
 </ul>
 <p>Ha a probléma megmarad, írj a <a href="mailto:info@radrecon.hu">info@radrecon.hu</a> címre.</p>
 

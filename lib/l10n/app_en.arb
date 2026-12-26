@@ -3779,10 +3779,14 @@
   "@displayKeyForgotten": {},
   "displayOffShort": "off",
   "@displayOffShort": {},
-  "signBigText": "Large letters",
-  "@signBigText": {},
-  "signBigTextHint": "The letters fill the full height of the display.",
-  "@signBigTextHint": {},
   "signSpeed": "Scrolling speed",
-  "@signSpeed": {}
+  "@signSpeed": {},
+  "signTextSize": "Letter size",
+  "@signTextSize": {},
+  "signTextSizeSmall": "small",
+  "@signTextSizeSmall": {},
+  "signTextSizeTall": "tall",
+  "@signTextSizeTall": {},
+  "signTextSizeLarge": "large",
+  "@signTextSizeLarge": {}
 }

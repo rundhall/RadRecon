@@ -35,7 +35,7 @@
       <div class="container">
 
 <h1>Manuel d’utilisation de RadRecon</h1>
-<p>Dernière mise à jour : 01/11/2026</p>
+<p>Dernière mise à jour : 27/12/2026</p>
 <p>L’application est disponible en six langues : hongrois, anglais, allemand, espagnol, français et italien. Dans ce manuel, les noms des boutons et des éléments de menu sont en gras, tels qu’ils apparaissent dans la version française de l’application.</p>
 
 <h2>Sommaire</h2>
@@ -68,7 +68,7 @@
 <ul>
 <li><strong>Langue :</strong> hongrois, anglais, allemand, espagnol, français, italien, ou la langue du téléphone.</li>
 <li><strong>Apparence :</strong> thème clair, sombre ou système.</li>
-<li><strong>Seuils d'alerte :</strong> une limite par type de mesure. Lorsqu’une valeur enregistrée l’atteint ou la dépasse, l’application vous avertit par un son et une fenêtre d’alerte. Laissez un champ vide pour ne pas avoir d’alerte sur ce type.</li>
+<li><strong>Seuils d'alerte :</strong> un niveau d’avertissement et un niveau d’alarme par type de mesure. Au-dessus du niveau d’avertissement, l’afficheur de l’enregistrement automatique et les afficheurs externes passent au jaune, au-dessus du niveau d’alarme au rouge, et lorsqu’une valeur enregistrée atteint le niveau d’alarme, l’application vous avertit par un son et une fenêtre d’alerte. Le niveau d’avertissement doit être inférieur au niveau d’alarme. Laissez un champ vide pour ne pas utiliser ce niveau.</li>
 <li><strong>Notifications d'expiration :</strong> désactivées par défaut. Une fois activées, l’application vous rappelle à 8 h 00 les échéances à venir des sources (durée de vie, contrôle) et des personnes (visite médicale, formation). Choisissez l’anticipation : le jour même, 1 jour, 2 jours ou 1 semaine avant. Les notifications doivent être autorisées dans les réglages du téléphone.</li>
 <li><strong>Changer d'entreprise :</strong> ouvre le sélecteur d’entreprise, voir la section 7.</li>
 <li><strong>Enregistrer la base de données dans un fichier / Charger la base de données depuis un fichier :</strong> enregistre toutes les données (relevés, points, instruments, sources, personnes, zones marquées sur la carte, photos et fichiers joints) dans un fichier de sauvegarde, ou charge un tel fichier, par exemple sur un nouveau téléphone. Le chargement écrase toutes les données de l’appareil.</li>
@@ -240,10 +240,26 @@
 <li><strong>Convertisseur d'unités :</strong> convertit les valeurs entre les unités utilisées dans l’application : dose, débit de dose, activité, concentration d’activité, contamination de surface, taux de comptage, longueur, surface, volume, masse, température, pression, vitesse, temps, éclairement énergétique, intensité de précipitation, concentration massique d’aérosols et concentration de gaz. Touchez une ligne pour convertir la valeur dans cette unité, qui devient alors l’unité source. Pour convertir entre concentration massique et volumique d’un gaz, la masse molaire est nécessaire : choisissez le gaz dans la liste pour la renseigner (la liste compte 22 gaz ; les COV et les NOx n’ont pas de masse molaire et doivent être saisis à la main). Le calcul suppose 25 °C et 1 atm. L’unité %LEL ne peut pas être convertie, car elle dépend de la limite du gaz.</li>
 <li><strong>Recherche de source :</strong> estime, à partir des points déjà enregistrés dans le relevé, la direction dans laquelle la valeur du type de mesure choisi augmente. Avec moins de 4 points, l’estimation est signalée comme peu fiable. Enregistrez davantage de points à différents endroits de la zone de recherche.</li>
 </ul>
-<p>Pendant son fonctionnement, l’écran d’enregistrement automatique trace un graphique temporel des valeurs lues, avec le seuil d’alerte en pointillés rouges, pour que l’évolution de la valeur mesurée soit visible. Le graphique conserve les 2 dernières heures à raison d’un échantillon par seconde et n’est pas enregistré. Le calculateur d’isotopes peut utiliser les mêmes couches de blindage et affiche alors le résultat sans et avec blindage.</p>
+<p>Pendant son fonctionnement, l’écran d’enregistrement automatique affiche un afficheur d’instrument (voir ci-dessous). Le graphique conserve les 2 dernières heures à raison d’un échantillon par seconde et n’est pas enregistré. Le calculateur d’isotopes peut utiliser les mêmes couches de blindage et affiche alors le résultat sans et avec blindage.</p>
 
 
 <p>Sur l'écran d'enregistrement automatique, la section <strong>Canaux à enregistrer</strong> permet de sélectionner simultanément les valeurs de plusieurs instruments, par exemple le taux de comptage de l'un et la concentration de gaz de l'autre. Pour le calcul de dose, un seul canal de débit de dose au maximum peut être sélectionné.</p>
+<h3 id="instrument-display">Afficheur d’instrument</h3>
+<p>Sur l’écran d’enregistrement automatique, la valeur du canal choisi apparaît en grands chiffres, à côté au plus deux autres canaux sélectionnés, et dessous un graphique en barres des dernières mesures. Le graphique sert aussi d’échelle : les niveaux d’avertissement et d’alarme sont en pointillés, et chaque barre est bleue, jaune ou rouge selon son niveau. La bande du haut montre le niveau le plus élevé : mesure en cours, niveau d’avertissement dépassé ou niveau d’alarme dépassé. Le téléphone vibre brièvement lors d’un avertissement et fortement lors d’une alarme.</p>
+<h3 id="external-displays">Afficheurs externes</h3>
+<p>La valeur du canal affiché dans l’enregistrement automatique peut être envoyée aux afficheurs LED de Timer Sidekick et Match Sidekick, ou à un autre téléphone où RadRecon fonctionne comme afficheur. Ouvrez <strong>Afficheurs externes</strong> dans les Réglages ou dans la barre du haut de l’enregistrement automatique.</p>
+<ul>
+<li><strong>Afficher la mesure sur les afficheurs :</strong> activé, chaque nouvelle mesure est envoyée aux afficheurs de la liste.</li>
+<li><strong>Image sur l’afficheur :</strong> valeur et 16 dernières mesures en barres, la valeur seule en chiffres de double hauteur, ou texte défilant avec l’unité. Un aperçu de l’image choisie est affiché.</li>
+<li><strong>Couleur normale :</strong> jaune au niveau d’avertissement, rouge au niveau d’alarme.</li>
+<li><strong>Au-dessus du niveau d’alarme :</strong> la valeur peut clignoter et le buzzer de l’afficheur peut sonner (un afficheur téléphone vibre).</li>
+<li><strong>Rechercher et Saisir l’adresse IP :</strong> un afficheur est ajouté par recherche ou par son adresse. Un afficheur supprimé ne revient pas de lui-même.</li>
+</ul>
+<p>Touchez un afficheur pour lui donner un nom (par exemple Entrée) et voir son état, sa version de firmware et sa batterie. Vous y réglez la luminosité et la rotation, que l’afficheur mémorise, allumez ou éteignez l’image, et trouvez l’image de test, le test du buzzer, le déverrouillage par mot de passe et la mise à jour du firmware. Un afficheur protégé se déverrouille avec le mot de passe défini dans Timer Sidekick ou Match Sidekick. Si l’afficheur est configuré sans mot de passe avec la clé commune de Timer Sidekick/Match Sidekick, RadRecon ne peut pas le piloter : définissez-lui un mot de passe là-bas. Les afficheurs LED nécessitent le firmware 1.1.20 ou plus récent.</p>
+<h3 id="warning-sign">Afficheur d’avertissement</h3>
+<p>L’<strong>Afficheur d’avertissement</strong> dans la barre du haut de l’écran principal informe les personnes sur place, sans mesure. Le pictogramme peut être danger radiologique, danger biologique, produit chimique, substance toxique, avertissement général, accès interdit ou information, avec un texte défilant choisi parmi des phrases prêtes ou saisi par vous. L’afficheur peut montrer le pictogramme seul, le texte seul ou les deux en alternance. Vous réglez la couleur du texte, la taille des lettres (petite, haute ou grande), la vitesse de défilement et le clignotement du pictogramme. Choisissez les afficheurs et touchez <strong>Afficher</strong>. Sur ces afficheurs la mesure est en pause jusqu’à ce que vous retiriez le panneau avec <strong>Retirer</strong>. L’afficheur LED écrit les lettres accentuées de la plupart des langues européennes ; les lettres manquantes sont remplacées.</p>
+<h3 id="phone-display">Téléphone comme afficheur</h3>
+<p>Un second téléphone peut servir d’afficheur : lancez-le avec l’icône téléphone dans l’en-tête des afficheurs externes. Il se comporte comme un afficheur LED, et le téléphone de commande le trouve par recherche. Il peut avoir son propre mot de passe, à saisir aussi sur le téléphone de commande lors du déverrouillage. L’écran reste allumé tant que cette page est ouverte.</p>
 <h2 id="m13">13. Clôture, export et import</h2>
 <ul>
 <li><strong>Clôturer la campagne :</strong> le procès-verbal indique alors la date comme heure de fin. Les points ne sont pas verrouillés et restent modifiables.</li>
@@ -264,6 +280,7 @@
 <li><strong>Pas de fond de carte :</strong> les tuiles de la carte nécessitent une connexion internet.</li>
 <li><strong>Pas de notifications d’échéance :</strong> activez-les dans les réglages et autorisez les notifications de RadRecon dans les réglages du téléphone.</li>
 <li><strong>Mauvaise précision GPS :</strong> utilisez <strong>GPS moyenné</strong> dans l’écran du point en restant immobile, voir la section 9.</li>
+<li><strong>L’afficheur ne montre rien ou ne réagit pas :</strong> le téléphone et l’afficheur doivent être sur le même Wi-Fi. Déverrouillez un afficheur protégé avec son mot de passe. Si Timer Sidekick ou Match Sidekick tourne sur le même téléphone, fermez-le, car ils utilisent le même port réseau. Les afficheurs LED nécessitent le firmware 1.1.20 ou plus récent.</li>
 </ul>
 <p>Si le problème persiste, écrivez à <a href="mailto:info@radrecon.hu">info@radrecon.hu</a>.</p>
 

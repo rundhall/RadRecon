@@ -3574,7 +3574,9 @@
   "displaySectionAccess": "Accès",
   "displayKeyForgotten": "Mot de passe oublié.",
   "displayOffShort": "éteint",
-  "signBigText": "Grandes lettres",
-  "signBigTextHint": "Les lettres occupent toute la hauteur de l'afficheur.",
-  "signSpeed": "Vitesse de défilement"
+  "signSpeed": "Vitesse de défilement",
+  "signTextSize": "Taille des lettres",
+  "signTextSizeSmall": "petite",
+  "signTextSizeTall": "haute",
+  "signTextSizeLarge": "grande"
 }

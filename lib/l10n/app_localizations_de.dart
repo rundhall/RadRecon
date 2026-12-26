@@ -4985,12 +4985,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get displayOffShort => 'aus';
 
   @override
-  String get signBigText => 'Große Buchstaben';
-
-  @override
-  String get signBigTextHint =>
-      'Die Buchstaben füllen die ganze Höhe der Anzeige.';
-
-  @override
   String get signSpeed => 'Lauftempo';
+
+  @override
+  String get signTextSize => 'Schriftgröße';
+
+  @override
+  String get signTextSizeSmall => 'klein';
+
+  @override
+  String get signTextSizeTall => 'hoch';
+
+  @override
+  String get signTextSizeLarge => 'groß';
 }

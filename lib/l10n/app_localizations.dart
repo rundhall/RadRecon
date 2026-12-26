@@ -9085,23 +9085,35 @@ abstract class AppLocalizations {
   /// **'kikapcsolva'**
   String get displayOffShort;
 
-  /// No description provided for @signBigText.
-  ///
-  /// In hu, this message translates to:
-  /// **'Nagy betűk'**
-  String get signBigText;
-
-  /// No description provided for @signBigTextHint.
-  ///
-  /// In hu, this message translates to:
-  /// **'A betűk a kijelző teljes magasságát kitöltik.'**
-  String get signBigTextHint;
-
   /// No description provided for @signSpeed.
   ///
   /// In hu, this message translates to:
   /// **'Görgetés sebessége'**
   String get signSpeed;
+
+  /// No description provided for @signTextSize.
+  ///
+  /// In hu, this message translates to:
+  /// **'Betűméret'**
+  String get signTextSize;
+
+  /// No description provided for @signTextSizeSmall.
+  ///
+  /// In hu, this message translates to:
+  /// **'kicsi'**
+  String get signTextSizeSmall;
+
+  /// No description provided for @signTextSizeTall.
+  ///
+  /// In hu, this message translates to:
+  /// **'magas'**
+  String get signTextSizeTall;
+
+  /// No description provided for @signTextSizeLarge.
+  ///
+  /// In hu, this message translates to:
+  /// **'nagy'**
+  String get signTextSizeLarge;
 }
 
 class _AppLocalizationsDelegate

@@ -3574,7 +3574,9 @@
   "displaySectionAccess": "Acceso",
   "displayKeyForgotten": "Contraseña olvidada.",
   "displayOffShort": "apagada",
-  "signBigText": "Letras grandes",
-  "signBigTextHint": "Las letras ocupan toda la altura de la pantalla.",
-  "signSpeed": "Velocidad de desplazamiento"
+  "signSpeed": "Velocidad de desplazamiento",
+  "signTextSize": "Tamaño de letra",
+  "signTextSizeSmall": "pequeña",
+  "signTextSizeTall": "alta",
+  "signTextSizeLarge": "grande"
 }

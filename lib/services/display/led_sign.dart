@@ -7,7 +7,8 @@ import 'dart:convert';
 ///  - mód: [LedSignMode]
 ///  - szín: a szöveg színe, a TimerSidekick színkódjai (1..10)
 ///  - villog: 1 = az ikon villog
-///  - méret: 1 = 8 pixel magas betűk, 2 = a teljes 16 pixel
+///  - méret: 1 kicsi (8 pixel magas), 2 magas (16 pixel, normál szélesség),
+///    3 nagy (dupla méret)
 ///  - px ms: a görgetés sebessége, ennyi ezredmásodperc egy pixel (15..250)
 ///  - szöveg: a parancs maradéka, vessző is lehet benne, UTF-8. A kis `a` a
 ///    parancs végét jelölné, ezért 0x7F megy helyette.
@@ -23,7 +24,13 @@ const ledSignIconMs = 3000;
 
 /// A sebesség-csúszka fokozatai (ms / pixel), a leglassabbtól a leggyorsabbig.
 const ledSignSpeedSteps = [150, 120, 100, 80, 65, 50, 40, 32, 25, 20];
-const ledSignDefaultSpeed = 6; // 40 ms: nagy betűvel kb. 2 karakter másodpercenként
+const ledSignDefaultSpeed = 4; // 65 ms: kb. 2,5 karakter másodpercenként
+
+/// Betűméretek: 1 kicsi, 2 magas, 3 nagy.
+const ledSignSizes = [1, 2, 3];
+
+/// Egy karakter szélessége pixelben az adott méretnél.
+int ledSignCharWidth(int size) => size == 3 ? 12 : 6;
 
 String ledSignCommand({
   required LedSignIcon icon,
@@ -31,12 +38,12 @@ String ledSignCommand({
   required int colorCode,
   required bool blink,
   required String text,
-  int size = 2,
-  int pixelMs = 40,
+  int size = 1,
+  int pixelMs = 65,
 }) {
   final clean = ledSignText(text).replaceAll('a', '\u007f');
   return '31,${icon.index},${mode.index},${colorCode.clamp(1, 10)},'
-      '${blink ? 1 : 0},${size.clamp(1, 2)},${pixelMs.clamp(15, 250)},$clean,a';
+      '${blink ? 1 : 0},${size.clamp(1, 3)},${pixelMs.clamp(15, 250)},$clean,a';
 }
 
 /// A kiírható szöveg: sorvége és vezérlőkarakter nélkül, a bájtkorlátig.
@@ -64,8 +71,8 @@ class LedSignFrame {
     required this.colorCode,
     required this.blink,
     required this.text,
-    this.size = 2,
-    this.pixelMs = 40,
+    this.size = 1,
+    this.pixelMs = 65,
   });
 
   final LedSignIcon icon;
@@ -104,7 +111,7 @@ class LedSignFrame {
     final blink = int.tryParse(parts[4]);
     final size = int.tryParse(parts[5]);
     final pixelMs = int.tryParse(parts[6]);
-    if (size == null || size < 1 || size > 2) return null;
+    if (size == null || size < 1 || size > 3) return null;
     if (pixelMs == null || pixelMs < 15 || pixelMs > 250) return null;
     if (icon == null || icon < 0 || icon >= LedSignIcon.values.length) return null;
     if (mode == null || mode < 0 || mode > 2) return null;

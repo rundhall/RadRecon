@@ -25,7 +25,7 @@ class _WarningSignScreenState extends State<WarningSignScreen> {
   LedSignMode _mode = LedSignMode.alternate;
   int _color = 3;
   bool _blink = false;
-  bool _big = true;
+  int _size = 1;
   int _speed = ledSignDefaultSpeed;
   final Set<String> _targets = {};
   bool _loaded = false;
@@ -53,7 +53,8 @@ class _WarningSignScreenState extends State<WarningSignScreen> {
     }
     if (color is int && color >= 1 && color <= 10) _color = ledPickerColor(color);
     _blink = s['blink'] == true;
-    _big = s['size'] != 1;
+    final size = s['size'];
+    if (size is int && ledSignSizes.contains(size)) _size = size;
     final speed = s['speed'];
     if (speed is int && speed >= 0 && speed < ledSignSpeedSteps.length) _speed = speed;
     final text = s['text'];
@@ -84,7 +85,7 @@ class _WarningSignScreenState extends State<WarningSignScreen> {
         colorCode: _color,
         blink: _blink,
         text: _text.text,
-        size: _big ? 2 : 1,
+        size: _size,
         pixelMs: ledSignSpeedSteps[_speed],
       );
 
@@ -100,7 +101,7 @@ class _WarningSignScreenState extends State<WarningSignScreen> {
       'mode': _mode.index,
       'color': _color,
       'blink': _blink,
-      'size': _big ? 2 : 1,
+      'size': _size,
       'speed': _speed,
       'text': ledSignText(_text.text),
       'ips': ips,
@@ -283,12 +284,28 @@ class _WarningSignScreenState extends State<WarningSignScreen> {
                       ),
                   ],
                 ),
-                SwitchListTile(
+                ListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: Text(loc.signBigText),
-                  subtitle: Text(loc.signBigTextHint),
-                  value: _big,
-                  onChanged: (v) => setState(() => _big = v),
+                  title: Text('${loc.signTextSize}: ${switch (_size) {
+                    2 => loc.signTextSizeTall,
+                    3 => loc.signTextSizeLarge,
+                    _ => loc.signTextSizeSmall,
+                  }}'),
+                  subtitle: Row(
+                    children: [
+                      const Icon(Icons.text_decrease, size: 18),
+                      Expanded(
+                        child: Slider(
+                          min: 1,
+                          max: 3,
+                          divisions: 2,
+                          value: _size.toDouble(),
+                          onChanged: (v) => setState(() => _size = v.round()),
+                        ),
+                      ),
+                      const Icon(Icons.text_increase, size: 18),
+                    ],
+                  ),
                 ),
                 ListTile(
                   contentPadding: EdgeInsets.zero,

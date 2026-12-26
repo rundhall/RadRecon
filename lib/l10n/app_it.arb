@@ -3574,7 +3574,9 @@
   "displaySectionAccess": "Accesso",
   "displayKeyForgotten": "Password dimenticata.",
   "displayOffShort": "spento",
-  "signBigText": "Lettere grandi",
-  "signBigTextHint": "Le lettere occupano tutta l'altezza del display.",
-  "signSpeed": "Velocità di scorrimento"
+  "signSpeed": "Velocità di scorrimento",
+  "signTextSize": "Dimensione lettere",
+  "signTextSizeSmall": "piccola",
+  "signTextSizeTall": "alta",
+  "signTextSizeLarge": "grande"
 }

@@ -214,7 +214,7 @@ class MeasurementDisplayService extends ChangeNotifier {
   }
 
   /// Üres tábla: a kijelző sötét marad, amíg új parancs nem jön.
-  static const _blankSign = '31,0,1,1,0,2,40,,a';
+  static const _blankSign = '31,0,1,1,0,1,65,,a';
 
   Future<void> _resendSign() async {
     final cmd = _signCommand;

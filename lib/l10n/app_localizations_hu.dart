@@ -4954,11 +4954,17 @@ class AppLocalizationsHu extends AppLocalizations {
   String get displayOffShort => 'kikapcsolva';
 
   @override
-  String get signBigText => 'Nagy betűk';
-
-  @override
-  String get signBigTextHint => 'A betűk a kijelző teljes magasságát kitöltik.';
-
-  @override
   String get signSpeed => 'Görgetés sebessége';
+
+  @override
+  String get signTextSize => 'Betűméret';
+
+  @override
+  String get signTextSizeSmall => 'kicsi';
+
+  @override
+  String get signTextSizeTall => 'magas';
+
+  @override
+  String get signTextSizeLarge => 'nagy';
 }

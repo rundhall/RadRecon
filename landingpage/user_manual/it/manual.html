@@ -35,7 +35,7 @@
       <div class="container">
 
 <h1>Manuale utente di RadRecon</h1>
-<p>Ultimo aggiornamento: 01/11/2026</p>
+<p>Ultimo aggiornamento: 27/12/2026</p>
 <p>L’app è disponibile in sei lingue: ungherese, inglese, tedesco, spagnolo, francese e italiano. In questo manuale i nomi dei pulsanti e delle voci di menu sono in grassetto, così come compaiono nella versione italiana dell’app.</p>
 
 <h2>Indice</h2>
@@ -68,7 +68,7 @@
 <ul>
 <li><strong>Lingua:</strong> ungherese, inglese, tedesco, spagnolo, francese, italiano o la lingua del telefono.</li>
 <li><strong>Aspetto:</strong> tema chiaro, scuro o di sistema.</li>
-<li><strong>Soglie di allarme:</strong> un limite per ogni tipo di misura. Quando un valore registrato lo raggiunge o lo supera, l’app avvisa con un suono e una finestra. Lasciate vuoto un campo per non avere allarmi su quel tipo.</li>
+<li><strong>Soglie di allarme:</strong> un livello di avviso e uno di allarme per ogni tipo di misura. Sopra il livello di avviso il display della registrazione automatica e i display esterni diventano gialli, sopra il livello di allarme rossi, e quando un valore registrato raggiunge il livello di allarme l’app avvisa con un suono e una finestra. Il livello di avviso deve essere inferiore a quello di allarme. Lasciate vuoto un campo per non usare quel livello.</li>
 <li><strong>Notifiche di scadenza:</strong> disattivate per impostazione predefinita. Se le attivate, l’app ricorda alle 8:00 le prossime scadenze di sorgenti (vita utile, controllo) e persone (visita medica, formazione). Scegliete l’anticipo: il giorno stesso, 1 giorno, 2 giorni o 1 settimana prima. Le notifiche devono essere consentite nelle impostazioni del telefono.</li>
 <li><strong>Cambia azienda:</strong> apre il selettore di azienda, vedere la sezione 7.</li>
 <li><strong>Salva il database in un file / Carica il database da un file:</strong> salva tutti i dati (rilevamenti, punti, strumenti, sorgenti, persone, aree contrassegnate sulla mappa, foto e allegati) in un unico file di backup, oppure carica un file del genere, ad esempio su un nuovo telefono. Il caricamento sovrascrive tutti i dati sul dispositivo.</li>
@@ -240,10 +240,26 @@
 <li><strong>Convertitore di unità:</strong> converte i valori tra le unità usate nell’app: dose, rateo di dose, attività, concentrazione di attività, contaminazione superficiale, conteggi, lunghezza, superficie, volume, massa, temperatura, pressione, velocità, tempo, irradianza, intensità di precipitazione, concentrazione in massa degli aerosol e concentrazione dei gas. Toccate una riga per convertire il valore in quell’unità, che diventa l’unità di origine. Per convertire tra concentrazione in massa e in volume di un gas serve la massa molare: scegliete il gas dall’elenco per inserirla (l’elenco comprende 22 gas; VOC e NOx non hanno massa molare e vanno inseriti a mano). Il calcolo presuppone 25 °C e 1 atm. L’unità %LEL non si può convertire, perché dipende dal limite del gas.</li>
 <li><strong>Ricerca della sorgente:</strong> stima, dai punti già registrati nel rilevamento, la direzione in cui cresce il tipo di misura scelto. Con meno di 4 punti la stima è segnalata come inaffidabile. Registrate più punti in luoghi diversi dell’area di ricerca.</li>
 </ul>
-<p>Durante l’esecuzione, la schermata di registrazione automatica disegna un grafico temporale dei valori letti, con la soglia di allarme come linea rossa tratteggiata, così si vede la variazione del valore misurato. Il grafico conserva le ultime 2 ore con un campione al secondo e non viene salvato. Il calcolatore di isotopi può usare gli stessi strati di schermatura e mostra poi il risultato senza e con schermatura.</p>
+<p>Durante l’esecuzione, la schermata di registrazione automatica mostra un display dello strumento (vedi sotto). Il grafico conserva le ultime 2 ore con un campione al secondo e non viene salvato. Il calcolatore di isotopi può usare gli stessi strati di schermatura e mostra poi il risultato senza e con schermatura.</p>
 
 
 <p>Nella schermata di registrazione automatica, nella sezione <strong>Canali da registrare</strong> puoi selezionare contemporaneamente i valori di più strumenti, ad esempio il conteggio di uno e la concentrazione di gas di un altro. Per il calcolo della dose si può selezionare al massimo un canale di rateo di dose.</p>
+<h3 id="instrument-display">Display dello strumento</h3>
+<p>Nella schermata di registrazione automatica il valore del canale scelto appare in cifre grandi, accanto fino ad altri due canali selezionati, e sotto un grafico a barre delle ultime misure. Il grafico è anche una scala: i livelli di avviso e di allarme sono linee tratteggiate, e ogni barra è blu, gialla o rossa secondo il proprio livello. La striscia in alto mostra il livello più alto: misura in corso, livello di avviso superato o livello di allarme superato. Il telefono vibra brevemente a un avviso e con forza a un allarme.</p>
+<h3 id="external-displays">Display esterni</h3>
+<p>Il valore del canale mostrato nella registrazione automatica può essere inviato ai display LED di Timer Sidekick e Match Sidekick, o a un altro telefono con RadRecon in modalità display. Aprite <strong>Display esterni</strong> nelle Impostazioni o nella barra in alto della registrazione automatica.</p>
+<ul>
+<li><strong>Mostra la misura sui display:</strong> attivo, ogni nuova misura va ai display dell’elenco.</li>
+<li><strong>Immagine sul display:</strong> valore e ultime 16 misure come barre, solo il valore in cifre a doppia altezza, o testo scorrevole con l’unità. Si vede un’anteprima dell’immagine scelta.</li>
+<li><strong>Colore normale:</strong> giallo al livello di avviso, rosso al livello di allarme.</li>
+<li><strong>Sopra il livello di allarme:</strong> il valore può lampeggiare e il cicalino del display può suonare (un display telefono vibra).</li>
+<li><strong>Cerca e Inserisci IP:</strong> un display si aggiunge cercando o con il suo indirizzo. Un display rimosso non torna da solo.</li>
+</ul>
+<p>Toccate un display per dargli un nome (per esempio Ingresso) e vederne lo stato, la versione del firmware e la batteria. Qui impostate luminosità e rotazione, che il display ricorda, accendete o spegnete l’immagine, e trovate l’immagine di prova, la prova del cicalino, lo sblocco con password e l’aggiornamento del firmware. Un display protetto si sblocca con la password impostata in Timer Sidekick o Match Sidekick. Se il display è configurato senza password con la chiave comune di Timer Sidekick/Match Sidekick, RadRecon non può controllarlo: impostategli lì una password. I display LED richiedono il firmware 1.1.20 o successivo.</p>
+<h3 id="warning-sign">Display di avviso</h3>
+<p>Il <strong>Display di avviso</strong> nella barra in alto della schermata principale informa chi è sul posto senza misura. Il simbolo può essere pericolo radiazioni, rischio biologico, sostanza chimica, sostanza tossica, avvertenza generica, divieto di accesso o informazione, con testo scorrevole scelto tra frasi pronte o scritto da voi. Il display può mostrare solo il simbolo, solo il testo o entrambi alternati. Si impostano colore del testo, dimensione delle lettere (piccola, alta o grande), velocità di scorrimento e lampeggio del simbolo. Scegliete i display e toccate <strong>Mostra</strong>. Su questi display la misura è in pausa finché non rimuovete l’avviso con <strong>Rimuovi</strong>. Il display LED scrive le lettere accentate della maggior parte delle lingue europee; quelle mancanti vengono sostituite.</p>
+<h3 id="phone-display">Telefono come display</h3>
+<p>Un secondo telefono può fare da display: si avvia con l’icona del telefono nell’intestazione dei Display esterni. Si comporta come un display LED e il telefono di controllo lo trova cercando. Può avere una propria password, da inserire anche sul telefono di controllo durante lo sblocco. Lo schermo resta acceso finché questa pagina è aperta.</p>
 <h2 id="m13">13. Chiusura, esportazione e importazione</h2>
 <ul>
 <li><strong>Chiudi sopralluogo:</strong> il verbale mostra poi la data come ora di fine. I punti non vengono bloccati e restano modificabili.</li>
@@ -264,6 +280,7 @@
 <li><strong>Nessuno sfondo della mappa:</strong> i riquadri della mappa richiedono una connessione a internet.</li>
 <li><strong>Nessuna notifica di scadenza:</strong> attivatele nelle impostazioni e consentite le notifiche di RadRecon nelle impostazioni del telefono.</li>
 <li><strong>Scarsa precisione GPS:</strong> usate <strong>GPS mediato</strong> nella schermata del punto restando fermi, vedere la sezione 9.</li>
+<li><strong>Il display non mostra nulla o non risponde:</strong> telefono e display devono essere sulla stessa Wi-Fi. Sbloccate un display protetto con la sua password. Se Timer Sidekick o Match Sidekick è aperto sullo stesso telefono, chiudetelo, perché usano la stessa porta di rete. I display LED richiedono il firmware 1.1.20 o successivo.</li>
 </ul>
 <p>Se il problema persiste, scrivete a <a href="mailto:info@radrecon.hu">info@radrecon.hu</a>.</p>
 

@@ -113,15 +113,17 @@ void main() {
         blink: true,
         text: 'Lezárt terület, belépni tilos',
       );
-      expect(cmd.startsWith('31,1,2,3,1,2,40,'), isTrue);
+      expect(cmd.startsWith('31,1,2,3,1,1,65,'), isTrue);
       expect(cmd.substring(0, cmd.length - 2).contains('a'), isFalse);
       final f = LedSignFrame.tryParse(cmd)!;
       expect(f.icon, LedSignIcon.radiation);
       expect(f.mode, LedSignMode.alternate);
       expect(f.blink, isTrue);
       expect(f.text, 'Lezárt terület, belépni tilos');
-      expect(f.size, 2);
-      expect(f.pixelMs, 40);
+      expect(f.size, 1);
+      expect(f.pixelMs, 65);
+      expect(LedSignFrame.tryParse('31,0,1,1,0,3,40,X,a')!.size, 3);
+      expect(LedSignFrame.tryParse('31,0,1,1,0,4,40,X,a'), isNull);
     });
 
     test('a szöveg a bájtkorlátig, sorvége nélkül', () {

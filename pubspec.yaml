@@ -51,6 +51,10 @@ dependencies:
   flutter_map: ^8.3.2
   latlong2: ^0.9.1
   shared_preferences: ^2.5.5
+  # Kijelzők: HMAC-aláírás és a jelszóból számolt kulcs (PBKDF2), mint a TimerSidekickben.
+  crypto: ^3.0.3
+  # Kijelző firmware-frissítése (letöltés és feltöltés), mint a TimerSidekickben.
+  http: ^1.2.2
   modbus_client: ^1.4.2
   modbus_client_tcp: ^1.2.3
   share_plus: ^13.3.0

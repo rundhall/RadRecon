@@ -496,7 +496,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get alertThresholdExplanation =>
-      'If a recorded measurement reaches or exceeds the threshold set here, the app will alert you (sound + pop-up). Leave empty for no alert on that type.';
+      'Above the warning level, the automatic measurement display and its bars turn yellow. Above the alarm level they turn red, and when a measurement is recorded the app alerts you with a sound and a pop-up. Leave a level empty to not use it.';
 
   @override
   String get noThresholdSetHint => 'No threshold set';
@@ -4499,4 +4499,453 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get timelapseCancelled => 'Export cancelled.';
+
+  @override
+  String get warningLevelLabel => 'Warning level';
+
+  @override
+  String get alarmLevelLabel => 'Alarm level';
+
+  @override
+  String warningAboveAlarmError(String type) {
+    return '$type: the warning level must be lower than the alarm level.';
+  }
+
+  @override
+  String get autoLogAlarmExceeded => 'Alarm level exceeded';
+
+  @override
+  String get autoLogWarningExceeded => 'Warning level exceeded';
+
+  @override
+  String get autoLogStatusMeasuring => 'Measuring';
+
+  @override
+  String get autoLogStatusStopped => 'Measurement stopped';
+
+  @override
+  String get autoLogChartNow => 'now';
+
+  @override
+  String get extDisplayTitle => 'External displays';
+
+  @override
+  String get extDisplayEnable => 'Show the measured value on displays';
+
+  @override
+  String get extDisplayEnableHint =>
+      'The current value of the channel shown in automatic logging is sent to the displays in the list.';
+
+  @override
+  String get extDisplayLayoutTitle => 'Display layout';
+
+  @override
+  String get extDisplayLayoutValueBars => 'Value and bars';
+
+  @override
+  String get extDisplayLayoutValueBarsHint =>
+      'The value on top, the last 16 readings as bars below.';
+
+  @override
+  String get extDisplayLayoutBigValue => 'Big value';
+
+  @override
+  String get extDisplayLayoutBigValueHint =>
+      'The value alone, in double-height digits.';
+
+  @override
+  String get extDisplayLayoutScroll => 'Scrolling text';
+
+  @override
+  String get extDisplayLayoutScrollHint =>
+      'The value and its unit scroll across the display.';
+
+  @override
+  String get extDisplayColorLabel => 'Normal colour';
+
+  @override
+  String get extDisplayColorHint =>
+      'Yellow at the warning level, red at the alarm level.';
+
+  @override
+  String get extDisplayAlarmTitle => 'Above the alarm level';
+
+  @override
+  String get extDisplayAlarmBlink => 'Blink the value';
+
+  @override
+  String get extDisplayAlarmBeep => 'Sound the buzzer';
+
+  @override
+  String get extDisplayAlarmBeepHint =>
+      'The LED display\'s buzzer beeps briefly, a phone display vibrates. It sounds when the value crosses the alarm level.';
+
+  @override
+  String get extDisplayListTitle => 'Displays';
+
+  @override
+  String get extDisplayPortBusy =>
+      'Port 6328 is in use, so the displays\' replies do not arrive. Timer Sidekick or Match Sidekick is probably running on this phone; close it and open this page again.';
+
+  @override
+  String get extDisplaySearch => 'Search';
+
+  @override
+  String get extDisplayAddIp => 'Enter IP address';
+
+  @override
+  String get extDisplayIpLabel => 'IP address';
+
+  @override
+  String get extDisplayIpInvalid => 'Invalid IP address.';
+
+  @override
+  String get extDisplayEmpty =>
+      'No displays yet. Turn the display on on the same WiFi and tap Search.';
+
+  @override
+  String get extDisplayKindPhone => 'phone';
+
+  @override
+  String get extDisplayKindLed => 'LED display';
+
+  @override
+  String get extDisplayStatusOnline => 'online';
+
+  @override
+  String get extDisplayStatusOffline => 'offline';
+
+  @override
+  String get extDisplayStatusLocked => 'password protected';
+
+  @override
+  String get extDisplayHasPassword => 'unlocked';
+
+  @override
+  String get extDisplayTest => 'Test pattern';
+
+  @override
+  String get extDisplayUnlock => 'Unlock with password';
+
+  @override
+  String get extDisplayUnlockButton => 'Unlock';
+
+  @override
+  String get extDisplayUnlockHint =>
+      'The display password you set in Timer Sidekick or Match Sidekick.';
+
+  @override
+  String get extDisplayPasswordLabel => 'Password';
+
+  @override
+  String get extDisplayUnlocking => 'Unlocking…';
+
+  @override
+  String get extDisplayUnlocked => 'Display unlocked.';
+
+  @override
+  String get extDisplayWrongPassword => 'Wrong password.';
+
+  @override
+  String get extDisplayNoId =>
+      'The display ID cannot be read. This needs firmware 1.1.18 or later, and the display must be online.';
+
+  @override
+  String extDisplayPasswordTooShort(int min) {
+    return 'The password must be at least $min characters.';
+  }
+
+  @override
+  String get extDisplayNoAnswer =>
+      'The display did not answer. The password is saved and will work once the display is online.';
+
+  @override
+  String get extDisplayForgetKey => 'Forget password';
+
+  @override
+  String get extDisplayRemove => 'Remove';
+
+  @override
+  String get extDisplayFirmwareHint =>
+      'LED displays show the measured value and the warning sign with firmware 1.1.20 or later (in the display\'s ⋮ menu: Firmware update). If the display has no password and uses the shared Timer Sidekick/Match Sidekick key, RadRecon cannot control it: set a password for it in Timer Sidekick or Match Sidekick and unlock it here with the same password.';
+
+  @override
+  String get phoneDisplayTitle => 'Phone as display';
+
+  @override
+  String get phoneDisplayPassword => 'Display password';
+
+  @override
+  String get phoneDisplayPasswordHint =>
+      'With a password, only a RadRecon that knows it can send here. Enter the same password on the controlling phone when unlocking.';
+
+  @override
+  String get phoneDisplayPasswordRemove => 'Remove password';
+
+  @override
+  String get phoneDisplayPasswordSet => 'Password set.';
+
+  @override
+  String get phoneDisplayPasswordRemoved => 'Password removed.';
+
+  @override
+  String get phoneDisplayPortBusy =>
+      'Port 6327 is in use: another app is in display mode on this phone.';
+
+  @override
+  String phoneDisplayConnected(String ip) {
+    return 'Controlled by $ip';
+  }
+
+  @override
+  String get phoneDisplayWaiting =>
+      'Waiting for a controller… On the other phone: External displays → Search.';
+
+  @override
+  String get phoneDisplayOwnIp => 'Own address';
+
+  @override
+  String get phoneDisplayHint =>
+      'Tap to hide the text. The screen stays on while this page is open.';
+
+  @override
+  String get signTitle => 'Warning display';
+
+  @override
+  String get signIconLabel => 'Sign';
+
+  @override
+  String get signIconNone => 'None';
+
+  @override
+  String get signIconRadiation => 'Radiation hazard';
+
+  @override
+  String get signIconBiohazard => 'Biohazard';
+
+  @override
+  String get signIconChemical => 'Chemical';
+
+  @override
+  String get signIconToxic => 'Toxic substance';
+
+  @override
+  String get signIconWarning => 'General warning';
+
+  @override
+  String get signIconNoEntry => 'No entry';
+
+  @override
+  String get signIconInfo => 'Information';
+
+  @override
+  String get signTextLabel => 'Text';
+
+  @override
+  String get signTextHint => 'A message for the people on site';
+
+  @override
+  String get signPreset1 => 'Radiation hazard – no entry';
+
+  @override
+  String get signPreset2 => 'Restricted area';
+
+  @override
+  String get signPreset3 => 'Protective equipment only';
+
+  @override
+  String get signPreset4 => 'Assembly point';
+
+  @override
+  String get signPreset5 => 'Measurement in progress, please wait';
+
+  @override
+  String get signModeLabel => 'What to show';
+
+  @override
+  String get signModeIcon => 'Sign only';
+
+  @override
+  String get signModeText => 'Text only';
+
+  @override
+  String get signModeAlternate => 'Alternate';
+
+  @override
+  String get signColorLabel => 'Text colour';
+
+  @override
+  String get signBlink => 'Blink the sign';
+
+  @override
+  String get signDisplaysLabel => 'Displays';
+
+  @override
+  String get signNoDisplays =>
+      'No displays yet. Search for them on the External displays page.';
+
+  @override
+  String get signManageDisplays => 'Manage displays';
+
+  @override
+  String get signShow => 'Show';
+
+  @override
+  String get signStop => 'Take down';
+
+  @override
+  String signShown(int count) {
+    return 'The sign is on $count display(s).';
+  }
+
+  @override
+  String get signStopped => 'Sign taken down.';
+
+  @override
+  String get signNoTarget => 'Select at least one display.';
+
+  @override
+  String signActiveHint(int count) {
+    return 'Now shown on $count display(s). The measured value pauses on them until you take it down.';
+  }
+
+  @override
+  String get signFirmwareHint =>
+      'LED displays need firmware 1.1.20 or later. The LED display writes accented letters of most European languages; letters it lacks are replaced.';
+
+  @override
+  String get firmwareMenu => 'Firmware update';
+
+  @override
+  String get firmwareTitle => 'Display firmware';
+
+  @override
+  String get firmwareRecheck => 'Check again';
+
+  @override
+  String firmwareInstalled(String version) {
+    return 'Installed version: $version';
+  }
+
+  @override
+  String get firmwareUnknown => 'The display version cannot be read.';
+
+  @override
+  String firmwareAvailable(String version) {
+    return 'Available version: $version';
+  }
+
+  @override
+  String get firmwareLatestUnknown =>
+      'The available version cannot be downloaded.';
+
+  @override
+  String get firmwareUpToDate => 'The display is up to date.';
+
+  @override
+  String get firmwareBusyNow =>
+      'A timer or a test is running on the display. Stop it before updating.';
+
+  @override
+  String get firmwareStart => 'Start update';
+
+  @override
+  String get firmwareDownloading => 'Downloading…';
+
+  @override
+  String get firmwareUploading => 'Uploading to the display…';
+
+  @override
+  String get firmwareRestarting => 'The display is restarting…';
+
+  @override
+  String firmwareDone(String version) {
+    return 'Updated to $version.';
+  }
+
+  @override
+  String firmwareFailed(String message) {
+    return 'Update failed: $message';
+  }
+
+  @override
+  String get firmwareHint =>
+      'The display accepts only signed Sidekick firmware. Do not switch the display off during the update, and stay on this page.';
+
+  @override
+  String get displayNameLabel => 'Name (for example Entrance)';
+
+  @override
+  String displayFirmwareVersion(String version) {
+    return 'firmware $version';
+  }
+
+  @override
+  String displayBattery(int percent, String volts) {
+    return 'Battery: ~$percent% ($volts V)';
+  }
+
+  @override
+  String get displayBatteryLow =>
+      'The battery is below the set limit, charge it.';
+
+  @override
+  String get displayLockedHint =>
+      'The display is password protected and RadRecon does not know the password yet. Unlock it with its password.';
+
+  @override
+  String get displaySectionPicture => 'Picture';
+
+  @override
+  String get displayPowerLabel => 'Picture on';
+
+  @override
+  String get displayPowerHint =>
+      'When off, the display is dark but stays on the network and can be switched back on at any time.';
+
+  @override
+  String displayBrightness(int percent) {
+    return 'Brightness: $percent%';
+  }
+
+  @override
+  String get displayOrientationLabel => 'Rotation';
+
+  @override
+  String get displayOrientationUp => 'Up';
+
+  @override
+  String get displayOrientationRight => 'Right';
+
+  @override
+  String get displayOrientationDown => 'Upside down';
+
+  @override
+  String get displayOrientationLeft => 'Left';
+
+  @override
+  String get displaySettingsSavedHint =>
+      'The display remembers brightness and rotation and starts with them after a restart.';
+
+  @override
+  String get displayBuzzerTest => 'Test buzzer';
+
+  @override
+  String get displaySectionAccess => 'Access';
+
+  @override
+  String get displayKeyForgotten => 'Password forgotten.';
+
+  @override
+  String get displayOffShort => 'off';
+
+  @override
+  String get signBigText => 'Large letters';
+
+  @override
+  String get signBigTextHint =>
+      'The letters fill the full height of the display.';
+
+  @override
+  String get signSpeed => 'Scrolling speed';
 }

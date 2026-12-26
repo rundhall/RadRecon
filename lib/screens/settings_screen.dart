@@ -32,6 +32,7 @@ import '../services/theme_controller.dart';
 import 'company_switch_screen.dart';
 import 'contributors_screen.dart';
 import '../services/auto_log_chart_controller.dart';
+import 'external_display_screen.dart';
 
 /// Típusonkénti riasztási küszöbértékek beállítása. Ha egy mérési pont
 /// rögzítésekor a mért érték eléri/túllépi a küszöböt, az app figyelmeztet.
@@ -50,6 +51,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
   final _controllers = <MeasurementType, TextEditingController>{
     for (final t in MeasurementType.values) t: TextEditingController(),
   };
+  /// Figyelmeztetési szintek (a riasztási küszöb a [_controllers]-ben).
+  final _warnControllers = <MeasurementType, TextEditingController>{
+    for (final t in MeasurementType.values) t: TextEditingController(),
+  };
   bool _loading = true;
   bool _dataBusy = false;
   bool _expiryNotifEnabled = false;
@@ -64,6 +69,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Future<void> _load() async {
     final thresholds = await _service.getAllThresholds();
+    final warnings = await _service.getAllWarningLevels();
+    for (final entry in warnings.entries) {
+      _warnControllers[entry.key]!.text = entry.value?.toString() ?? '';
+    }
     _expiryNotifEnabled = await _service.getExpiryNotificationsEnabled();
     _expiryLead = await _service.getExpiryLeadTime();
     for (final entry in thresholds.entries) {
@@ -250,11 +259,29 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Future<void> _save() async {
+    double? read(TextEditingController c) {
+      final text = c.text.trim();
+      return text.isEmpty ? null : parseDecimal(text);
+    }
+
+    // A figyelmeztetési szint a riasztási alatt legyen, különben a sárga
+    // állapot sosem látszana.
     for (final type in MeasurementType.values) {
       if (!type.hasValue) continue;
-      final text = _controllers[type]!.text.trim();
-      final value = text.isEmpty ? null : parseDecimal(text);
-      await _service.setThreshold(type, value);
+      final warn = read(_warnControllers[type]!);
+      final alarm = read(_controllers[type]!);
+      if (warn != null && alarm != null && warn >= alarm) {
+        final loc = AppLocalizations.of(context)!;
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(loc.warningAboveAlarmError(type.label(context))),
+        ));
+        return;
+      }
+    }
+    for (final type in MeasurementType.values) {
+      if (!type.hasValue) continue;
+      await _service.setThreshold(type, read(_controllers[type]!));
+      await _service.setWarningLevel(type, read(_warnControllers[type]!));
     }
     if (mounted) {
       final loc = AppLocalizations.of(context)!;
@@ -267,6 +294,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   void dispose() {
     for (final c in _controllers.values) {
+      c.dispose();
+    }
+    for (final c in _warnControllers.values) {
       c.dispose();
     }
     super.dispose();
@@ -285,6 +315,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
       tile(_SettingsCategory.units, Icons.straighten, loc.unitsSectionTitle),
       tile(_SettingsCategory.bluetooth, Icons.bluetooth, loc.btnSectionTitle),
       tile(_SettingsCategory.alerts, Icons.notifications_outlined, loc.alertThresholdsTooltip),
+      ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: const Icon(Icons.connected_tv),
+        title: Text(loc.extDisplayTitle),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const ExternalDisplayScreen()),
+        ),
+      ),
       tile(_SettingsCategory.expiry, Icons.event_outlined, loc.expiryNotificationsSectionTitle),
       tile(_SettingsCategory.data, Icons.storage, loc.dataManagementSectionTitle),
       tile(_SettingsCategory.help, Icons.help_outline, loc.helpManualTitle),
@@ -860,16 +899,54 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     .map(
                       (type) => Padding(
                         padding: const EdgeInsets.only(bottom: 16),
-                        child: TextField(
-                          controller: _controllers[type],
-                          decoration: InputDecoration(
-                            labelText:
-                                '${type.label(context)} (${type.defaultUnit})',
-                            hintText: loc.noThresholdSetHint,
-                          ),
-                          keyboardType: const TextInputType.numberWithOptions(
-                            decimal: true,
-                          ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '${type.label(context)} (${type.defaultUnit})',
+                              style: Theme.of(context).textTheme.titleSmall,
+                            ),
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  child: TextField(
+                                    controller: _warnControllers[type],
+                                    decoration: InputDecoration(
+                                      labelText: loc.warningLevelLabel,
+                                      hintText: loc.noThresholdSetHint,
+                                      prefixIcon: const Icon(
+                                        Icons.warning_amber_rounded,
+                                        color: Color(0xFFB08A00),
+                                      ),
+                                    ),
+                                    keyboardType:
+                                        const TextInputType.numberWithOptions(
+                                      decimal: true,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: TextField(
+                                    controller: _controllers[type],
+                                    decoration: InputDecoration(
+                                      labelText: loc.alarmLevelLabel,
+                                      hintText: loc.noThresholdSetHint,
+                                      prefixIcon: const Icon(
+                                        Icons.notifications_active,
+                                        color: Color(0xFFD32F2F),
+                                      ),
+                                    ),
+                                    keyboardType:
+                                        const TextInputType.numberWithOptions(
+                                      decimal: true,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
                         ),
                       ),
                     ),

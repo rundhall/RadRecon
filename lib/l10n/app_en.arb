@@ -314,7 +314,7 @@
   "themeLight": "Light",
   "themeDark": "Dark",
   "themeSystem": "System",
-  "alertThresholdExplanation": "If a recorded measurement reaches or exceeds the threshold set here, the app will alert you (sound + pop-up). Leave empty for no alert on that type.",
+  "alertThresholdExplanation": "Above the warning level, the automatic measurement display and its bars turn yellow. Above the alarm level they turn red, and when a measurement is recorded the app alerts you with a sound and a pop-up. Leave a level empty to not use it.",
   "@alertThresholdExplanation": {},
   "noThresholdSetHint": "No threshold set",
   "@noThresholdSetHint": {},
@@ -3443,5 +3443,346 @@
     }
   },
   "timelapseCancelled": "Export cancelled.",
-  "@timelapseCancelled": {}
+  "@timelapseCancelled": {},
+  "warningLevelLabel": "Warning level",
+  "@warningLevelLabel": {},
+  "alarmLevelLabel": "Alarm level",
+  "@alarmLevelLabel": {},
+  "warningAboveAlarmError": "{type}: the warning level must be lower than the alarm level.",
+  "@warningAboveAlarmError": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "autoLogAlarmExceeded": "Alarm level exceeded",
+  "@autoLogAlarmExceeded": {},
+  "autoLogWarningExceeded": "Warning level exceeded",
+  "@autoLogWarningExceeded": {},
+  "autoLogStatusMeasuring": "Measuring",
+  "@autoLogStatusMeasuring": {},
+  "autoLogStatusStopped": "Measurement stopped",
+  "@autoLogStatusStopped": {},
+  "autoLogChartNow": "now",
+  "@autoLogChartNow": {},
+  "extDisplayTitle": "External displays",
+  "@extDisplayTitle": {},
+  "extDisplayEnable": "Show the measured value on displays",
+  "@extDisplayEnable": {},
+  "extDisplayEnableHint": "The current value of the channel shown in automatic logging is sent to the displays in the list.",
+  "@extDisplayEnableHint": {},
+  "extDisplayLayoutTitle": "Display layout",
+  "@extDisplayLayoutTitle": {},
+  "extDisplayLayoutValueBars": "Value and bars",
+  "@extDisplayLayoutValueBars": {},
+  "extDisplayLayoutValueBarsHint": "The value on top, the last 16 readings as bars below.",
+  "@extDisplayLayoutValueBarsHint": {},
+  "extDisplayLayoutBigValue": "Big value",
+  "@extDisplayLayoutBigValue": {},
+  "extDisplayLayoutBigValueHint": "The value alone, in double-height digits.",
+  "@extDisplayLayoutBigValueHint": {},
+  "extDisplayLayoutScroll": "Scrolling text",
+  "@extDisplayLayoutScroll": {},
+  "extDisplayLayoutScrollHint": "The value and its unit scroll across the display.",
+  "@extDisplayLayoutScrollHint": {},
+  "extDisplayColorLabel": "Normal colour",
+  "@extDisplayColorLabel": {},
+  "extDisplayColorHint": "Yellow at the warning level, red at the alarm level.",
+  "@extDisplayColorHint": {},
+  "extDisplayAlarmTitle": "Above the alarm level",
+  "@extDisplayAlarmTitle": {},
+  "extDisplayAlarmBlink": "Blink the value",
+  "@extDisplayAlarmBlink": {},
+  "extDisplayAlarmBeep": "Sound the buzzer",
+  "@extDisplayAlarmBeep": {},
+  "extDisplayAlarmBeepHint": "The LED display's buzzer beeps briefly, a phone display vibrates. It sounds when the value crosses the alarm level.",
+  "@extDisplayAlarmBeepHint": {},
+  "extDisplayListTitle": "Displays",
+  "@extDisplayListTitle": {},
+  "extDisplayPortBusy": "Port 6328 is in use, so the displays' replies do not arrive. Timer Sidekick or Match Sidekick is probably running on this phone; close it and open this page again.",
+  "@extDisplayPortBusy": {},
+  "extDisplaySearch": "Search",
+  "@extDisplaySearch": {},
+  "extDisplayAddIp": "Enter IP address",
+  "@extDisplayAddIp": {},
+  "extDisplayIpLabel": "IP address",
+  "@extDisplayIpLabel": {},
+  "extDisplayIpInvalid": "Invalid IP address.",
+  "@extDisplayIpInvalid": {},
+  "extDisplayEmpty": "No displays yet. Turn the display on on the same WiFi and tap Search.",
+  "@extDisplayEmpty": {},
+  "extDisplayKindPhone": "phone",
+  "@extDisplayKindPhone": {},
+  "extDisplayKindLed": "LED display",
+  "@extDisplayKindLed": {},
+  "extDisplayStatusOnline": "online",
+  "@extDisplayStatusOnline": {},
+  "extDisplayStatusOffline": "offline",
+  "@extDisplayStatusOffline": {},
+  "extDisplayStatusLocked": "password protected",
+  "@extDisplayStatusLocked": {},
+  "extDisplayHasPassword": "unlocked",
+  "@extDisplayHasPassword": {},
+  "extDisplayTest": "Test pattern",
+  "@extDisplayTest": {},
+  "extDisplayUnlock": "Unlock with password",
+  "@extDisplayUnlock": {},
+  "extDisplayUnlockButton": "Unlock",
+  "@extDisplayUnlockButton": {},
+  "extDisplayUnlockHint": "The display password you set in Timer Sidekick or Match Sidekick.",
+  "@extDisplayUnlockHint": {},
+  "extDisplayPasswordLabel": "Password",
+  "@extDisplayPasswordLabel": {},
+  "extDisplayUnlocking": "Unlocking…",
+  "@extDisplayUnlocking": {},
+  "extDisplayUnlocked": "Display unlocked.",
+  "@extDisplayUnlocked": {},
+  "extDisplayWrongPassword": "Wrong password.",
+  "@extDisplayWrongPassword": {},
+  "extDisplayNoId": "The display ID cannot be read. This needs firmware 1.1.18 or later, and the display must be online.",
+  "@extDisplayNoId": {},
+  "extDisplayPasswordTooShort": "The password must be at least {min} characters.",
+  "@extDisplayPasswordTooShort": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "extDisplayNoAnswer": "The display did not answer. The password is saved and will work once the display is online.",
+  "@extDisplayNoAnswer": {},
+  "extDisplayForgetKey": "Forget password",
+  "@extDisplayForgetKey": {},
+  "extDisplayRemove": "Remove",
+  "@extDisplayRemove": {},
+  "extDisplayFirmwareHint": "LED displays show the measured value and the warning sign with firmware 1.1.20 or later (in the display's ⋮ menu: Firmware update). If the display has no password and uses the shared Timer Sidekick/Match Sidekick key, RadRecon cannot control it: set a password for it in Timer Sidekick or Match Sidekick and unlock it here with the same password.",
+  "@extDisplayFirmwareHint": {},
+  "phoneDisplayTitle": "Phone as display",
+  "@phoneDisplayTitle": {},
+  "phoneDisplayPassword": "Display password",
+  "@phoneDisplayPassword": {},
+  "phoneDisplayPasswordHint": "With a password, only a RadRecon that knows it can send here. Enter the same password on the controlling phone when unlocking.",
+  "@phoneDisplayPasswordHint": {},
+  "phoneDisplayPasswordRemove": "Remove password",
+  "@phoneDisplayPasswordRemove": {},
+  "phoneDisplayPasswordSet": "Password set.",
+  "@phoneDisplayPasswordSet": {},
+  "phoneDisplayPasswordRemoved": "Password removed.",
+  "@phoneDisplayPasswordRemoved": {},
+  "phoneDisplayPortBusy": "Port 6327 is in use: another app is in display mode on this phone.",
+  "@phoneDisplayPortBusy": {},
+  "phoneDisplayConnected": "Controlled by {ip}",
+  "@phoneDisplayConnected": {
+    "placeholders": {
+      "ip": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneDisplayWaiting": "Waiting for a controller… On the other phone: External displays → Search.",
+  "@phoneDisplayWaiting": {},
+  "phoneDisplayOwnIp": "Own address",
+  "@phoneDisplayOwnIp": {},
+  "phoneDisplayHint": "Tap to hide the text. The screen stays on while this page is open.",
+  "@phoneDisplayHint": {},
+  "signTitle": "Warning display",
+  "@signTitle": {},
+  "signIconLabel": "Sign",
+  "@signIconLabel": {},
+  "signIconNone": "None",
+  "@signIconNone": {},
+  "signIconRadiation": "Radiation hazard",
+  "@signIconRadiation": {},
+  "signIconBiohazard": "Biohazard",
+  "@signIconBiohazard": {},
+  "signIconChemical": "Chemical",
+  "@signIconChemical": {},
+  "signIconToxic": "Toxic substance",
+  "@signIconToxic": {},
+  "signIconWarning": "General warning",
+  "@signIconWarning": {},
+  "signIconNoEntry": "No entry",
+  "@signIconNoEntry": {},
+  "signIconInfo": "Information",
+  "@signIconInfo": {},
+  "signTextLabel": "Text",
+  "@signTextLabel": {},
+  "signTextHint": "A message for the people on site",
+  "@signTextHint": {},
+  "signPreset1": "Radiation hazard – no entry",
+  "@signPreset1": {},
+  "signPreset2": "Restricted area",
+  "@signPreset2": {},
+  "signPreset3": "Protective equipment only",
+  "@signPreset3": {},
+  "signPreset4": "Assembly point",
+  "@signPreset4": {},
+  "signPreset5": "Measurement in progress, please wait",
+  "@signPreset5": {},
+  "signModeLabel": "What to show",
+  "@signModeLabel": {},
+  "signModeIcon": "Sign only",
+  "@signModeIcon": {},
+  "signModeText": "Text only",
+  "@signModeText": {},
+  "signModeAlternate": "Alternate",
+  "@signModeAlternate": {},
+  "signColorLabel": "Text colour",
+  "@signColorLabel": {},
+  "signBlink": "Blink the sign",
+  "@signBlink": {},
+  "signDisplaysLabel": "Displays",
+  "@signDisplaysLabel": {},
+  "signNoDisplays": "No displays yet. Search for them on the External displays page.",
+  "@signNoDisplays": {},
+  "signManageDisplays": "Manage displays",
+  "@signManageDisplays": {},
+  "signShow": "Show",
+  "@signShow": {},
+  "signStop": "Take down",
+  "@signStop": {},
+  "signShown": "The sign is on {count} display(s).",
+  "@signShown": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "signStopped": "Sign taken down.",
+  "@signStopped": {},
+  "signNoTarget": "Select at least one display.",
+  "@signNoTarget": {},
+  "signActiveHint": "Now shown on {count} display(s). The measured value pauses on them until you take it down.",
+  "@signActiveHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "signFirmwareHint": "LED displays need firmware 1.1.20 or later. The LED display writes accented letters of most European languages; letters it lacks are replaced.",
+  "@signFirmwareHint": {},
+  "firmwareMenu": "Firmware update",
+  "@firmwareMenu": {},
+  "firmwareTitle": "Display firmware",
+  "@firmwareTitle": {},
+  "firmwareRecheck": "Check again",
+  "@firmwareRecheck": {},
+  "firmwareInstalled": "Installed version: {version}",
+  "@firmwareInstalled": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "firmwareUnknown": "The display version cannot be read.",
+  "@firmwareUnknown": {},
+  "firmwareAvailable": "Available version: {version}",
+  "@firmwareAvailable": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "firmwareLatestUnknown": "The available version cannot be downloaded.",
+  "@firmwareLatestUnknown": {},
+  "firmwareUpToDate": "The display is up to date.",
+  "@firmwareUpToDate": {},
+  "firmwareBusyNow": "A timer or a test is running on the display. Stop it before updating.",
+  "@firmwareBusyNow": {},
+  "firmwareStart": "Start update",
+  "@firmwareStart": {},
+  "firmwareDownloading": "Downloading…",
+  "@firmwareDownloading": {},
+  "firmwareUploading": "Uploading to the display…",
+  "@firmwareUploading": {},
+  "firmwareRestarting": "The display is restarting…",
+  "@firmwareRestarting": {},
+  "firmwareDone": "Updated to {version}.",
+  "@firmwareDone": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "firmwareFailed": "Update failed: {message}",
+  "@firmwareFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "firmwareHint": "The display accepts only signed Sidekick firmware. Do not switch the display off during the update, and stay on this page.",
+  "@firmwareHint": {},
+  "displayNameLabel": "Name (for example Entrance)",
+  "@displayNameLabel": {},
+  "displayFirmwareVersion": "firmware {version}",
+  "@displayFirmwareVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "displayBattery": "Battery: ~{percent}% ({volts} V)",
+  "@displayBattery": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "volts": {
+        "type": "String"
+      }
+    }
+  },
+  "displayBatteryLow": "The battery is below the set limit, charge it.",
+  "@displayBatteryLow": {},
+  "displayLockedHint": "The display is password protected and RadRecon does not know the password yet. Unlock it with its password.",
+  "@displayLockedHint": {},
+  "displaySectionPicture": "Picture",
+  "@displaySectionPicture": {},
+  "displayPowerLabel": "Picture on",
+  "@displayPowerLabel": {},
+  "displayPowerHint": "When off, the display is dark but stays on the network and can be switched back on at any time.",
+  "@displayPowerHint": {},
+  "displayBrightness": "Brightness: {percent}%",
+  "@displayBrightness": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "displayOrientationLabel": "Rotation",
+  "@displayOrientationLabel": {},
+  "displayOrientationUp": "Up",
+  "@displayOrientationUp": {},
+  "displayOrientationRight": "Right",
+  "@displayOrientationRight": {},
+  "displayOrientationDown": "Upside down",
+  "@displayOrientationDown": {},
+  "displayOrientationLeft": "Left",
+  "@displayOrientationLeft": {},
+  "displaySettingsSavedHint": "The display remembers brightness and rotation and starts with them after a restart.",
+  "@displaySettingsSavedHint": {},
+  "displayBuzzerTest": "Test buzzer",
+  "@displayBuzzerTest": {},
+  "displaySectionAccess": "Access",
+  "@displaySectionAccess": {},
+  "displayKeyForgotten": "Password forgotten.",
+  "@displayKeyForgotten": {},
+  "displayOffShort": "off",
+  "@displayOffShort": {},
+  "signBigText": "Large letters",
+  "@signBigText": {},
+  "signBigTextHint": "The letters fill the full height of the display.",
+  "@signBigTextHint": {},
+  "signSpeed": "Scrolling speed",
+  "@signSpeed": {}
 }

@@ -500,7 +500,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get alertThresholdExplanation =>
-      'Ha egy mérési pont rögzítésekor a mért érték eléri vagy meghaladja az itt megadott küszöböt, az app figyelmeztet (hangjelzés + felugró üzenet). Üresen hagyva nincs riasztás az adott típusnál.';
+      'A figyelmeztetési szint felett az automatikus mérés kijelzője és oszlopai sárgára váltanak. A riasztási szint felett pirosra váltanak, és mérési pont rögzítésekor az app hangjelzéssel és felugró üzenettel figyelmeztet. Üresen hagyva az adott szint nincs használatban.';
 
   @override
   String get noThresholdSetHint => 'Nincs küszöb beállítva';
@@ -4514,4 +4514,451 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get timelapseCancelled => 'Az export megszakítva.';
+
+  @override
+  String get warningLevelLabel => 'Figyelmeztetési szint';
+
+  @override
+  String get alarmLevelLabel => 'Riasztási szint';
+
+  @override
+  String warningAboveAlarmError(String type) {
+    return '$type: a figyelmeztetési szintnek kisebbnek kell lennie a riasztási szintnél.';
+  }
+
+  @override
+  String get autoLogAlarmExceeded => 'Riasztási szint túllépve';
+
+  @override
+  String get autoLogWarningExceeded => 'Figyelmeztetési szint túllépve';
+
+  @override
+  String get autoLogStatusMeasuring => 'Mérés folyamatban';
+
+  @override
+  String get autoLogStatusStopped => 'Mérés leállítva';
+
+  @override
+  String get autoLogChartNow => 'most';
+
+  @override
+  String get extDisplayTitle => 'Külső kijelzők';
+
+  @override
+  String get extDisplayEnable => 'Mért érték a kijelzőkre';
+
+  @override
+  String get extDisplayEnableHint =>
+      'Az automatikus mérés megjelenített csatornájának aktuális értéke megy ki a listában lévő kijelzőkre.';
+
+  @override
+  String get extDisplayLayoutTitle => 'Kép a kijelzőn';
+
+  @override
+  String get extDisplayLayoutValueBars => 'Érték és oszlopok';
+
+  @override
+  String get extDisplayLayoutValueBarsHint =>
+      'Felül az érték, alatta az utolsó 16 mérés oszlopokban.';
+
+  @override
+  String get extDisplayLayoutBigValue => 'Nagy érték';
+
+  @override
+  String get extDisplayLayoutBigValueHint =>
+      'Csak az érték, dupla magas számokkal.';
+
+  @override
+  String get extDisplayLayoutScroll => 'Görgető szöveg';
+
+  @override
+  String get extDisplayLayoutScrollHint =>
+      'Az érték a mértékegységgel végigfut a kijelzőn.';
+
+  @override
+  String get extDisplayColorLabel => 'Normál szín';
+
+  @override
+  String get extDisplayColorHint =>
+      'Figyelmeztetési szinten sárga, riasztási szinten piros.';
+
+  @override
+  String get extDisplayAlarmTitle => 'Riasztási szint felett';
+
+  @override
+  String get extDisplayAlarmBlink => 'Villogjon az érték';
+
+  @override
+  String get extDisplayAlarmBeep => 'Szóljon a hangjelző';
+
+  @override
+  String get extDisplayAlarmBeepHint =>
+      'A LED-kijelző hangjelzője röviden sípol, a telefonos kijelző rezeg. Akkor szól, amikor az érték átlépi a riasztási szintet.';
+
+  @override
+  String get extDisplayListTitle => 'Kijelzők';
+
+  @override
+  String get extDisplayPortBusy =>
+      'A 6328-as port foglalt, a kijelzők visszajelzése nem érkezik meg. Valószínűleg ezen a telefonon fut a TimerSidekick vagy a MatchSidekick; zárd be, és nyisd meg újra ezt az oldalt.';
+
+  @override
+  String get extDisplaySearch => 'Keresés';
+
+  @override
+  String get extDisplayAddIp => 'IP-cím megadása';
+
+  @override
+  String get extDisplayIpLabel => 'IP-cím';
+
+  @override
+  String get extDisplayIpInvalid => 'Érvénytelen IP-cím.';
+
+  @override
+  String get extDisplayEmpty =>
+      'Még nincs kijelző. Kapcsold be a kijelzőt ugyanazon a wifin, és nyomd meg a Keresés gombot.';
+
+  @override
+  String get extDisplayKindPhone => 'telefon';
+
+  @override
+  String get extDisplayKindLed => 'LED-kijelző';
+
+  @override
+  String get extDisplayStatusOnline => 'elérhető';
+
+  @override
+  String get extDisplayStatusOffline => 'nem elérhető';
+
+  @override
+  String get extDisplayStatusLocked => 'jelszóval védett';
+
+  @override
+  String get extDisplayHasPassword => 'feloldva';
+
+  @override
+  String get extDisplayTest => 'Próbakép';
+
+  @override
+  String get extDisplayUnlock => 'Feloldás jelszóval';
+
+  @override
+  String get extDisplayUnlockButton => 'Feloldás';
+
+  @override
+  String get extDisplayUnlockHint =>
+      'A kijelző jelszava, amit a TimerSidekickben vagy a MatchSidekickben állítottál be.';
+
+  @override
+  String get extDisplayPasswordLabel => 'Jelszó';
+
+  @override
+  String get extDisplayUnlocking => 'Feloldás folyamatban…';
+
+  @override
+  String get extDisplayUnlocked => 'A kijelző feloldva.';
+
+  @override
+  String get extDisplayWrongPassword => 'Rossz jelszó.';
+
+  @override
+  String get extDisplayNoId =>
+      'A kijelző azonosítója nem olvasható. Ehhez 1.1.18-as vagy újabb firmware kell, és a kijelzőnek elérhetőnek kell lennie.';
+
+  @override
+  String extDisplayPasswordTooShort(int min) {
+    return 'A jelszó legalább $min karakter.';
+  }
+
+  @override
+  String get extDisplayNoAnswer =>
+      'A kijelző nem válaszolt. A jelszót megjegyeztem; ha a kijelző elérhető lesz, működni fog.';
+
+  @override
+  String get extDisplayForgetKey => 'Jelszó elfelejtése';
+
+  @override
+  String get extDisplayRemove => 'Törlés';
+
+  @override
+  String get extDisplayFirmwareHint =>
+      'A LED-kijelzőn a mért érték és a figyelmeztető tábla az 1.1.20-as vagy újabb firmware-rel jelenik meg (a kijelző ⋮ menüjében: Firmware-frissítés). Ha a kijelző jelszó nélkül a TSK/MSK közös kulcsával van beállítva, a RadRecon nem tudja vezérelni: állíts be neki jelszót a TSK-ban vagy az MSK-ban, és itt oldd fel ugyanazzal.';
+
+  @override
+  String get phoneDisplayTitle => 'Telefon mint kijelző';
+
+  @override
+  String get phoneDisplayPassword => 'Kijelző jelszava';
+
+  @override
+  String get phoneDisplayPasswordHint =>
+      'Jelszóval csak az a RadRecon küldhet ide, amelyik ismeri. Ugyanazt a jelszót kell megadni a vezérlő telefonon a feloldáskor.';
+
+  @override
+  String get phoneDisplayPasswordRemove => 'Jelszó törlése';
+
+  @override
+  String get phoneDisplayPasswordSet => 'Jelszó beállítva.';
+
+  @override
+  String get phoneDisplayPasswordRemoved => 'Jelszó törölve.';
+
+  @override
+  String get phoneDisplayPortBusy =>
+      'A 6327-es port foglalt: egy másik app kijelző módban van ezen a telefonon.';
+
+  @override
+  String phoneDisplayConnected(String ip) {
+    return 'Vezérli: $ip';
+  }
+
+  @override
+  String get phoneDisplayWaiting =>
+      'Vezérlőre vár… A másik telefonon: Külső kijelzők → Keresés.';
+
+  @override
+  String get phoneDisplayOwnIp => 'Saját cím';
+
+  @override
+  String get phoneDisplayHint =>
+      'Érintésre eltűnik a leírás. A képernyő nem alszik el, amíg ez az oldal nyitva van.';
+
+  @override
+  String get signTitle => 'Figyelmeztető kijelző';
+
+  @override
+  String get signIconLabel => 'Jel';
+
+  @override
+  String get signIconNone => 'Nincs';
+
+  @override
+  String get signIconRadiation => 'Sugárveszély';
+
+  @override
+  String get signIconBiohazard => 'Biológiai veszély';
+
+  @override
+  String get signIconChemical => 'Vegyi anyag';
+
+  @override
+  String get signIconToxic => 'Mérgező anyag';
+
+  @override
+  String get signIconWarning => 'Általános figyelmeztetés';
+
+  @override
+  String get signIconNoEntry => 'Behajtani / belépni tilos';
+
+  @override
+  String get signIconInfo => 'Tájékoztatás';
+
+  @override
+  String get signTextLabel => 'Szöveg';
+
+  @override
+  String get signTextHint => 'A helyszínen lévőknek szóló üzenet';
+
+  @override
+  String get signPreset1 => 'Sugárveszély – belépni tilos';
+
+  @override
+  String get signPreset2 => 'Lezárt terület';
+
+  @override
+  String get signPreset3 => 'Csak védőfelszerelésben';
+
+  @override
+  String get signPreset4 => 'Gyülekezőhely';
+
+  @override
+  String get signPreset5 => 'Mérés folyamatban, kérjük, várjon';
+
+  @override
+  String get signModeLabel => 'Mit mutasson';
+
+  @override
+  String get signModeIcon => 'Csak a jel';
+
+  @override
+  String get signModeText => 'Csak a szöveg';
+
+  @override
+  String get signModeAlternate => 'Felváltva';
+
+  @override
+  String get signColorLabel => 'A szöveg színe';
+
+  @override
+  String get signBlink => 'Villogjon a jel';
+
+  @override
+  String get signDisplaysLabel => 'Kijelzők';
+
+  @override
+  String get signNoDisplays =>
+      'Még nincs kijelző. A Külső kijelzők oldalon kereshetsz.';
+
+  @override
+  String get signManageDisplays => 'Kijelzők kezelése';
+
+  @override
+  String get signShow => 'Kiírás';
+
+  @override
+  String get signStop => 'Levétel';
+
+  @override
+  String signShown(int count) {
+    return 'A tábla kint van $count kijelzőn.';
+  }
+
+  @override
+  String get signStopped => 'A tábla levéve.';
+
+  @override
+  String get signNoTarget => 'Jelölj ki legalább egy kijelzőt.';
+
+  @override
+  String signActiveHint(int count) {
+    return 'Most $count kijelzőn látszik. Ezeken a mért érték szünetel, amíg le nem veszed.';
+  }
+
+  @override
+  String get signFirmwareHint =>
+      'A LED-kijelzőhöz 1.1.20-as vagy újabb firmware kell. A LED-kijelző a magyar ékezeteket is kiírja; az ő és ű helyett ö és ü látszik.';
+
+  @override
+  String get firmwareMenu => 'Firmware-frissítés';
+
+  @override
+  String get firmwareTitle => 'Kijelző firmware';
+
+  @override
+  String get firmwareRecheck => 'Újraellenőrzés';
+
+  @override
+  String firmwareInstalled(String version) {
+    return 'Telepített verzió: $version';
+  }
+
+  @override
+  String get firmwareUnknown => 'A kijelző verziója nem olvasható.';
+
+  @override
+  String firmwareAvailable(String version) {
+    return 'Elérhető verzió: $version';
+  }
+
+  @override
+  String get firmwareLatestUnknown => 'Az elérhető verzió nem tölthető le.';
+
+  @override
+  String get firmwareUpToDate => 'A kijelző naprakész.';
+
+  @override
+  String get firmwareBusyNow =>
+      'Időmérő vagy teszt fut a kijelzőn. Állítsd le a frissítés előtt.';
+
+  @override
+  String get firmwareStart => 'Frissítés indítása';
+
+  @override
+  String get firmwareDownloading => 'Letöltés…';
+
+  @override
+  String get firmwareUploading => 'Feltöltés a kijelzőre…';
+
+  @override
+  String get firmwareRestarting => 'A kijelző újraindul…';
+
+  @override
+  String firmwareDone(String version) {
+    return 'Frissítve: $version.';
+  }
+
+  @override
+  String firmwareFailed(String message) {
+    return 'A frissítés nem sikerült: $message';
+  }
+
+  @override
+  String get firmwareHint =>
+      'A kijelző csak az aláírt Sidekick firmware-t fogadja el. Frissítés közben ne kapcsold ki a kijelzőt, és maradj ezen az oldalon.';
+
+  @override
+  String get displayNameLabel => 'Név (például Bejárat)';
+
+  @override
+  String displayFirmwareVersion(String version) {
+    return 'firmware $version';
+  }
+
+  @override
+  String displayBattery(int percent, String volts) {
+    return 'Akku: ~$percent% ($volts V)';
+  }
+
+  @override
+  String get displayBatteryLow =>
+      'Az akku a beállított határ alatt van, töltsd fel.';
+
+  @override
+  String get displayLockedHint =>
+      'A kijelző jelszóval védett, és a RadRecon még nem ismeri. Oldd fel a jelszavával.';
+
+  @override
+  String get displaySectionPicture => 'Kép';
+
+  @override
+  String get displayPowerLabel => 'Kép bekapcsolva';
+
+  @override
+  String get displayPowerHint =>
+      'Kikapcsolva a kijelző sötét, de a hálózaton marad, és bármikor visszakapcsolható.';
+
+  @override
+  String displayBrightness(int percent) {
+    return 'Fényerő: $percent%';
+  }
+
+  @override
+  String get displayOrientationLabel => 'Forgatás';
+
+  @override
+  String get displayOrientationUp => 'Fel';
+
+  @override
+  String get displayOrientationRight => 'Jobbra';
+
+  @override
+  String get displayOrientationDown => 'Fejjel lefelé';
+
+  @override
+  String get displayOrientationLeft => 'Balra';
+
+  @override
+  String get displaySettingsSavedHint =>
+      'A kijelző a fényerőt és a forgatást megjegyzi, újraindítás után is így indul.';
+
+  @override
+  String get displayBuzzerTest => 'Hangjelző próba';
+
+  @override
+  String get displaySectionAccess => 'Hozzáférés';
+
+  @override
+  String get displayKeyForgotten => 'A jelszót elfelejtettem.';
+
+  @override
+  String get displayOffShort => 'kikapcsolva';
+
+  @override
+  String get signBigText => 'Nagy betűk';
+
+  @override
+  String get signBigTextHint => 'A betűk a kijelző teljes magasságát kitöltik.';
+
+  @override
+  String get signSpeed => 'Görgetés sebessége';
 }

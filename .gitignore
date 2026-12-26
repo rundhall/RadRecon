@@ -80,3 +80,6 @@ android/key.properties
 schema_*.sql
 analyze.txt
 cold.log
+
+# Helyi mentések, nem a repó része
+_to_delete/

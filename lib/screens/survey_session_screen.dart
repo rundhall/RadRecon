@@ -22,6 +22,7 @@ import 'person_list_screen.dart';
 import 'plan_calibration_screen.dart';
 import 'radiation_source_list_screen.dart';
 import 'settings_screen.dart';
+import 'warning_sign_screen.dart';
 
 /// Alaprajz forrása plan módban: feltöltött kép vagy generált háttér.
 enum _PlanSource { image, generated }
@@ -462,6 +463,13 @@ class _SurveySessionScreenState extends State<SurveySessionScreen> {
               MaterialPageRoute(
                 builder: (_) => const CompanyDocumentListScreen(),
               ),
+            ),
+          ),
+          IconButton(
+            icon: const Icon(Icons.campaign_outlined),
+            tooltip: loc.signTitle,
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const WarningSignScreen()),
             ),
           ),
           IconButton(

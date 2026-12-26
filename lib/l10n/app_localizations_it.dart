@@ -504,7 +504,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get alertThresholdExplanation =>
-      'Se una misura registrata raggiunge o supera la soglia impostata qui, l\'app ti avvisa (suono + finestra). Lascia vuoto per non avere allarmi su quel tipo.';
+      'Sopra il livello di avviso, il display della misura automatica e le sue barre diventano gialli. Sopra il livello di allarme diventano rossi e, alla registrazione di una misura, l\'app avvisa con un suono e una finestra. Se lasciato vuoto, il livello non viene usato.';
 
   @override
   String get noThresholdSetHint => 'Nessuna soglia impostata';
@@ -4543,4 +4543,453 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get timelapseCancelled => 'Esportazione annullata.';
+
+  @override
+  String get warningLevelLabel => 'Livello di avviso';
+
+  @override
+  String get alarmLevelLabel => 'Livello di allarme';
+
+  @override
+  String warningAboveAlarmError(String type) {
+    return '$type: il livello di avviso deve essere inferiore al livello di allarme.';
+  }
+
+  @override
+  String get autoLogAlarmExceeded => 'Livello di allarme superato';
+
+  @override
+  String get autoLogWarningExceeded => 'Livello di avviso superato';
+
+  @override
+  String get autoLogStatusMeasuring => 'Misura in corso';
+
+  @override
+  String get autoLogStatusStopped => 'Misura arrestata';
+
+  @override
+  String get autoLogChartNow => 'ora';
+
+  @override
+  String get extDisplayTitle => 'Display esterni';
+
+  @override
+  String get extDisplayEnable => 'Mostra la misura sui display';
+
+  @override
+  String get extDisplayEnableHint =>
+      'Il valore attuale del canale mostrato nella misura automatica viene inviato ai display dell\'elenco.';
+
+  @override
+  String get extDisplayLayoutTitle => 'Immagine sul display';
+
+  @override
+  String get extDisplayLayoutValueBars => 'Valore e barre';
+
+  @override
+  String get extDisplayLayoutValueBarsHint =>
+      'In alto il valore, sotto le ultime 16 misure come barre.';
+
+  @override
+  String get extDisplayLayoutBigValue => 'Valore grande';
+
+  @override
+  String get extDisplayLayoutBigValueHint =>
+      'Solo il valore, con cifre a doppia altezza.';
+
+  @override
+  String get extDisplayLayoutScroll => 'Testo scorrevole';
+
+  @override
+  String get extDisplayLayoutScrollHint =>
+      'Il valore e l\'unità scorrono sul display.';
+
+  @override
+  String get extDisplayColorLabel => 'Colore normale';
+
+  @override
+  String get extDisplayColorHint =>
+      'Giallo al livello di avviso, rosso al livello di allarme.';
+
+  @override
+  String get extDisplayAlarmTitle => 'Sopra il livello di allarme';
+
+  @override
+  String get extDisplayAlarmBlink => 'Fai lampeggiare il valore';
+
+  @override
+  String get extDisplayAlarmBeep => 'Fai suonare il cicalino';
+
+  @override
+  String get extDisplayAlarmBeepHint =>
+      'Il cicalino del display LED emette un breve bip, un display telefono vibra. Suona quando il valore supera il livello di allarme.';
+
+  @override
+  String get extDisplayListTitle => 'Display';
+
+  @override
+  String get extDisplayPortBusy =>
+      'La porta 6328 è occupata e le risposte dei display non arrivano. Probabilmente su questo telefono è aperto Timer Sidekick o Match Sidekick; chiudilo e riapri questa pagina.';
+
+  @override
+  String get extDisplaySearch => 'Cerca';
+
+  @override
+  String get extDisplayAddIp => 'Inserisci IP';
+
+  @override
+  String get extDisplayIpLabel => 'Indirizzo IP';
+
+  @override
+  String get extDisplayIpInvalid => 'Indirizzo IP non valido.';
+
+  @override
+  String get extDisplayEmpty =>
+      'Nessun display. Accendi il display sulla stessa Wi-Fi e tocca Cerca.';
+
+  @override
+  String get extDisplayKindPhone => 'telefono';
+
+  @override
+  String get extDisplayKindLed => 'display LED';
+
+  @override
+  String get extDisplayStatusOnline => 'raggiungibile';
+
+  @override
+  String get extDisplayStatusOffline => 'non raggiungibile';
+
+  @override
+  String get extDisplayStatusLocked => 'protetto da password';
+
+  @override
+  String get extDisplayHasPassword => 'sbloccato';
+
+  @override
+  String get extDisplayTest => 'Immagine di prova';
+
+  @override
+  String get extDisplayUnlock => 'Sblocca con password';
+
+  @override
+  String get extDisplayUnlockButton => 'Sblocca';
+
+  @override
+  String get extDisplayUnlockHint =>
+      'La password del display impostata in Timer Sidekick o Match Sidekick.';
+
+  @override
+  String get extDisplayPasswordLabel => 'Password';
+
+  @override
+  String get extDisplayUnlocking => 'Sblocco in corso…';
+
+  @override
+  String get extDisplayUnlocked => 'Display sbloccato.';
+
+  @override
+  String get extDisplayWrongPassword => 'Password errata.';
+
+  @override
+  String get extDisplayNoId =>
+      'L\'identificativo del display non è leggibile. Serve il firmware 1.1.18 o successivo, e il display deve essere raggiungibile.';
+
+  @override
+  String extDisplayPasswordTooShort(int min) {
+    return 'La password ha almeno $min caratteri.';
+  }
+
+  @override
+  String get extDisplayNoAnswer =>
+      'Il display non ha risposto. La password è salvata e funzionerà quando il display sarà raggiungibile.';
+
+  @override
+  String get extDisplayForgetKey => 'Dimentica password';
+
+  @override
+  String get extDisplayRemove => 'Rimuovi';
+
+  @override
+  String get extDisplayFirmwareHint =>
+      'I display LED mostrano la misura e l\'avviso dal firmware 1.1.20 in poi (nel menu ⋮ del display: Aggiornamento firmware). Se il display è configurato senza password con la chiave comune di Timer Sidekick/Match Sidekick, RadRecon non può controllarlo: impostagli una password lì e sbloccalo qui con la stessa.';
+
+  @override
+  String get phoneDisplayTitle => 'Telefono come display';
+
+  @override
+  String get phoneDisplayPassword => 'Password del display';
+
+  @override
+  String get phoneDisplayPasswordHint =>
+      'Con la password, solo un RadRecon che la conosce può inviare qui. Inserisci la stessa password sul telefono di controllo durante lo sblocco.';
+
+  @override
+  String get phoneDisplayPasswordRemove => 'Rimuovi password';
+
+  @override
+  String get phoneDisplayPasswordSet => 'Password impostata.';
+
+  @override
+  String get phoneDisplayPasswordRemoved => 'Password rimossa.';
+
+  @override
+  String get phoneDisplayPortBusy =>
+      'La porta 6327 è occupata: un\'altra app è in modalità display su questo telefono.';
+
+  @override
+  String phoneDisplayConnected(String ip) {
+    return 'Controllato da $ip';
+  }
+
+  @override
+  String get phoneDisplayWaiting =>
+      'In attesa di un controller… Sull\'altro telefono: Display esterni → Cerca.';
+
+  @override
+  String get phoneDisplayOwnIp => 'Indirizzo';
+
+  @override
+  String get phoneDisplayHint =>
+      'Tocca per nascondere il testo. Lo schermo resta acceso finché questa pagina è aperta.';
+
+  @override
+  String get signTitle => 'Display di avviso';
+
+  @override
+  String get signIconLabel => 'Simbolo';
+
+  @override
+  String get signIconNone => 'Nessuno';
+
+  @override
+  String get signIconRadiation => 'Pericolo radiazioni';
+
+  @override
+  String get signIconBiohazard => 'Rischio biologico';
+
+  @override
+  String get signIconChemical => 'Sostanza chimica';
+
+  @override
+  String get signIconToxic => 'Sostanza tossica';
+
+  @override
+  String get signIconWarning => 'Avvertenza generica';
+
+  @override
+  String get signIconNoEntry => 'Divieto di accesso';
+
+  @override
+  String get signIconInfo => 'Informazione';
+
+  @override
+  String get signTextLabel => 'Testo';
+
+  @override
+  String get signTextHint => 'Un messaggio per chi è sul posto';
+
+  @override
+  String get signPreset1 => 'Pericolo radiazioni – divieto di accesso';
+
+  @override
+  String get signPreset2 => 'Area interdetta';
+
+  @override
+  String get signPreset3 => 'Solo con dispositivi di protezione';
+
+  @override
+  String get signPreset4 => 'Punto di raccolta';
+
+  @override
+  String get signPreset5 => 'Misura in corso, attendere';
+
+  @override
+  String get signModeLabel => 'Cosa mostrare';
+
+  @override
+  String get signModeIcon => 'Solo il simbolo';
+
+  @override
+  String get signModeText => 'Solo il testo';
+
+  @override
+  String get signModeAlternate => 'Alternati';
+
+  @override
+  String get signColorLabel => 'Colore del testo';
+
+  @override
+  String get signBlink => 'Fai lampeggiare il simbolo';
+
+  @override
+  String get signDisplaysLabel => 'Display';
+
+  @override
+  String get signNoDisplays =>
+      'Nessun display. Cercali nella pagina Display esterni.';
+
+  @override
+  String get signManageDisplays => 'Gestisci i display';
+
+  @override
+  String get signShow => 'Mostra';
+
+  @override
+  String get signStop => 'Rimuovi';
+
+  @override
+  String signShown(int count) {
+    return 'L\'avviso è su $count display.';
+  }
+
+  @override
+  String get signStopped => 'Avviso rimosso.';
+
+  @override
+  String get signNoTarget => 'Seleziona almeno un display.';
+
+  @override
+  String signActiveHint(int count) {
+    return 'Visibile su $count display. Lì la misura è in pausa finché non lo rimuovi.';
+  }
+
+  @override
+  String get signFirmwareHint =>
+      'I display LED richiedono il firmware 1.1.20 o successivo. Il display LED scrive le lettere accentate della maggior parte delle lingue europee; quelle mancanti vengono sostituite.';
+
+  @override
+  String get firmwareMenu => 'Aggiornamento firmware';
+
+  @override
+  String get firmwareTitle => 'Firmware del display';
+
+  @override
+  String get firmwareRecheck => 'Controlla di nuovo';
+
+  @override
+  String firmwareInstalled(String version) {
+    return 'Versione installata: $version';
+  }
+
+  @override
+  String get firmwareUnknown => 'La versione del display non è leggibile.';
+
+  @override
+  String firmwareAvailable(String version) {
+    return 'Versione disponibile: $version';
+  }
+
+  @override
+  String get firmwareLatestUnknown =>
+      'La versione disponibile non si può scaricare.';
+
+  @override
+  String get firmwareUpToDate => 'Il display è aggiornato.';
+
+  @override
+  String get firmwareBusyNow =>
+      'Sul display è in corso un timer o un test. Fermalo prima dell\'aggiornamento.';
+
+  @override
+  String get firmwareStart => 'Avvia aggiornamento';
+
+  @override
+  String get firmwareDownloading => 'Download…';
+
+  @override
+  String get firmwareUploading => 'Invio al display…';
+
+  @override
+  String get firmwareRestarting => 'Il display si riavvia…';
+
+  @override
+  String firmwareDone(String version) {
+    return 'Aggiornato a $version.';
+  }
+
+  @override
+  String firmwareFailed(String message) {
+    return 'Aggiornamento non riuscito: $message';
+  }
+
+  @override
+  String get firmwareHint =>
+      'Il display accetta solo firmware Sidekick firmato. Non spegnere il display durante l\'aggiornamento e resta su questa pagina.';
+
+  @override
+  String get displayNameLabel => 'Nome (per esempio Ingresso)';
+
+  @override
+  String displayFirmwareVersion(String version) {
+    return 'firmware $version';
+  }
+
+  @override
+  String displayBattery(int percent, String volts) {
+    return 'Batteria: ~$percent% ($volts V)';
+  }
+
+  @override
+  String get displayBatteryLow =>
+      'La batteria è sotto il limite impostato, ricaricala.';
+
+  @override
+  String get displayLockedHint =>
+      'Il display è protetto da password e RadRecon non la conosce ancora. Sbloccalo con la sua password.';
+
+  @override
+  String get displaySectionPicture => 'Immagine';
+
+  @override
+  String get displayPowerLabel => 'Immagine accesa';
+
+  @override
+  String get displayPowerHint =>
+      'Spento, il display è buio ma resta in rete e si può riaccendere in qualsiasi momento.';
+
+  @override
+  String displayBrightness(int percent) {
+    return 'Luminosità: $percent%';
+  }
+
+  @override
+  String get displayOrientationLabel => 'Rotazione';
+
+  @override
+  String get displayOrientationUp => 'Su';
+
+  @override
+  String get displayOrientationRight => 'Destra';
+
+  @override
+  String get displayOrientationDown => 'Capovolto';
+
+  @override
+  String get displayOrientationLeft => 'Sinistra';
+
+  @override
+  String get displaySettingsSavedHint =>
+      'Il display ricorda luminosità e rotazione e si riavvia con esse.';
+
+  @override
+  String get displayBuzzerTest => 'Prova cicalino';
+
+  @override
+  String get displaySectionAccess => 'Accesso';
+
+  @override
+  String get displayKeyForgotten => 'Password dimenticata.';
+
+  @override
+  String get displayOffShort => 'spento';
+
+  @override
+  String get signBigText => 'Lettere grandi';
+
+  @override
+  String get signBigTextHint =>
+      'Le lettere occupano tutta l\'altezza del display.';
+
+  @override
+  String get signSpeed => 'Velocità di scorrimento';
 }

@@ -314,7 +314,7 @@
   "@themeDark": {},
   "themeSystem": "Rendszer",
   "@themeSystem": {},
-  "alertThresholdExplanation": "Ha egy mérési pont rögzítésekor a mért érték eléri vagy meghaladja az itt megadott küszöböt, az app figyelmeztet (hangjelzés + felugró üzenet). Üresen hagyva nincs riasztás az adott típusnál.",
+  "alertThresholdExplanation": "A figyelmeztetési szint felett az automatikus mérés kijelzője és oszlopai sárgára váltanak. A riasztási szint felett pirosra váltanak, és mérési pont rögzítésekor az app hangjelzéssel és felugró üzenettel figyelmeztet. Üresen hagyva az adott szint nincs használatban.",
   "@alertThresholdExplanation": {},
   "noThresholdSetHint": "Nincs küszöb beállítva",
   "@noThresholdSetHint": {},
@@ -3441,5 +3441,346 @@
     }
   },
   "timelapseCancelled": "Az export megszakítva.",
-  "@timelapseCancelled": {}
+  "@timelapseCancelled": {},
+  "warningLevelLabel": "Figyelmeztetési szint",
+  "@warningLevelLabel": {},
+  "alarmLevelLabel": "Riasztási szint",
+  "@alarmLevelLabel": {},
+  "warningAboveAlarmError": "{type}: a figyelmeztetési szintnek kisebbnek kell lennie a riasztási szintnél.",
+  "@warningAboveAlarmError": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "autoLogAlarmExceeded": "Riasztási szint túllépve",
+  "@autoLogAlarmExceeded": {},
+  "autoLogWarningExceeded": "Figyelmeztetési szint túllépve",
+  "@autoLogWarningExceeded": {},
+  "autoLogStatusMeasuring": "Mérés folyamatban",
+  "@autoLogStatusMeasuring": {},
+  "autoLogStatusStopped": "Mérés leállítva",
+  "@autoLogStatusStopped": {},
+  "autoLogChartNow": "most",
+  "@autoLogChartNow": {},
+  "extDisplayTitle": "Külső kijelzők",
+  "@extDisplayTitle": {},
+  "extDisplayEnable": "Mért érték a kijelzőkre",
+  "@extDisplayEnable": {},
+  "extDisplayEnableHint": "Az automatikus mérés megjelenített csatornájának aktuális értéke megy ki a listában lévő kijelzőkre.",
+  "@extDisplayEnableHint": {},
+  "extDisplayLayoutTitle": "Kép a kijelzőn",
+  "@extDisplayLayoutTitle": {},
+  "extDisplayLayoutValueBars": "Érték és oszlopok",
+  "@extDisplayLayoutValueBars": {},
+  "extDisplayLayoutValueBarsHint": "Felül az érték, alatta az utolsó 16 mérés oszlopokban.",
+  "@extDisplayLayoutValueBarsHint": {},
+  "extDisplayLayoutBigValue": "Nagy érték",
+  "@extDisplayLayoutBigValue": {},
+  "extDisplayLayoutBigValueHint": "Csak az érték, dupla magas számokkal.",
+  "@extDisplayLayoutBigValueHint": {},
+  "extDisplayLayoutScroll": "Görgető szöveg",
+  "@extDisplayLayoutScroll": {},
+  "extDisplayLayoutScrollHint": "Az érték a mértékegységgel végigfut a kijelzőn.",
+  "@extDisplayLayoutScrollHint": {},
+  "extDisplayColorLabel": "Normál szín",
+  "@extDisplayColorLabel": {},
+  "extDisplayColorHint": "Figyelmeztetési szinten sárga, riasztási szinten piros.",
+  "@extDisplayColorHint": {},
+  "extDisplayAlarmTitle": "Riasztási szint felett",
+  "@extDisplayAlarmTitle": {},
+  "extDisplayAlarmBlink": "Villogjon az érték",
+  "@extDisplayAlarmBlink": {},
+  "extDisplayAlarmBeep": "Szóljon a hangjelző",
+  "@extDisplayAlarmBeep": {},
+  "extDisplayAlarmBeepHint": "A LED-kijelző hangjelzője röviden sípol, a telefonos kijelző rezeg. Akkor szól, amikor az érték átlépi a riasztási szintet.",
+  "@extDisplayAlarmBeepHint": {},
+  "extDisplayListTitle": "Kijelzők",
+  "@extDisplayListTitle": {},
+  "extDisplayPortBusy": "A 6328-as port foglalt, a kijelzők visszajelzése nem érkezik meg. Valószínűleg ezen a telefonon fut a TimerSidekick vagy a MatchSidekick; zárd be, és nyisd meg újra ezt az oldalt.",
+  "@extDisplayPortBusy": {},
+  "extDisplaySearch": "Keresés",
+  "@extDisplaySearch": {},
+  "extDisplayAddIp": "IP-cím megadása",
+  "@extDisplayAddIp": {},
+  "extDisplayIpLabel": "IP-cím",
+  "@extDisplayIpLabel": {},
+  "extDisplayIpInvalid": "Érvénytelen IP-cím.",
+  "@extDisplayIpInvalid": {},
+  "extDisplayEmpty": "Még nincs kijelző. Kapcsold be a kijelzőt ugyanazon a wifin, és nyomd meg a Keresés gombot.",
+  "@extDisplayEmpty": {},
+  "extDisplayKindPhone": "telefon",
+  "@extDisplayKindPhone": {},
+  "extDisplayKindLed": "LED-kijelző",
+  "@extDisplayKindLed": {},
+  "extDisplayStatusOnline": "elérhető",
+  "@extDisplayStatusOnline": {},
+  "extDisplayStatusOffline": "nem elérhető",
+  "@extDisplayStatusOffline": {},
+  "extDisplayStatusLocked": "jelszóval védett",
+  "@extDisplayStatusLocked": {},
+  "extDisplayHasPassword": "feloldva",
+  "@extDisplayHasPassword": {},
+  "extDisplayTest": "Próbakép",
+  "@extDisplayTest": {},
+  "extDisplayUnlock": "Feloldás jelszóval",
+  "@extDisplayUnlock": {},
+  "extDisplayUnlockButton": "Feloldás",
+  "@extDisplayUnlockButton": {},
+  "extDisplayUnlockHint": "A kijelző jelszava, amit a TimerSidekickben vagy a MatchSidekickben állítottál be.",
+  "@extDisplayUnlockHint": {},
+  "extDisplayPasswordLabel": "Jelszó",
+  "@extDisplayPasswordLabel": {},
+  "extDisplayUnlocking": "Feloldás folyamatban…",
+  "@extDisplayUnlocking": {},
+  "extDisplayUnlocked": "A kijelző feloldva.",
+  "@extDisplayUnlocked": {},
+  "extDisplayWrongPassword": "Rossz jelszó.",
+  "@extDisplayWrongPassword": {},
+  "extDisplayNoId": "A kijelző azonosítója nem olvasható. Ehhez 1.1.18-as vagy újabb firmware kell, és a kijelzőnek elérhetőnek kell lennie.",
+  "@extDisplayNoId": {},
+  "extDisplayPasswordTooShort": "A jelszó legalább {min} karakter.",
+  "@extDisplayPasswordTooShort": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "extDisplayNoAnswer": "A kijelző nem válaszolt. A jelszót megjegyeztem; ha a kijelző elérhető lesz, működni fog.",
+  "@extDisplayNoAnswer": {},
+  "extDisplayForgetKey": "Jelszó elfelejtése",
+  "@extDisplayForgetKey": {},
+  "extDisplayRemove": "Törlés",
+  "@extDisplayRemove": {},
+  "extDisplayFirmwareHint": "A LED-kijelzőn a mért érték és a figyelmeztető tábla az 1.1.20-as vagy újabb firmware-rel jelenik meg (a kijelző ⋮ menüjében: Firmware-frissítés). Ha a kijelző jelszó nélkül a TSK/MSK közös kulcsával van beállítva, a RadRecon nem tudja vezérelni: állíts be neki jelszót a TSK-ban vagy az MSK-ban, és itt oldd fel ugyanazzal.",
+  "@extDisplayFirmwareHint": {},
+  "phoneDisplayTitle": "Telefon mint kijelző",
+  "@phoneDisplayTitle": {},
+  "phoneDisplayPassword": "Kijelző jelszava",
+  "@phoneDisplayPassword": {},
+  "phoneDisplayPasswordHint": "Jelszóval csak az a RadRecon küldhet ide, amelyik ismeri. Ugyanazt a jelszót kell megadni a vezérlő telefonon a feloldáskor.",
+  "@phoneDisplayPasswordHint": {},
+  "phoneDisplayPasswordRemove": "Jelszó törlése",
+  "@phoneDisplayPasswordRemove": {},
+  "phoneDisplayPasswordSet": "Jelszó beállítva.",
+  "@phoneDisplayPasswordSet": {},
+  "phoneDisplayPasswordRemoved": "Jelszó törölve.",
+  "@phoneDisplayPasswordRemoved": {},
+  "phoneDisplayPortBusy": "A 6327-es port foglalt: egy másik app kijelző módban van ezen a telefonon.",
+  "@phoneDisplayPortBusy": {},
+  "phoneDisplayConnected": "Vezérli: {ip}",
+  "@phoneDisplayConnected": {
+    "placeholders": {
+      "ip": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneDisplayWaiting": "Vezérlőre vár… A másik telefonon: Külső kijelzők → Keresés.",
+  "@phoneDisplayWaiting": {},
+  "phoneDisplayOwnIp": "Saját cím",
+  "@phoneDisplayOwnIp": {},
+  "phoneDisplayHint": "Érintésre eltűnik a leírás. A képernyő nem alszik el, amíg ez az oldal nyitva van.",
+  "@phoneDisplayHint": {},
+  "signTitle": "Figyelmeztető kijelző",
+  "@signTitle": {},
+  "signIconLabel": "Jel",
+  "@signIconLabel": {},
+  "signIconNone": "Nincs",
+  "@signIconNone": {},
+  "signIconRadiation": "Sugárveszély",
+  "@signIconRadiation": {},
+  "signIconBiohazard": "Biológiai veszély",
+  "@signIconBiohazard": {},
+  "signIconChemical": "Vegyi anyag",
+  "@signIconChemical": {},
+  "signIconToxic": "Mérgező anyag",
+  "@signIconToxic": {},
+  "signIconWarning": "Általános figyelmeztetés",
+  "@signIconWarning": {},
+  "signIconNoEntry": "Behajtani / belépni tilos",
+  "@signIconNoEntry": {},
+  "signIconInfo": "Tájékoztatás",
+  "@signIconInfo": {},
+  "signTextLabel": "Szöveg",
+  "@signTextLabel": {},
+  "signTextHint": "A helyszínen lévőknek szóló üzenet",
+  "@signTextHint": {},
+  "signPreset1": "Sugárveszély – belépni tilos",
+  "@signPreset1": {},
+  "signPreset2": "Lezárt terület",
+  "@signPreset2": {},
+  "signPreset3": "Csak védőfelszerelésben",
+  "@signPreset3": {},
+  "signPreset4": "Gyülekezőhely",
+  "@signPreset4": {},
+  "signPreset5": "Mérés folyamatban, kérjük, várjon",
+  "@signPreset5": {},
+  "signModeLabel": "Mit mutasson",
+  "@signModeLabel": {},
+  "signModeIcon": "Csak a jel",
+  "@signModeIcon": {},
+  "signModeText": "Csak a szöveg",
+  "@signModeText": {},
+  "signModeAlternate": "Felváltva",
+  "@signModeAlternate": {},
+  "signColorLabel": "A szöveg színe",
+  "@signColorLabel": {},
+  "signBlink": "Villogjon a jel",
+  "@signBlink": {},
+  "signDisplaysLabel": "Kijelzők",
+  "@signDisplaysLabel": {},
+  "signNoDisplays": "Még nincs kijelző. A Külső kijelzők oldalon kereshetsz.",
+  "@signNoDisplays": {},
+  "signManageDisplays": "Kijelzők kezelése",
+  "@signManageDisplays": {},
+  "signShow": "Kiírás",
+  "@signShow": {},
+  "signStop": "Levétel",
+  "@signStop": {},
+  "signShown": "A tábla kint van {count} kijelzőn.",
+  "@signShown": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "signStopped": "A tábla levéve.",
+  "@signStopped": {},
+  "signNoTarget": "Jelölj ki legalább egy kijelzőt.",
+  "@signNoTarget": {},
+  "signActiveHint": "Most {count} kijelzőn látszik. Ezeken a mért érték szünetel, amíg le nem veszed.",
+  "@signActiveHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "signFirmwareHint": "A LED-kijelzőhöz 1.1.20-as vagy újabb firmware kell. A LED-kijelző a magyar ékezeteket is kiírja; az ő és ű helyett ö és ü látszik.",
+  "@signFirmwareHint": {},
+  "firmwareMenu": "Firmware-frissítés",
+  "@firmwareMenu": {},
+  "firmwareTitle": "Kijelző firmware",
+  "@firmwareTitle": {},
+  "firmwareRecheck": "Újraellenőrzés",
+  "@firmwareRecheck": {},
+  "firmwareInstalled": "Telepített verzió: {version}",
+  "@firmwareInstalled": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "firmwareUnknown": "A kijelző verziója nem olvasható.",
+  "@firmwareUnknown": {},
+  "firmwareAvailable": "Elérhető verzió: {version}",
+  "@firmwareAvailable": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "firmwareLatestUnknown": "Az elérhető verzió nem tölthető le.",
+  "@firmwareLatestUnknown": {},
+  "firmwareUpToDate": "A kijelző naprakész.",
+  "@firmwareUpToDate": {},
+  "firmwareBusyNow": "Időmérő vagy teszt fut a kijelzőn. Állítsd le a frissítés előtt.",
+  "@firmwareBusyNow": {},
+  "firmwareStart": "Frissítés indítása",
+  "@firmwareStart": {},
+  "firmwareDownloading": "Letöltés…",
+  "@firmwareDownloading": {},
+  "firmwareUploading": "Feltöltés a kijelzőre…",
+  "@firmwareUploading": {},
+  "firmwareRestarting": "A kijelző újraindul…",
+  "@firmwareRestarting": {},
+  "firmwareDone": "Frissítve: {version}.",
+  "@firmwareDone": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "firmwareFailed": "A frissítés nem sikerült: {message}",
+  "@firmwareFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "firmwareHint": "A kijelző csak az aláírt Sidekick firmware-t fogadja el. Frissítés közben ne kapcsold ki a kijelzőt, és maradj ezen az oldalon.",
+  "@firmwareHint": {},
+  "displayNameLabel": "Név (például Bejárat)",
+  "@displayNameLabel": {},
+  "displayFirmwareVersion": "firmware {version}",
+  "@displayFirmwareVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "displayBattery": "Akku: ~{percent}% ({volts} V)",
+  "@displayBattery": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "volts": {
+        "type": "String"
+      }
+    }
+  },
+  "displayBatteryLow": "Az akku a beállított határ alatt van, töltsd fel.",
+  "@displayBatteryLow": {},
+  "displayLockedHint": "A kijelző jelszóval védett, és a RadRecon még nem ismeri. Oldd fel a jelszavával.",
+  "@displayLockedHint": {},
+  "displaySectionPicture": "Kép",
+  "@displaySectionPicture": {},
+  "displayPowerLabel": "Kép bekapcsolva",
+  "@displayPowerLabel": {},
+  "displayPowerHint": "Kikapcsolva a kijelző sötét, de a hálózaton marad, és bármikor visszakapcsolható.",
+  "@displayPowerHint": {},
+  "displayBrightness": "Fényerő: {percent}%",
+  "@displayBrightness": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "displayOrientationLabel": "Forgatás",
+  "@displayOrientationLabel": {},
+  "displayOrientationUp": "Fel",
+  "@displayOrientationUp": {},
+  "displayOrientationRight": "Jobbra",
+  "@displayOrientationRight": {},
+  "displayOrientationDown": "Fejjel lefelé",
+  "@displayOrientationDown": {},
+  "displayOrientationLeft": "Balra",
+  "@displayOrientationLeft": {},
+  "displaySettingsSavedHint": "A kijelző a fényerőt és a forgatást megjegyzi, újraindítás után is így indul.",
+  "@displaySettingsSavedHint": {},
+  "displayBuzzerTest": "Hangjelző próba",
+  "@displayBuzzerTest": {},
+  "displaySectionAccess": "Hozzáférés",
+  "@displaySectionAccess": {},
+  "displayKeyForgotten": "A jelszót elfelejtettem.",
+  "@displayKeyForgotten": {},
+  "displayOffShort": "kikapcsolva",
+  "@displayOffShort": {},
+  "signBigText": "Nagy betűk",
+  "@signBigText": {},
+  "signBigTextHint": "A betűk a kijelző teljes magasságát kitöltik.",
+  "@signBigTextHint": {},
+  "signSpeed": "Görgetés sebessége",
+  "@signSpeed": {}
 }

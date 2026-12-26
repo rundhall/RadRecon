@@ -97,6 +97,33 @@ class SettingsService {
     return prefs.getDouble('$_prefix${type.dbValue}');
   }
 
+  /// Figyelmeztetési szint típusonként: a riasztásinál kisebb érték, amelynél
+  /// a műszerkijelző sárgára vált (hangjelzés nélkül). `null` = nincs.
+  static const _warnPrefix = 'warning_level_';
+
+  Future<Map<MeasurementType, double?>> getAllWarningLevels() async {
+    final prefs = await SharedPreferences.getInstance();
+    return {
+      for (final type in MeasurementType.values)
+        type: prefs.getDouble('$_warnPrefix${type.dbValue}'),
+    };
+  }
+
+  Future<double?> getWarningLevel(MeasurementType type) async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getDouble('$_warnPrefix${type.dbValue}');
+  }
+
+  Future<void> setWarningLevel(MeasurementType type, double? value) async {
+    final prefs = await SharedPreferences.getInstance();
+    final key = '$_warnPrefix${type.dbValue}';
+    if (value == null) {
+      await prefs.remove(key);
+    } else {
+      await prefs.setDouble(key, value);
+    }
+  }
+
   Future<void> setThreshold(MeasurementType type, double? value) async {
     final prefs = await SharedPreferences.getInstance();
     final key = '$_prefix${type.dbValue}';

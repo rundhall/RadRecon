@@ -1033,7 +1033,7 @@ abstract class AppLocalizations {
   /// No description provided for @alertThresholdExplanation.
   ///
   /// In hu, this message translates to:
-  /// **'Ha egy mérési pont rögzítésekor a mért érték eléri vagy meghaladja az itt megadott küszöböt, az app figyelmeztet (hangjelzés + felugró üzenet). Üresen hagyva nincs riasztás az adott típusnál.'**
+  /// **'A figyelmeztetési szint felett az automatikus mérés kijelzője és oszlopai sárgára váltanak. A riasztási szint felett pirosra váltanak, és mérési pont rögzítésekor az app hangjelzéssel és felugró üzenettel figyelmeztet. Üresen hagyva az adott szint nincs használatban.'**
   String get alertThresholdExplanation;
 
   /// No description provided for @noThresholdSetHint.
@@ -8304,6 +8304,804 @@ abstract class AppLocalizations {
   /// In hu, this message translates to:
   /// **'Az export megszakítva.'**
   String get timelapseCancelled;
+
+  /// No description provided for @warningLevelLabel.
+  ///
+  /// In hu, this message translates to:
+  /// **'Figyelmeztetési szint'**
+  String get warningLevelLabel;
+
+  /// No description provided for @alarmLevelLabel.
+  ///
+  /// In hu, this message translates to:
+  /// **'Riasztási szint'**
+  String get alarmLevelLabel;
+
+  /// No description provided for @warningAboveAlarmError.
+  ///
+  /// In hu, this message translates to:
+  /// **'{type}: a figyelmeztetési szintnek kisebbnek kell lennie a riasztási szintnél.'**
+  String warningAboveAlarmError(String type);
+
+  /// No description provided for @autoLogAlarmExceeded.
+  ///
+  /// In hu, this message translates to:
+  /// **'Riasztási szint túllépve'**
+  String get autoLogAlarmExceeded;
+
+  /// No description provided for @autoLogWarningExceeded.
+  ///
+  /// In hu, this message translates to:
+  /// **'Figyelmeztetési szint túllépve'**
+  String get autoLogWarningExceeded;
+
+  /// No description provided for @autoLogStatusMeasuring.
+  ///
+  /// In hu, this message translates to:
+  /// **'Mérés folyamatban'**
+  String get autoLogStatusMeasuring;
+
+  /// No description provided for @autoLogStatusStopped.
+  ///
+  /// In hu, this message translates to:
+  /// **'Mérés leállítva'**
+  String get autoLogStatusStopped;
+
+  /// No description provided for @autoLogChartNow.
+  ///
+  /// In hu, this message translates to:
+  /// **'most'**
+  String get autoLogChartNow;
+
+  /// No description provided for @extDisplayTitle.
+  ///
+  /// In hu, this message translates to:
+  /// **'Külső kijelzők'**
+  String get extDisplayTitle;
+
+  /// No description provided for @extDisplayEnable.
+  ///
+  /// In hu, this message translates to:
+  /// **'Mért érték a kijelzőkre'**
+  String get extDisplayEnable;
+
+  /// No description provided for @extDisplayEnableHint.
+  ///
+  /// In hu, this message translates to:
+  /// **'Az automatikus mérés megjelenített csatornájának aktuális értéke megy ki a listában lévő kijelzőkre.'**
+  String get extDisplayEnableHint;
+
+  /// No description provided for @extDisplayLayoutTitle.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kép a kijelzőn'**
+  String get extDisplayLayoutTitle;
+
+  /// No description provided for @extDisplayLayoutValueBars.
+  ///
+  /// In hu, this message translates to:
+  /// **'Érték és oszlopok'**
+  String get extDisplayLayoutValueBars;
+
+  /// No description provided for @extDisplayLayoutValueBarsHint.
+  ///
+  /// In hu, this message translates to:
+  /// **'Felül az érték, alatta az utolsó 16 mérés oszlopokban.'**
+  String get extDisplayLayoutValueBarsHint;
+
+  /// No description provided for @extDisplayLayoutBigValue.
+  ///
+  /// In hu, this message translates to:
+  /// **'Nagy érték'**
+  String get extDisplayLayoutBigValue;
+
+  /// No description provided for @extDisplayLayoutBigValueHint.
+  ///
+  /// In hu, this message translates to:
+  /// **'Csak az érték, dupla magas számokkal.'**
+  String get extDisplayLayoutBigValueHint;
+
+  /// No description provided for @extDisplayLayoutScroll.
+  ///
+  /// In hu, this message translates to:
+  /// **'Görgető szöveg'**
+  String get extDisplayLayoutScroll;
+
+  /// No description provided for @extDisplayLayoutScrollHint.
+  ///
+  /// In hu, this message translates to:
+  /// **'Az érték a mértékegységgel végigfut a kijelzőn.'**
+  String get extDisplayLayoutScrollHint;
+
+  /// No description provided for @extDisplayColorLabel.
+  ///
+  /// In hu, this message translates to:
+  /// **'Normál szín'**
+  String get extDisplayColorLabel;
+
+  /// No description provided for @extDisplayColorHint.
+  ///
+  /// In hu, this message translates to:
+  /// **'Figyelmeztetési szinten sárga, riasztási szinten piros.'**
+  String get extDisplayColorHint;
+
+  /// No description provided for @extDisplayAlarmTitle.
+  ///
+  /// In hu, this message translates to:
+  /// **'Riasztási szint felett'**
+  String get extDisplayAlarmTitle;
+
+  /// No description provided for @extDisplayAlarmBlink.
+  ///
+  /// In hu, this message translates to:
+  /// **'Villogjon az érték'**
+  String get extDisplayAlarmBlink;
+
+  /// No description provided for @extDisplayAlarmBeep.
+  ///
+  /// In hu, this message translates to:
+  /// **'Szóljon a hangjelző'**
+  String get extDisplayAlarmBeep;
+
+  /// No description provided for @extDisplayAlarmBeepHint.
+  ///
+  /// In hu, this message translates to:
+  /// **'A LED-kijelző hangjelzője röviden sípol, a telefonos kijelző rezeg. Akkor szól, amikor az érték átlépi a riasztási szintet.'**
+  String get extDisplayAlarmBeepHint;
+
+  /// No description provided for @extDisplayListTitle.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kijelzők'**
+  String get extDisplayListTitle;
+
+  /// No description provided for @extDisplayPortBusy.
+  ///
+  /// In hu, this message translates to:
+  /// **'A 6328-as port foglalt, a kijelzők visszajelzése nem érkezik meg. Valószínűleg ezen a telefonon fut a TimerSidekick vagy a MatchSidekick; zárd be, és nyisd meg újra ezt az oldalt.'**
+  String get extDisplayPortBusy;
+
+  /// No description provided for @extDisplaySearch.
+  ///
+  /// In hu, this message translates to:
+  /// **'Keresés'**
+  String get extDisplaySearch;
+
+  /// No description provided for @extDisplayAddIp.
+  ///
+  /// In hu, this message translates to:
+  /// **'IP-cím megadása'**
+  String get extDisplayAddIp;
+
+  /// No description provided for @extDisplayIpLabel.
+  ///
+  /// In hu, this message translates to:
+  /// **'IP-cím'**
+  String get extDisplayIpLabel;
+
+  /// No description provided for @extDisplayIpInvalid.
+  ///
+  /// In hu, this message translates to:
+  /// **'Érvénytelen IP-cím.'**
+  String get extDisplayIpInvalid;
+
+  /// No description provided for @extDisplayEmpty.
+  ///
+  /// In hu, this message translates to:
+  /// **'Még nincs kijelző. Kapcsold be a kijelzőt ugyanazon a wifin, és nyomd meg a Keresés gombot.'**
+  String get extDisplayEmpty;
+
+  /// No description provided for @extDisplayKindPhone.
+  ///
+  /// In hu, this message translates to:
+  /// **'telefon'**
+  String get extDisplayKindPhone;
+
+  /// No description provided for @extDisplayKindLed.
+  ///
+  /// In hu, this message translates to:
+  /// **'LED-kijelző'**
+  String get extDisplayKindLed;
+
+  /// No description provided for @extDisplayStatusOnline.
+  ///
+  /// In hu, this message translates to:
+  /// **'elérhető'**
+  String get extDisplayStatusOnline;
+
+  /// No description provided for @extDisplayStatusOffline.
+  ///
+  /// In hu, this message translates to:
+  /// **'nem elérhető'**
+  String get extDisplayStatusOffline;
+
+  /// No description provided for @extDisplayStatusLocked.
+  ///
+  /// In hu, this message translates to:
+  /// **'jelszóval védett'**
+  String get extDisplayStatusLocked;
+
+  /// No description provided for @extDisplayHasPassword.
+  ///
+  /// In hu, this message translates to:
+  /// **'feloldva'**
+  String get extDisplayHasPassword;
+
+  /// No description provided for @extDisplayTest.
+  ///
+  /// In hu, this message translates to:
+  /// **'Próbakép'**
+  String get extDisplayTest;
+
+  /// No description provided for @extDisplayUnlock.
+  ///
+  /// In hu, this message translates to:
+  /// **'Feloldás jelszóval'**
+  String get extDisplayUnlock;
+
+  /// No description provided for @extDisplayUnlockButton.
+  ///
+  /// In hu, this message translates to:
+  /// **'Feloldás'**
+  String get extDisplayUnlockButton;
+
+  /// No description provided for @extDisplayUnlockHint.
+  ///
+  /// In hu, this message translates to:
+  /// **'A kijelző jelszava, amit a TimerSidekickben vagy a MatchSidekickben állítottál be.'**
+  String get extDisplayUnlockHint;
+
+  /// No description provided for @extDisplayPasswordLabel.
+  ///
+  /// In hu, this message translates to:
+  /// **'Jelszó'**
+  String get extDisplayPasswordLabel;
+
+  /// No description provided for @extDisplayUnlocking.
+  ///
+  /// In hu, this message translates to:
+  /// **'Feloldás folyamatban…'**
+  String get extDisplayUnlocking;
+
+  /// No description provided for @extDisplayUnlocked.
+  ///
+  /// In hu, this message translates to:
+  /// **'A kijelző feloldva.'**
+  String get extDisplayUnlocked;
+
+  /// No description provided for @extDisplayWrongPassword.
+  ///
+  /// In hu, this message translates to:
+  /// **'Rossz jelszó.'**
+  String get extDisplayWrongPassword;
+
+  /// No description provided for @extDisplayNoId.
+  ///
+  /// In hu, this message translates to:
+  /// **'A kijelző azonosítója nem olvasható. Ehhez 1.1.18-as vagy újabb firmware kell, és a kijelzőnek elérhetőnek kell lennie.'**
+  String get extDisplayNoId;
+
+  /// No description provided for @extDisplayPasswordTooShort.
+  ///
+  /// In hu, this message translates to:
+  /// **'A jelszó legalább {min} karakter.'**
+  String extDisplayPasswordTooShort(int min);
+
+  /// No description provided for @extDisplayNoAnswer.
+  ///
+  /// In hu, this message translates to:
+  /// **'A kijelző nem válaszolt. A jelszót megjegyeztem; ha a kijelző elérhető lesz, működni fog.'**
+  String get extDisplayNoAnswer;
+
+  /// No description provided for @extDisplayForgetKey.
+  ///
+  /// In hu, this message translates to:
+  /// **'Jelszó elfelejtése'**
+  String get extDisplayForgetKey;
+
+  /// No description provided for @extDisplayRemove.
+  ///
+  /// In hu, this message translates to:
+  /// **'Törlés'**
+  String get extDisplayRemove;
+
+  /// No description provided for @extDisplayFirmwareHint.
+  ///
+  /// In hu, this message translates to:
+  /// **'A LED-kijelzőn a mért érték és a figyelmeztető tábla az 1.1.20-as vagy újabb firmware-rel jelenik meg (a kijelző ⋮ menüjében: Firmware-frissítés). Ha a kijelző jelszó nélkül a TSK/MSK közös kulcsával van beállítva, a RadRecon nem tudja vezérelni: állíts be neki jelszót a TSK-ban vagy az MSK-ban, és itt oldd fel ugyanazzal.'**
+  String get extDisplayFirmwareHint;
+
+  /// No description provided for @phoneDisplayTitle.
+  ///
+  /// In hu, this message translates to:
+  /// **'Telefon mint kijelző'**
+  String get phoneDisplayTitle;
+
+  /// No description provided for @phoneDisplayPassword.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kijelző jelszava'**
+  String get phoneDisplayPassword;
+
+  /// No description provided for @phoneDisplayPasswordHint.
+  ///
+  /// In hu, this message translates to:
+  /// **'Jelszóval csak az a RadRecon küldhet ide, amelyik ismeri. Ugyanazt a jelszót kell megadni a vezérlő telefonon a feloldáskor.'**
+  String get phoneDisplayPasswordHint;
+
+  /// No description provided for @phoneDisplayPasswordRemove.
+  ///
+  /// In hu, this message translates to:
+  /// **'Jelszó törlése'**
+  String get phoneDisplayPasswordRemove;
+
+  /// No description provided for @phoneDisplayPasswordSet.
+  ///
+  /// In hu, this message translates to:
+  /// **'Jelszó beállítva.'**
+  String get phoneDisplayPasswordSet;
+
+  /// No description provided for @phoneDisplayPasswordRemoved.
+  ///
+  /// In hu, this message translates to:
+  /// **'Jelszó törölve.'**
+  String get phoneDisplayPasswordRemoved;
+
+  /// No description provided for @phoneDisplayPortBusy.
+  ///
+  /// In hu, this message translates to:
+  /// **'A 6327-es port foglalt: egy másik app kijelző módban van ezen a telefonon.'**
+  String get phoneDisplayPortBusy;
+
+  /// No description provided for @phoneDisplayConnected.
+  ///
+  /// In hu, this message translates to:
+  /// **'Vezérli: {ip}'**
+  String phoneDisplayConnected(String ip);
+
+  /// No description provided for @phoneDisplayWaiting.
+  ///
+  /// In hu, this message translates to:
+  /// **'Vezérlőre vár… A másik telefonon: Külső kijelzők → Keresés.'**
+  String get phoneDisplayWaiting;
+
+  /// No description provided for @phoneDisplayOwnIp.
+  ///
+  /// In hu, this message translates to:
+  /// **'Saját cím'**
+  String get phoneDisplayOwnIp;
+
+  /// No description provided for @phoneDisplayHint.
+  ///
+  /// In hu, this message translates to:
+  /// **'Érintésre eltűnik a leírás. A képernyő nem alszik el, amíg ez az oldal nyitva van.'**
+  String get phoneDisplayHint;
+
+  /// No description provided for @signTitle.
+  ///
+  /// In hu, this message translates to:
+  /// **'Figyelmeztető kijelző'**
+  String get signTitle;
+
+  /// No description provided for @signIconLabel.
+  ///
+  /// In hu, this message translates to:
+  /// **'Jel'**
+  String get signIconLabel;
+
+  /// No description provided for @signIconNone.
+  ///
+  /// In hu, this message translates to:
+  /// **'Nincs'**
+  String get signIconNone;
+
+  /// No description provided for @signIconRadiation.
+  ///
+  /// In hu, this message translates to:
+  /// **'Sugárveszély'**
+  String get signIconRadiation;
+
+  /// No description provided for @signIconBiohazard.
+  ///
+  /// In hu, this message translates to:
+  /// **'Biológiai veszély'**
+  String get signIconBiohazard;
+
+  /// No description provided for @signIconChemical.
+  ///
+  /// In hu, this message translates to:
+  /// **'Vegyi anyag'**
+  String get signIconChemical;
+
+  /// No description provided for @signIconToxic.
+  ///
+  /// In hu, this message translates to:
+  /// **'Mérgező anyag'**
+  String get signIconToxic;
+
+  /// No description provided for @signIconWarning.
+  ///
+  /// In hu, this message translates to:
+  /// **'Általános figyelmeztetés'**
+  String get signIconWarning;
+
+  /// No description provided for @signIconNoEntry.
+  ///
+  /// In hu, this message translates to:
+  /// **'Behajtani / belépni tilos'**
+  String get signIconNoEntry;
+
+  /// No description provided for @signIconInfo.
+  ///
+  /// In hu, this message translates to:
+  /// **'Tájékoztatás'**
+  String get signIconInfo;
+
+  /// No description provided for @signTextLabel.
+  ///
+  /// In hu, this message translates to:
+  /// **'Szöveg'**
+  String get signTextLabel;
+
+  /// No description provided for @signTextHint.
+  ///
+  /// In hu, this message translates to:
+  /// **'A helyszínen lévőknek szóló üzenet'**
+  String get signTextHint;
+
+  /// No description provided for @signPreset1.
+  ///
+  /// In hu, this message translates to:
+  /// **'Sugárveszély – belépni tilos'**
+  String get signPreset1;
+
+  /// No description provided for @signPreset2.
+  ///
+  /// In hu, this message translates to:
+  /// **'Lezárt terület'**
+  String get signPreset2;
+
+  /// No description provided for @signPreset3.
+  ///
+  /// In hu, this message translates to:
+  /// **'Csak védőfelszerelésben'**
+  String get signPreset3;
+
+  /// No description provided for @signPreset4.
+  ///
+  /// In hu, this message translates to:
+  /// **'Gyülekezőhely'**
+  String get signPreset4;
+
+  /// No description provided for @signPreset5.
+  ///
+  /// In hu, this message translates to:
+  /// **'Mérés folyamatban, kérjük, várjon'**
+  String get signPreset5;
+
+  /// No description provided for @signModeLabel.
+  ///
+  /// In hu, this message translates to:
+  /// **'Mit mutasson'**
+  String get signModeLabel;
+
+  /// No description provided for @signModeIcon.
+  ///
+  /// In hu, this message translates to:
+  /// **'Csak a jel'**
+  String get signModeIcon;
+
+  /// No description provided for @signModeText.
+  ///
+  /// In hu, this message translates to:
+  /// **'Csak a szöveg'**
+  String get signModeText;
+
+  /// No description provided for @signModeAlternate.
+  ///
+  /// In hu, this message translates to:
+  /// **'Felváltva'**
+  String get signModeAlternate;
+
+  /// No description provided for @signColorLabel.
+  ///
+  /// In hu, this message translates to:
+  /// **'A szöveg színe'**
+  String get signColorLabel;
+
+  /// No description provided for @signBlink.
+  ///
+  /// In hu, this message translates to:
+  /// **'Villogjon a jel'**
+  String get signBlink;
+
+  /// No description provided for @signDisplaysLabel.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kijelzők'**
+  String get signDisplaysLabel;
+
+  /// No description provided for @signNoDisplays.
+  ///
+  /// In hu, this message translates to:
+  /// **'Még nincs kijelző. A Külső kijelzők oldalon kereshetsz.'**
+  String get signNoDisplays;
+
+  /// No description provided for @signManageDisplays.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kijelzők kezelése'**
+  String get signManageDisplays;
+
+  /// No description provided for @signShow.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kiírás'**
+  String get signShow;
+
+  /// No description provided for @signStop.
+  ///
+  /// In hu, this message translates to:
+  /// **'Levétel'**
+  String get signStop;
+
+  /// No description provided for @signShown.
+  ///
+  /// In hu, this message translates to:
+  /// **'A tábla kint van {count} kijelzőn.'**
+  String signShown(int count);
+
+  /// No description provided for @signStopped.
+  ///
+  /// In hu, this message translates to:
+  /// **'A tábla levéve.'**
+  String get signStopped;
+
+  /// No description provided for @signNoTarget.
+  ///
+  /// In hu, this message translates to:
+  /// **'Jelölj ki legalább egy kijelzőt.'**
+  String get signNoTarget;
+
+  /// No description provided for @signActiveHint.
+  ///
+  /// In hu, this message translates to:
+  /// **'Most {count} kijelzőn látszik. Ezeken a mért érték szünetel, amíg le nem veszed.'**
+  String signActiveHint(int count);
+
+  /// No description provided for @signFirmwareHint.
+  ///
+  /// In hu, this message translates to:
+  /// **'A LED-kijelzőhöz 1.1.20-as vagy újabb firmware kell. A LED-kijelző a magyar ékezeteket is kiírja; az ő és ű helyett ö és ü látszik.'**
+  String get signFirmwareHint;
+
+  /// No description provided for @firmwareMenu.
+  ///
+  /// In hu, this message translates to:
+  /// **'Firmware-frissítés'**
+  String get firmwareMenu;
+
+  /// No description provided for @firmwareTitle.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kijelző firmware'**
+  String get firmwareTitle;
+
+  /// No description provided for @firmwareRecheck.
+  ///
+  /// In hu, this message translates to:
+  /// **'Újraellenőrzés'**
+  String get firmwareRecheck;
+
+  /// No description provided for @firmwareInstalled.
+  ///
+  /// In hu, this message translates to:
+  /// **'Telepített verzió: {version}'**
+  String firmwareInstalled(String version);
+
+  /// No description provided for @firmwareUnknown.
+  ///
+  /// In hu, this message translates to:
+  /// **'A kijelző verziója nem olvasható.'**
+  String get firmwareUnknown;
+
+  /// No description provided for @firmwareAvailable.
+  ///
+  /// In hu, this message translates to:
+  /// **'Elérhető verzió: {version}'**
+  String firmwareAvailable(String version);
+
+  /// No description provided for @firmwareLatestUnknown.
+  ///
+  /// In hu, this message translates to:
+  /// **'Az elérhető verzió nem tölthető le.'**
+  String get firmwareLatestUnknown;
+
+  /// No description provided for @firmwareUpToDate.
+  ///
+  /// In hu, this message translates to:
+  /// **'A kijelző naprakész.'**
+  String get firmwareUpToDate;
+
+  /// No description provided for @firmwareBusyNow.
+  ///
+  /// In hu, this message translates to:
+  /// **'Időmérő vagy teszt fut a kijelzőn. Állítsd le a frissítés előtt.'**
+  String get firmwareBusyNow;
+
+  /// No description provided for @firmwareStart.
+  ///
+  /// In hu, this message translates to:
+  /// **'Frissítés indítása'**
+  String get firmwareStart;
+
+  /// No description provided for @firmwareDownloading.
+  ///
+  /// In hu, this message translates to:
+  /// **'Letöltés…'**
+  String get firmwareDownloading;
+
+  /// No description provided for @firmwareUploading.
+  ///
+  /// In hu, this message translates to:
+  /// **'Feltöltés a kijelzőre…'**
+  String get firmwareUploading;
+
+  /// No description provided for @firmwareRestarting.
+  ///
+  /// In hu, this message translates to:
+  /// **'A kijelző újraindul…'**
+  String get firmwareRestarting;
+
+  /// No description provided for @firmwareDone.
+  ///
+  /// In hu, this message translates to:
+  /// **'Frissítve: {version}.'**
+  String firmwareDone(String version);
+
+  /// No description provided for @firmwareFailed.
+  ///
+  /// In hu, this message translates to:
+  /// **'A frissítés nem sikerült: {message}'**
+  String firmwareFailed(String message);
+
+  /// No description provided for @firmwareHint.
+  ///
+  /// In hu, this message translates to:
+  /// **'A kijelző csak az aláírt Sidekick firmware-t fogadja el. Frissítés közben ne kapcsold ki a kijelzőt, és maradj ezen az oldalon.'**
+  String get firmwareHint;
+
+  /// No description provided for @displayNameLabel.
+  ///
+  /// In hu, this message translates to:
+  /// **'Név (például Bejárat)'**
+  String get displayNameLabel;
+
+  /// No description provided for @displayFirmwareVersion.
+  ///
+  /// In hu, this message translates to:
+  /// **'firmware {version}'**
+  String displayFirmwareVersion(String version);
+
+  /// No description provided for @displayBattery.
+  ///
+  /// In hu, this message translates to:
+  /// **'Akku: ~{percent}% ({volts} V)'**
+  String displayBattery(int percent, String volts);
+
+  /// No description provided for @displayBatteryLow.
+  ///
+  /// In hu, this message translates to:
+  /// **'Az akku a beállított határ alatt van, töltsd fel.'**
+  String get displayBatteryLow;
+
+  /// No description provided for @displayLockedHint.
+  ///
+  /// In hu, this message translates to:
+  /// **'A kijelző jelszóval védett, és a RadRecon még nem ismeri. Oldd fel a jelszavával.'**
+  String get displayLockedHint;
+
+  /// No description provided for @displaySectionPicture.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kép'**
+  String get displaySectionPicture;
+
+  /// No description provided for @displayPowerLabel.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kép bekapcsolva'**
+  String get displayPowerLabel;
+
+  /// No description provided for @displayPowerHint.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kikapcsolva a kijelző sötét, de a hálózaton marad, és bármikor visszakapcsolható.'**
+  String get displayPowerHint;
+
+  /// No description provided for @displayBrightness.
+  ///
+  /// In hu, this message translates to:
+  /// **'Fényerő: {percent}%'**
+  String displayBrightness(int percent);
+
+  /// No description provided for @displayOrientationLabel.
+  ///
+  /// In hu, this message translates to:
+  /// **'Forgatás'**
+  String get displayOrientationLabel;
+
+  /// No description provided for @displayOrientationUp.
+  ///
+  /// In hu, this message translates to:
+  /// **'Fel'**
+  String get displayOrientationUp;
+
+  /// No description provided for @displayOrientationRight.
+  ///
+  /// In hu, this message translates to:
+  /// **'Jobbra'**
+  String get displayOrientationRight;
+
+  /// No description provided for @displayOrientationDown.
+  ///
+  /// In hu, this message translates to:
+  /// **'Fejjel lefelé'**
+  String get displayOrientationDown;
+
+  /// No description provided for @displayOrientationLeft.
+  ///
+  /// In hu, this message translates to:
+  /// **'Balra'**
+  String get displayOrientationLeft;
+
+  /// No description provided for @displaySettingsSavedHint.
+  ///
+  /// In hu, this message translates to:
+  /// **'A kijelző a fényerőt és a forgatást megjegyzi, újraindítás után is így indul.'**
+  String get displaySettingsSavedHint;
+
+  /// No description provided for @displayBuzzerTest.
+  ///
+  /// In hu, this message translates to:
+  /// **'Hangjelző próba'**
+  String get displayBuzzerTest;
+
+  /// No description provided for @displaySectionAccess.
+  ///
+  /// In hu, this message translates to:
+  /// **'Hozzáférés'**
+  String get displaySectionAccess;
+
+  /// No description provided for @displayKeyForgotten.
+  ///
+  /// In hu, this message translates to:
+  /// **'A jelszót elfelejtettem.'**
+  String get displayKeyForgotten;
+
+  /// No description provided for @displayOffShort.
+  ///
+  /// In hu, this message translates to:
+  /// **'kikapcsolva'**
+  String get displayOffShort;
+
+  /// No description provided for @signBigText.
+  ///
+  /// In hu, this message translates to:
+  /// **'Nagy betűk'**
+  String get signBigText;
+
+  /// No description provided for @signBigTextHint.
+  ///
+  /// In hu, this message translates to:
+  /// **'A betűk a kijelző teljes magasságát kitöltik.'**
+  String get signBigTextHint;
+
+  /// No description provided for @signSpeed.
+  ///
+  /// In hu, this message translates to:
+  /// **'Görgetés sebessége'**
+  String get signSpeed;
 }
 
 class _AppLocalizationsDelegate

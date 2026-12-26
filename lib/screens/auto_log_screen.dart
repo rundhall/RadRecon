@@ -26,12 +26,15 @@ import '../services/dose_unit_converter.dart';
 import '../services/hardware_buttons.dart';
 import '../services/modbus_reader_service.dart';
 import '../services/number_input.dart';
+import '../services/display/measurement_display_service.dart';
 import '../services/settings_service.dart';
 import '../widgets/dose_widgets.dart';
 import '../widgets/quantity_field.dart';
+import '../widgets/instrument_display.dart';
 import '../widgets/time_series_chart.dart';
 import '../services/auto_log_chart_controller.dart';
 import 'instrument_list_screen.dart';
+import 'external_display_screen.dart';
 import 'map_point_picker_screen.dart';
 import 'package:intl/intl.dart';
 
@@ -200,15 +203,59 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
   String get _chartUnit => _chartSrc?.channel.type.defaultUnit ?? '';
   List<TimeSample> get _chartSamples => _series[_chartSrc] ?? const [];
 
-  /// A megjelenített csatorna utolsó mért értéke (alapegységben).
-  double? get _currentValue =>
-      _chartSamples.isEmpty ? null : _chartSamples.last.value;
 
-  /// A kijelzőn az érték a küszöb fölött van (riasztási szín).
-  bool get _isAlarm =>
-      _currentValue != null &&
-      _threshold != null &&
-      _currentValue! >= _threshold!;
+  /// Szintek típusonként a Beállításokból: riasztás (piros) és
+  /// figyelmeztetés (sárga). A futás indításakor töltődnek be.
+  Map<MeasurementType, double?> _alarmLevels = const {};
+  Map<MeasurementType, double?> _warningLevels = const {};
+
+  Future<void> _loadLevels() async {
+    final service = SettingsService();
+    final alarms = await service.getAllThresholds();
+    final warnings = await service.getAllWarningLevels();
+    if (!mounted) return;
+    setState(() {
+      _alarmLevels = alarms;
+      _warningLevels = warnings;
+    });
+  }
+
+  double? get _warning =>
+      _chartSrc == null ? null : _warningLevels[_chartSrc!.channel.type];
+
+  /// A csatorna legutóbbi értékének szintje.
+  LevelState _stateOf(_Source s) {
+    final list = _series[s];
+    if (list == null || list.isEmpty) return LevelState.normal;
+    return levelOf(
+      list.last.value,
+      warning: _warningLevels[s.channel.type],
+      alarm: _alarmLevels[s.channel.type],
+    );
+  }
+
+  /// A kijelző fejléce: a megjelenített csatorna, mellette a többi kijelölt
+  /// csatorna közül legfeljebb kettő (például a beütésszám), ha van értékük.
+  List<_Source> get _readoutSources {
+    final main = _chartSrc;
+    if (main == null) return const [];
+    return [
+      main,
+      ..._selectedSources
+          .where((s) => s != main && (_series[s]?.isNotEmpty ?? false))
+          .take(2),
+    ];
+  }
+
+  /// A teljes kijelző állapota: a legrosszabb a fejlécben látható értékek közül.
+  LevelState get _displayState {
+    var worst = LevelState.normal;
+    for (final s in _readoutSources) {
+      final st = _stateOf(s);
+      if (st.index > worst.index) worst = st;
+    }
+    return worst;
+  }
 
   /// A csatorna neve a kijelzőn és a legördülőben: műszer · csatorna.
   String _chartChannelLabel(
@@ -241,6 +288,23 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
     }
   }
 
+  /// Az aktuális érték a külső kijelzőknek (LED-mátrix, telefonos kijelző).
+  void _publishDisplay() {
+    final src = _chartSrc;
+    final list = src == null ? null : _series[src];
+    if (!mounted || src == null || list == null || list.isEmpty) return;
+    final value = list.last.value;
+    final recent = list.length > 16 ? list.sublist(list.length - 16) : list;
+    unawaited(MeasurementDisplayService.instance.publish(LedSnapshot(
+      value: value,
+      reading: _formatReading(context, value),
+      unit: src.channel.type.defaultUnit,
+      history: [for (final t in recent) t.value],
+      warning: _warning,
+      alarm: _threshold,
+    )));
+  }
+
   Future<double?> _loadThreshold(_Source? s) => s == null
       ? Future.value(null)
       : SettingsService().getThreshold(s.channel.type);
@@ -268,6 +332,7 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
     super.initState();
     HardwareButtons.register(_buttonHandler);
     _loadInstruments();
+    _loadLevels();
   }
 
   Future<void> _openInstruments() async {
@@ -419,6 +484,7 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
 
     unawaited(WakelockPlus.enable());
     _threshold = await _loadThreshold(_chartSrc);
+    await _loadLevels();
     setState(() {
       _series.clear();
       _isRunning = true;
@@ -494,7 +560,10 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
           any = true;
         }
       }
-      if (any && mounted) setState(() {});
+      if (any && mounted) {
+        setState(() {});
+        _publishDisplay();
+      }
     } finally {
       _busy = false;
     }
@@ -649,6 +718,7 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
             ?.addSample(raw, a.source.channel.unit, DateTime.now());
         _addSample(raw, a.source);
       }
+      if (readings.isNotEmpty) _publishDisplay();
 
       // Távolság módban a mozgást adó műszer GPS-e dönti el, rögzítünk-e.
       final trigger = _triggerInstrument;
@@ -781,9 +851,12 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
         final c = a.source.channel;
         if (!_isRadiation(c.type)) continue;
         final threshold = await SettingsService().getThreshold(c.type);
-        if (threshold != null &&
-            channelReadingInAppUnit(c, r.value!) >= threshold) {
+        final warning = await SettingsService().getWarningLevel(c.type);
+        final value = channelReadingInAppUnit(c, r.value!);
+        if (threshold != null && value >= threshold) {
           HapticFeedback.heavyImpact();
+        } else if (warning != null && value >= warning) {
+          HapticFeedback.lightImpact();
         }
       }
 
@@ -1070,6 +1143,13 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
           // Futás közben nem nyitható meg: a visszatéréskor újratöltött
           // műszerlista lecserélné a futó lekérdezés csatornáit.
           IconButton(
+            icon: const Icon(Icons.connected_tv),
+            tooltip: loc.extDisplayTitle,
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const ExternalDisplayScreen()),
+            ),
+          ),
+          IconButton(
             icon: const Icon(Icons.sensors),
             tooltip: loc.instrumentsTooltip,
             onPressed: _isRunning || _starting ? null : _openInstruments,
@@ -1239,46 +1319,38 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
                           },
                         ),
                       ],
-                      if (_currentValue != null) ...[
-                        Text(
-                          _chartChannelLabel(context, loc, _chartSrc!),
-                          style: Theme.of(context).textTheme.labelLarge,
-                        ),
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.baseline,
-                          textBaseline: TextBaseline.alphabetic,
-                          children: [
-                            Flexible(
-                              child: Text(
-                                _formatReading(context, _currentValue!),
-                                overflow: TextOverflow.ellipsis,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displayMedium
-                                    ?.copyWith(
-                                      fontWeight: FontWeight.w600,
-                                      color: _isAlarm
-                                          ? Theme.of(context).colorScheme.error
-                                          : null,
-                                    ),
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Text(
-                              _chartUnit,
-                              style: Theme.of(context).textTheme.titleLarge,
-                            ),
-                          ],
-                        ),
-                      ],
                       const SizedBox(height: 8),
                       ValueListenableBuilder<int>(
                         valueListenable: AutoLogChartController.points,
-                        builder: (context, limit, _) => TimeSeriesChart(
-                          samples: _lastSamples(limit),
-                          unit: _chartUnit,
-                          threshold: _threshold,
-                        ),
+                        builder: (context, limit, _) {
+                          final state = _displayState;
+                          return InstrumentDisplay(
+                            title: _chartChannelLabel(context, loc, _chartSrc!),
+                            readouts: [
+                              for (final s in _readoutSources)
+                                InstrumentReadout(
+                                  text: (_series[s]?.isNotEmpty ?? false)
+                                      ? _formatReading(context, _series[s]!.last.value)
+                                      : '–',
+                                  unit: s.channel.type.defaultUnit,
+                                  state: _stateOf(s),
+                                ),
+                            ],
+                            samples: _lastSamples(limit),
+                            unit: _chartUnit,
+                            warning: _warning,
+                            alarm: _threshold,
+                            state: state,
+                            statusText: switch (state) {
+                              LevelState.alarm => loc.autoLogAlarmExceeded,
+                              LevelState.warning => loc.autoLogWarningExceeded,
+                              LevelState.normal => _isRunning
+                                  ? loc.autoLogStatusMeasuring
+                                  : loc.autoLogStatusStopped,
+                            },
+                            nowLabel: loc.autoLogChartNow,
+                          );
+                        },
                       ),
                     ],
                   ),

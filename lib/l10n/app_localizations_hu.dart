@@ -4402,11 +4402,11 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String autoLogDoseSourceLine(String channel, String dose) {
-    return '$channel: $dose';
+    return 'Összegyűlt dózis ($channel): $dose';
   }
 
   @override
-  String get autoLogDoseSavedMark => ' · mentésre kerül';
+  String get autoLogDoseSavedMark => ' · leálláskor a személyekhez mentődik';
 
   @override
   String get mapTimeFilterTooltip => 'Időszűrő';
@@ -4967,4 +4967,221 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get signTextSizeLarge => 'nagy';
+
+  @override
+  String get autoLogEventsTitle => 'Események';
+
+  @override
+  String get autoLogEventsClear => 'Események törlése';
+
+  @override
+  String autoLogEventsShowAll(int count) {
+    return 'Mind a $count esemény';
+  }
+
+  @override
+  String get autoLogEventsShowLess => 'Kevesebb';
+
+  @override
+  String autoLogEventStart(int count) {
+    return 'Mérés indítva, $count csatorna';
+  }
+
+  @override
+  String autoLogEventStop(int count) {
+    return 'Mérés leállítva, $count rögzített pont';
+  }
+
+  @override
+  String autoLogEventAlarm(String channel, String value) {
+    return 'Riasztási szint túllépve: $channel, $value';
+  }
+
+  @override
+  String autoLogEventWarning(String channel, String value) {
+    return 'Figyelmeztetési szint túllépve: $channel, $value';
+  }
+
+  @override
+  String autoLogEventNormal(String channel, String value) {
+    return 'Normál szinten: $channel, $value';
+  }
+
+  @override
+  String autoLogEventReadError(String instrument, String message) {
+    return 'Olvasási hiba: $instrument: $message';
+  }
+
+  @override
+  String autoLogEventRecovered(String instrument, int count) {
+    return 'Kapcsolat helyreállt: $instrument ($count sikertelen olvasás után)';
+  }
+
+  @override
+  String get autoLogEventWifiBound =>
+      'A wifin nincs internet: a műszer forgalma a wifin marad, nem a mobilneten.';
+
+  @override
+  String get autoLogFullScreen => 'Teljes képernyős műszer';
+
+  @override
+  String get autoLogFullScreenExit => 'Kilépés a teljes képernyőből';
+
+  @override
+  String get navDocuments => 'Dokuk';
+
+  @override
+  String get navWarningSign => 'Kijelzés';
+
+  @override
+  String get navExtDisplays => 'Kijelzők';
+
+  @override
+  String get navPhoneDisplay => 'Telefon kijelző';
+
+  @override
+  String get phoneDisplayNormalStyle => 'Telefonos kép';
+
+  @override
+  String get phoneDisplayLedStyle => 'LED-es kép';
+
+  @override
+  String get signPresetAdd => 'Hozzáadás';
+
+  @override
+  String get signPresetEditTitle => 'Gyakori szöveg';
+
+  @override
+  String get signPresetEditHint =>
+      'Koppintásra beíródik, az × törli, hosszan nyomva szerkeszthető.';
+
+  @override
+  String signPresetDeleted(String text) {
+    return 'Törölve: $text';
+  }
+
+  @override
+  String get signPresetUndo => 'Visszavonás';
+
+  @override
+  String get autoLogEventsCopy => 'Másolás a vágólapra';
+
+  @override
+  String get autoLogEventsCopied => 'Az események a vágólapra kerültek.';
+
+  @override
+  String get autoLogEventsShare => 'Küldés (e-mail, üzenet, fájl)';
+
+  @override
+  String get autoLogEventsFileTitle => 'RadRecon – automatikus mérés eseményei';
+
+  @override
+  String get navFullScreen => 'Műszer';
+
+  @override
+  String get navSaveAndNew => 'Mentés + új';
+
+  @override
+  String get navAutoLog => 'Auto mérés';
+
+  @override
+  String get navProtocol => 'Jegyzőkönyv';
+
+  @override
+  String get navSearching => 'Keresés…';
+
+  @override
+  String get navAddIp => 'IP-cím';
+
+  @override
+  String get navNewCompany => 'Új cég';
+
+  @override
+  String get navCompanyFromFile => 'Fájlból';
+
+  @override
+  String get extDisplayLayoutValueUnit => 'Érték és mértékegység';
+
+  @override
+  String get extDisplayLayoutValueUnitHint =>
+      'Felül nagy betűkkel az érték, alatta a mértékegység (pl. nSv/h).';
+
+  @override
+  String autoLogEventFirstValue(String value) {
+    return 'Első érték megérkezett: $value';
+  }
+
+  @override
+  String get autoLogAvgSwitch => 'Átlagolt mentés';
+
+  @override
+  String get autoLogAvgSwitchHint =>
+      'Nem minden leolvasást ment, hanem az átlagot a bizonytalansággal. Az átlagolás alatt maradj egy helyben.';
+
+  @override
+  String get autoLogAvgFixed => 'Fix idő';
+
+  @override
+  String get autoLogAvgPrecision => 'Cél pontosság';
+
+  @override
+  String get autoLogAvgSecondsLabel => 'Átlagolási idő (másodperc)';
+
+  @override
+  String get autoLogAvgTargetLabel => 'Cél bizonytalanság (k=2), %';
+
+  @override
+  String get autoLogAvgMaxLabel => 'Legfeljebb (másodperc)';
+
+  @override
+  String autoLogAvgInvalid(int seconds) {
+    return 'Az átlagolási idő legalább $seconds másodperc legyen (5 s és az időköz kétszerese), a cél bizonytalanság 0,5 és 100 % között.';
+  }
+
+  @override
+  String get autoLogAvgStayStill => 'Átlagolás folyik – ne mozogj a műszerrel!';
+
+  @override
+  String autoLogAvgProgress(int elapsed, int total, int count) {
+    return 'Átlagolás: $elapsed / $total s · $count leolvasás';
+  }
+
+  @override
+  String autoLogAvgUncertainty(String percent) {
+    return 'Bizonytalanság most: ±$percent % (k=2)';
+  }
+
+  @override
+  String get autoLogAvgUncertaintyPending =>
+      'Bizonytalanság: még kevés a leolvasás';
+
+  @override
+  String autoLogAvgStartFixed(int seconds) {
+    return 'Átlagolt mentés: $seconds másodpercenként egy átlag-pont';
+  }
+
+  @override
+  String autoLogAvgStartTarget(String percent, int seconds) {
+    return 'Átlagolt mentés: ±$percent % (k=2) eléréséig, legfeljebb $seconds s-ig';
+  }
+
+  @override
+  String autoLogAvgSaved(String channel, String value, int count, int seconds) {
+    return 'Átlag mentve ($channel): $value (1σ, n=$count, $seconds s)';
+  }
+
+  @override
+  String autoLogAvgTargetMissed(int seconds) {
+    return 'A cél pontosság $seconds s alatt nem jött ki, az átlag így is mentve.';
+  }
+
+  @override
+  String autoLogAvgMoved(String instrument, int meters) {
+    return 'Elmozdulás átlagolás közben: $instrument, kb. $meters m';
+  }
+
+  @override
+  String autoLogAvgMovedNote(int meters) {
+    return 'Átlagolás közben kb. $meters m elmozdulás';
+  }
 }

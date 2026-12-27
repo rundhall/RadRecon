@@ -4388,11 +4388,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String autoLogDoseSourceLine(String channel, String dose) {
-    return '$channel: $dose';
+    return 'Accumulated dose ($channel): $dose';
   }
 
   @override
-  String get autoLogDoseSavedMark => ' · saved';
+  String get autoLogDoseSavedMark => ' · saved to the persons on stop';
 
   @override
   String get mapTimeFilterTooltip => 'Time filter';
@@ -4953,4 +4953,221 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signTextSizeLarge => 'large';
+
+  @override
+  String get autoLogEventsTitle => 'Events';
+
+  @override
+  String get autoLogEventsClear => 'Clear events';
+
+  @override
+  String autoLogEventsShowAll(int count) {
+    return 'All $count events';
+  }
+
+  @override
+  String get autoLogEventsShowLess => 'Less';
+
+  @override
+  String autoLogEventStart(int count) {
+    return 'Measurement started, $count channels';
+  }
+
+  @override
+  String autoLogEventStop(int count) {
+    return 'Measurement stopped, $count points recorded';
+  }
+
+  @override
+  String autoLogEventAlarm(String channel, String value) {
+    return 'Alarm level exceeded: $channel, $value';
+  }
+
+  @override
+  String autoLogEventWarning(String channel, String value) {
+    return 'Warning level exceeded: $channel, $value';
+  }
+
+  @override
+  String autoLogEventNormal(String channel, String value) {
+    return 'Back to normal: $channel, $value';
+  }
+
+  @override
+  String autoLogEventReadError(String instrument, String message) {
+    return 'Read error: $instrument: $message';
+  }
+
+  @override
+  String autoLogEventRecovered(String instrument, int count) {
+    return 'Connection restored: $instrument (after $count failed readings)';
+  }
+
+  @override
+  String get autoLogEventWifiBound =>
+      'The WiFi has no internet: instrument traffic stays on WiFi, not on mobile data.';
+
+  @override
+  String get autoLogFullScreen => 'Full-screen instrument';
+
+  @override
+  String get autoLogFullScreenExit => 'Exit full screen';
+
+  @override
+  String get navDocuments => 'Docs';
+
+  @override
+  String get navWarningSign => 'Display';
+
+  @override
+  String get navExtDisplays => 'Displays';
+
+  @override
+  String get navPhoneDisplay => 'Phone display';
+
+  @override
+  String get phoneDisplayNormalStyle => 'Phone view';
+
+  @override
+  String get phoneDisplayLedStyle => 'LED view';
+
+  @override
+  String get signPresetAdd => 'Add';
+
+  @override
+  String get signPresetEditTitle => 'Frequent text';
+
+  @override
+  String get signPresetEditHint =>
+      'Tap to use, × deletes, press and hold to edit.';
+
+  @override
+  String signPresetDeleted(String text) {
+    return 'Deleted: $text';
+  }
+
+  @override
+  String get signPresetUndo => 'Undo';
+
+  @override
+  String get autoLogEventsCopy => 'Copy to clipboard';
+
+  @override
+  String get autoLogEventsCopied => 'Events copied to the clipboard.';
+
+  @override
+  String get autoLogEventsShare => 'Send (email, message, file)';
+
+  @override
+  String get autoLogEventsFileTitle => 'RadRecon – automatic logging events';
+
+  @override
+  String get navFullScreen => 'Instrument';
+
+  @override
+  String get navSaveAndNew => 'Save + new';
+
+  @override
+  String get navAutoLog => 'Auto log';
+
+  @override
+  String get navProtocol => 'Report';
+
+  @override
+  String get navSearching => 'Searching…';
+
+  @override
+  String get navAddIp => 'IP address';
+
+  @override
+  String get navNewCompany => 'New company';
+
+  @override
+  String get navCompanyFromFile => 'From file';
+
+  @override
+  String get extDisplayLayoutValueUnit => 'Value and unit';
+
+  @override
+  String get extDisplayLayoutValueUnitHint =>
+      'The value in large digits, its unit below (e.g. nSv/h).';
+
+  @override
+  String autoLogEventFirstValue(String value) {
+    return 'First value received: $value';
+  }
+
+  @override
+  String get autoLogAvgSwitch => 'Averaged saving';
+
+  @override
+  String get autoLogAvgSwitchHint =>
+      'Saves the average with its uncertainty instead of every reading. Stay in one place while averaging.';
+
+  @override
+  String get autoLogAvgFixed => 'Fixed time';
+
+  @override
+  String get autoLogAvgPrecision => 'Target precision';
+
+  @override
+  String get autoLogAvgSecondsLabel => 'Averaging time (seconds)';
+
+  @override
+  String get autoLogAvgTargetLabel => 'Target uncertainty (k=2), %';
+
+  @override
+  String get autoLogAvgMaxLabel => 'At most (seconds)';
+
+  @override
+  String autoLogAvgInvalid(int seconds) {
+    return 'The averaging time must be at least $seconds seconds (5 s and twice the interval), the target uncertainty between 0.5 and 100 %.';
+  }
+
+  @override
+  String get autoLogAvgStayStill => 'Averaging – keep the instrument still!';
+
+  @override
+  String autoLogAvgProgress(int elapsed, int total, int count) {
+    return 'Averaging: $elapsed / $total s · $count readings';
+  }
+
+  @override
+  String autoLogAvgUncertainty(String percent) {
+    return 'Uncertainty now: ±$percent % (k=2)';
+  }
+
+  @override
+  String get autoLogAvgUncertaintyPending =>
+      'Uncertainty: not enough readings yet';
+
+  @override
+  String autoLogAvgStartFixed(int seconds) {
+    return 'Averaged saving: one average point every $seconds seconds';
+  }
+
+  @override
+  String autoLogAvgStartTarget(String percent, int seconds) {
+    return 'Averaged saving: until ±$percent % (k=2), at most $seconds s';
+  }
+
+  @override
+  String autoLogAvgSaved(String channel, String value, int count, int seconds) {
+    return 'Average saved ($channel): $value (1σ, n=$count, $seconds s)';
+  }
+
+  @override
+  String autoLogAvgTargetMissed(int seconds) {
+    return 'The target precision was not reached in $seconds s; the average was saved anyway.';
+  }
+
+  @override
+  String autoLogAvgMoved(String instrument, int meters) {
+    return 'Moved while averaging: $instrument, about $meters m';
+  }
+
+  @override
+  String autoLogAvgMovedNote(int meters) {
+    return 'Moved about $meters m while averaging';
+  }
 }

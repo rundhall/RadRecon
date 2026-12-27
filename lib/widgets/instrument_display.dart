@@ -374,3 +374,224 @@ class _BarChartPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _BarChartPainter old) => true;
 }
+
+/// Teljes képernyős műszerkijelző: sötét előlap, mint egy kézi műszeren.
+/// Felül állapotsáv, középen nagy, egyenletes szélességű számjegyek, alattuk
+/// a további csatornák, lent az oszlopdiagram, a legalján az utolsó esemény.
+/// Fekvő helyzetben az érték és a diagram egymás mellé kerül.
+class InstrumentPanel extends StatelessWidget {
+  const InstrumentPanel({
+    super.key,
+    required this.title,
+    required this.readouts,
+    required this.samples,
+    required this.unit,
+    required this.statusText,
+    this.state = LevelState.normal,
+    this.warning,
+    this.alarm,
+    this.nowLabel = 'now',
+    this.footer,
+    this.running = true,
+  });
+
+  final String title;
+  final List<InstrumentReadout> readouts;
+  final List<TimeSample> samples;
+  final String unit;
+  final String statusText;
+  final LevelState state;
+  final double? warning;
+  final double? alarm;
+  final String nowLabel;
+
+  /// Az utolsó esemény vagy egyéb tájékoztatás a kijelző alján.
+  final String? footer;
+  final bool running;
+
+  static const _face = Color(0xFF0B0F0E);
+  static const _lcd = Color(0xFF7CFFB2);
+  static const _dim = Color(0xFF5E7A6C);
+  static const _grid = Color(0xFF22302A);
+
+  Color _valueColor(LevelState s) => switch (s) {
+        LevelState.normal => _lcd,
+        LevelState.warning => LevelColors.warning,
+        LevelState.alarm => const Color(0xFFFF5252),
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final (stripBg, stripFg) = switch (state) {
+      LevelState.normal => (const Color(0xFF15201C), _lcd),
+      LevelState.warning => (LevelColors.warning, LevelColors.onWarning),
+      LevelState.alarm => (LevelColors.alarm, LevelColors.onAlarm),
+    };
+    final main = readouts.isEmpty ? null : readouts.first;
+    final others = readouts.length > 1 ? readouts.sublist(1) : const <InstrumentReadout>[];
+
+    Widget value() => main == null
+        ? const SizedBox.shrink()
+        : LayoutBuilder(
+            builder: (context, c) => Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SizedBox(
+                  height: c.maxHeight * 0.62,
+                  width: double.infinity,
+                  child: FittedBox(
+                    fit: BoxFit.contain,
+                    child: Text(
+                      main.text,
+                      style: TextStyle(
+                        color: running ? _valueColor(main.state) : _dim,
+                        fontWeight: FontWeight.w700,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                        height: 1,
+                      ),
+                    ),
+                  ),
+                ),
+                Text(
+                  main.unit,
+                  style: const TextStyle(color: _dim, fontSize: 22, fontWeight: FontWeight.w600),
+                ),
+                if (others.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 28,
+                    runSpacing: 6,
+                    children: [
+                      for (final o in others)
+                        Text.rich(
+                          TextSpan(children: [
+                            TextSpan(
+                              text: o.text,
+                              style: TextStyle(
+                                color: _valueColor(o.state),
+                                fontSize: 28,
+                                fontWeight: FontWeight.w700,
+                                fontFeatures: const [FontFeature.tabularFigures()],
+                              ),
+                            ),
+                            TextSpan(
+                              text: ' ${o.unit}',
+                              style: const TextStyle(color: _dim, fontSize: 16),
+                            ),
+                          ]),
+                        ),
+                    ],
+                  ),
+                ],
+              ],
+            ),
+          );
+
+    Widget chart() => CustomPaint(
+          painter: _BarChartPainter(
+            samples: samples,
+            unit: unit,
+            warning: warning,
+            alarm: alarm,
+            nowLabel: nowLabel,
+            normal: const Color(0xFF3DDC97),
+            grid: _grid,
+            text: _dim,
+          ),
+        );
+
+    return Container(
+      color: _face,
+      child: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(
+              color: stripBg,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              child: Row(
+                children: [
+                  Icon(
+                    switch (state) {
+                      LevelState.normal => Icons.sensors,
+                      LevelState.warning => Icons.warning_amber_rounded,
+                      LevelState.alarm => Icons.notifications_active,
+                    },
+                    color: stripFg,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      statusText,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(color: stripFg, fontSize: 18, fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(color: _dim, fontSize: 14),
+              ),
+            ),
+            Expanded(
+              child: OrientationBuilder(
+                builder: (context, o) => o == Orientation.landscape
+                    ? Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Expanded(
+                            flex: 5,
+                            child: Padding(padding: const EdgeInsets.all(12), child: value()),
+                          ),
+                          Expanded(
+                            flex: 6,
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(0, 12, 8, 12),
+                              child: chart(),
+                            ),
+                          ),
+                        ],
+                      )
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Expanded(
+                            flex: 5,
+                            child: Padding(padding: const EdgeInsets.all(12), child: value()),
+                          ),
+                          Expanded(
+                            flex: 4,
+                            child: Padding(
+                              padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+                              child: chart(),
+                            ),
+                          ),
+                        ],
+                      ),
+              ),
+            ),
+            if (footer != null)
+              Container(
+                color: const Color(0xFF111816),
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                child: Text(
+                  footer!,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: _dim, fontSize: 14),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}

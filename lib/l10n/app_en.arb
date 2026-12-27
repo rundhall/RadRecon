@@ -3334,7 +3334,7 @@
   "@autoLogDoseSourceLabel": {},
   "autoLogDoseSourceHelper": "Only this instrument's dose is saved to persons. The others are shown only during measurement.",
   "@autoLogDoseSourceHelper": {},
-  "autoLogDoseSourceLine": "{channel}: {dose}",
+  "autoLogDoseSourceLine": "Accumulated dose ({channel}): {dose}",
   "@autoLogDoseSourceLine": {
     "placeholders": {
       "channel": {
@@ -3345,7 +3345,7 @@
       }
     }
   },
-  "autoLogDoseSavedMark": " · saved",
+  "autoLogDoseSavedMark": " · saved to the persons on stop",
   "@autoLogDoseSavedMark": {},
   "mapTimeFilterTooltip": "Time filter",
   "@mapTimeFilterTooltip": {},
@@ -3788,5 +3788,271 @@
   "signTextSizeTall": "tall",
   "@signTextSizeTall": {},
   "signTextSizeLarge": "large",
-  "@signTextSizeLarge": {}
+  "@signTextSizeLarge": {},
+  "autoLogEventsTitle": "Events",
+  "@autoLogEventsTitle": {},
+  "autoLogEventsClear": "Clear events",
+  "@autoLogEventsClear": {},
+  "autoLogEventsShowAll": "All {count} events",
+  "@autoLogEventsShowAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "autoLogEventsShowLess": "Less",
+  "@autoLogEventsShowLess": {},
+  "autoLogEventStart": "Measurement started, {count} channels",
+  "@autoLogEventStart": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "autoLogEventStop": "Measurement stopped, {count} points recorded",
+  "@autoLogEventStop": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "autoLogEventAlarm": "Alarm level exceeded: {channel}, {value}",
+  "@autoLogEventAlarm": {
+    "placeholders": {
+      "channel": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "autoLogEventWarning": "Warning level exceeded: {channel}, {value}",
+  "@autoLogEventWarning": {
+    "placeholders": {
+      "channel": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "autoLogEventNormal": "Back to normal: {channel}, {value}",
+  "@autoLogEventNormal": {
+    "placeholders": {
+      "channel": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "autoLogEventReadError": "Read error: {instrument}: {message}",
+  "@autoLogEventReadError": {
+    "placeholders": {
+      "instrument": {
+        "type": "String"
+      },
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "autoLogEventRecovered": "Connection restored: {instrument} (after {count} failed readings)",
+  "@autoLogEventRecovered": {
+    "placeholders": {
+      "instrument": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "autoLogEventWifiBound": "The WiFi has no internet: instrument traffic stays on WiFi, not on mobile data.",
+  "@autoLogEventWifiBound": {},
+  "autoLogFullScreen": "Full-screen instrument",
+  "@autoLogFullScreen": {},
+  "autoLogFullScreenExit": "Exit full screen",
+  "@autoLogFullScreenExit": {},
+  "navDocuments": "Docs",
+  "@navDocuments": {},
+  "navWarningSign": "Display",
+  "@navWarningSign": {},
+  "navExtDisplays": "Displays",
+  "@navExtDisplays": {},
+  "navPhoneDisplay": "Phone display",
+  "@navPhoneDisplay": {},
+  "phoneDisplayNormalStyle": "Phone view",
+  "@phoneDisplayNormalStyle": {},
+  "phoneDisplayLedStyle": "LED view",
+  "@phoneDisplayLedStyle": {},
+  "signPresetAdd": "Add",
+  "@signPresetAdd": {},
+  "signPresetEditTitle": "Frequent text",
+  "@signPresetEditTitle": {},
+  "signPresetEditHint": "Tap to use, × deletes, press and hold to edit.",
+  "@signPresetEditHint": {},
+  "signPresetDeleted": "Deleted: {text}",
+  "signPresetUndo": "Undo",
+  "@signPresetDeleted": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "@signPresetUndo": {},
+  "autoLogEventsCopy": "Copy to clipboard",
+  "@autoLogEventsCopy": {},
+  "autoLogEventsCopied": "Events copied to the clipboard.",
+  "@autoLogEventsCopied": {},
+  "autoLogEventsShare": "Send (email, message, file)",
+  "@autoLogEventsShare": {},
+  "autoLogEventsFileTitle": "RadRecon – automatic logging events",
+  "@autoLogEventsFileTitle": {},
+  "navFullScreen": "Instrument",
+  "@navFullScreen": {},
+  "navSaveAndNew": "Save + new",
+  "@navSaveAndNew": {},
+  "navAutoLog": "Auto log",
+  "@navAutoLog": {},
+  "navProtocol": "Report",
+  "@navProtocol": {},
+  "navSearching": "Searching…",
+  "@navSearching": {},
+  "navAddIp": "IP address",
+  "@navAddIp": {},
+  "navNewCompany": "New company",
+  "@navNewCompany": {},
+  "navCompanyFromFile": "From file",
+  "@navCompanyFromFile": {},
+  "extDisplayLayoutValueUnit": "Value and unit",
+  "extDisplayLayoutValueUnitHint": "The value in large digits, its unit below (e.g. nSv/h).",
+  "@extDisplayLayoutValueUnit": {},
+  "@extDisplayLayoutValueUnitHint": {},
+  "autoLogEventFirstValue": "First value received: {value}",
+  "@autoLogEventFirstValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "autoLogAvgSwitch": "Averaged saving",
+  "@autoLogAvgSwitch": {},
+  "autoLogAvgSwitchHint": "Saves the average with its uncertainty instead of every reading. Stay in one place while averaging.",
+  "@autoLogAvgSwitchHint": {},
+  "autoLogAvgFixed": "Fixed time",
+  "@autoLogAvgFixed": {},
+  "autoLogAvgPrecision": "Target precision",
+  "@autoLogAvgPrecision": {},
+  "autoLogAvgSecondsLabel": "Averaging time (seconds)",
+  "@autoLogAvgSecondsLabel": {},
+  "autoLogAvgTargetLabel": "Target uncertainty (k=2), %",
+  "@autoLogAvgTargetLabel": {},
+  "autoLogAvgMaxLabel": "At most (seconds)",
+  "@autoLogAvgMaxLabel": {},
+  "autoLogAvgInvalid": "The averaging time must be at least {seconds} seconds (5 s and twice the interval), the target uncertainty between 0.5 and 100 %.",
+  "@autoLogAvgInvalid": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "autoLogAvgStayStill": "Averaging – keep the instrument still!",
+  "@autoLogAvgStayStill": {},
+  "autoLogAvgProgress": "Averaging: {elapsed} / {total} s · {count} readings",
+  "@autoLogAvgProgress": {
+    "placeholders": {
+      "elapsed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "autoLogAvgUncertainty": "Uncertainty now: ±{percent} % (k=2)",
+  "@autoLogAvgUncertainty": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "autoLogAvgUncertaintyPending": "Uncertainty: not enough readings yet",
+  "@autoLogAvgUncertaintyPending": {},
+  "autoLogAvgStartFixed": "Averaged saving: one average point every {seconds} seconds",
+  "@autoLogAvgStartFixed": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "autoLogAvgStartTarget": "Averaged saving: until ±{percent} % (k=2), at most {seconds} s",
+  "@autoLogAvgStartTarget": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "autoLogAvgSaved": "Average saved ({channel}): {value} (1σ, n={count}, {seconds} s)",
+  "@autoLogAvgSaved": {
+    "placeholders": {
+      "channel": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "autoLogAvgTargetMissed": "The target precision was not reached in {seconds} s; the average was saved anyway.",
+  "@autoLogAvgTargetMissed": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "autoLogAvgMoved": "Moved while averaging: {instrument}, about {meters} m",
+  "@autoLogAvgMoved": {
+    "placeholders": {
+      "instrument": {
+        "type": "String"
+      },
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "autoLogAvgMovedNote": "Moved about {meters} m while averaging",
+  "@autoLogAvgMovedNote": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  }
 }

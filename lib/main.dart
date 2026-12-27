@@ -17,6 +17,7 @@ import 'services/theme_controller.dart';
 import 'widgets/update_check_gate.dart';
 
 import 'dart:io';
+import 'dart:ui' show PlatformDispatcher;
 
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'services/auto_log_chart_controller.dart';
@@ -25,6 +26,17 @@ void main() async {
   // A mentett téma- és nyelv-választást még a runApp előtt be kell tölteni,
   // különben az app egy pillanatra a rossz témában/nyelven villanna fel.
   WidgetsFlutterBinding.ensureInitialized();
+  // A műszer vagy a kijelző bonthatja a TCP-kapcsolatot (például leállításkor
+  // vagy wifi-váltáskor). A Modbus-csomag ilyenkor a socket hibáját nem kapja
+  // el, és az app "Unhandled Exception"-nel jelezne: ezt elnyeljük, a
+  // következő olvasás úgyis új kapcsolatot nyit. Minden más hiba marad.
+  PlatformDispatcher.instance.onError = (error, stack) {
+    if (error is SocketException) {
+      debugPrint('Hálózati kapcsolat megszakadt: $error');
+      return true;
+    }
+    return false;
+  };
   if (Platform.isWindows || Platform.isLinux) {
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;

@@ -8104,13 +8104,13 @@ abstract class AppLocalizations {
   /// No description provided for @autoLogDoseSourceLine.
   ///
   /// In hu, this message translates to:
-  /// **'{channel}: {dose}'**
+  /// **'Összegyűlt dózis ({channel}): {dose}'**
   String autoLogDoseSourceLine(String channel, String dose);
 
   /// No description provided for @autoLogDoseSavedMark.
   ///
   /// In hu, this message translates to:
-  /// **' · mentésre kerül'**
+  /// **' · leálláskor a személyekhez mentődik'**
   String get autoLogDoseSavedMark;
 
   /// No description provided for @mapTimeFilterTooltip.
@@ -9114,6 +9114,354 @@ abstract class AppLocalizations {
   /// In hu, this message translates to:
   /// **'nagy'**
   String get signTextSizeLarge;
+
+  /// No description provided for @autoLogEventsTitle.
+  ///
+  /// In hu, this message translates to:
+  /// **'Események'**
+  String get autoLogEventsTitle;
+
+  /// No description provided for @autoLogEventsClear.
+  ///
+  /// In hu, this message translates to:
+  /// **'Események törlése'**
+  String get autoLogEventsClear;
+
+  /// No description provided for @autoLogEventsShowAll.
+  ///
+  /// In hu, this message translates to:
+  /// **'Mind a {count} esemény'**
+  String autoLogEventsShowAll(int count);
+
+  /// No description provided for @autoLogEventsShowLess.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kevesebb'**
+  String get autoLogEventsShowLess;
+
+  /// No description provided for @autoLogEventStart.
+  ///
+  /// In hu, this message translates to:
+  /// **'Mérés indítva, {count} csatorna'**
+  String autoLogEventStart(int count);
+
+  /// No description provided for @autoLogEventStop.
+  ///
+  /// In hu, this message translates to:
+  /// **'Mérés leállítva, {count} rögzített pont'**
+  String autoLogEventStop(int count);
+
+  /// No description provided for @autoLogEventAlarm.
+  ///
+  /// In hu, this message translates to:
+  /// **'Riasztási szint túllépve: {channel}, {value}'**
+  String autoLogEventAlarm(String channel, String value);
+
+  /// No description provided for @autoLogEventWarning.
+  ///
+  /// In hu, this message translates to:
+  /// **'Figyelmeztetési szint túllépve: {channel}, {value}'**
+  String autoLogEventWarning(String channel, String value);
+
+  /// No description provided for @autoLogEventNormal.
+  ///
+  /// In hu, this message translates to:
+  /// **'Normál szinten: {channel}, {value}'**
+  String autoLogEventNormal(String channel, String value);
+
+  /// No description provided for @autoLogEventReadError.
+  ///
+  /// In hu, this message translates to:
+  /// **'Olvasási hiba: {instrument}: {message}'**
+  String autoLogEventReadError(String instrument, String message);
+
+  /// No description provided for @autoLogEventRecovered.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kapcsolat helyreállt: {instrument} ({count} sikertelen olvasás után)'**
+  String autoLogEventRecovered(String instrument, int count);
+
+  /// No description provided for @autoLogEventWifiBound.
+  ///
+  /// In hu, this message translates to:
+  /// **'A wifin nincs internet: a műszer forgalma a wifin marad, nem a mobilneten.'**
+  String get autoLogEventWifiBound;
+
+  /// No description provided for @autoLogFullScreen.
+  ///
+  /// In hu, this message translates to:
+  /// **'Teljes képernyős műszer'**
+  String get autoLogFullScreen;
+
+  /// No description provided for @autoLogFullScreenExit.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kilépés a teljes képernyőből'**
+  String get autoLogFullScreenExit;
+
+  /// No description provided for @navDocuments.
+  ///
+  /// In hu, this message translates to:
+  /// **'Dokuk'**
+  String get navDocuments;
+
+  /// No description provided for @navWarningSign.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kijelzés'**
+  String get navWarningSign;
+
+  /// No description provided for @navExtDisplays.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kijelzők'**
+  String get navExtDisplays;
+
+  /// No description provided for @navPhoneDisplay.
+  ///
+  /// In hu, this message translates to:
+  /// **'Telefon kijelző'**
+  String get navPhoneDisplay;
+
+  /// No description provided for @phoneDisplayNormalStyle.
+  ///
+  /// In hu, this message translates to:
+  /// **'Telefonos kép'**
+  String get phoneDisplayNormalStyle;
+
+  /// No description provided for @phoneDisplayLedStyle.
+  ///
+  /// In hu, this message translates to:
+  /// **'LED-es kép'**
+  String get phoneDisplayLedStyle;
+
+  /// No description provided for @signPresetAdd.
+  ///
+  /// In hu, this message translates to:
+  /// **'Hozzáadás'**
+  String get signPresetAdd;
+
+  /// No description provided for @signPresetEditTitle.
+  ///
+  /// In hu, this message translates to:
+  /// **'Gyakori szöveg'**
+  String get signPresetEditTitle;
+
+  /// No description provided for @signPresetEditHint.
+  ///
+  /// In hu, this message translates to:
+  /// **'Koppintásra beíródik, az × törli, hosszan nyomva szerkeszthető.'**
+  String get signPresetEditHint;
+
+  /// No description provided for @signPresetDeleted.
+  ///
+  /// In hu, this message translates to:
+  /// **'Törölve: {text}'**
+  String signPresetDeleted(String text);
+
+  /// No description provided for @signPresetUndo.
+  ///
+  /// In hu, this message translates to:
+  /// **'Visszavonás'**
+  String get signPresetUndo;
+
+  /// No description provided for @autoLogEventsCopy.
+  ///
+  /// In hu, this message translates to:
+  /// **'Másolás a vágólapra'**
+  String get autoLogEventsCopy;
+
+  /// No description provided for @autoLogEventsCopied.
+  ///
+  /// In hu, this message translates to:
+  /// **'Az események a vágólapra kerültek.'**
+  String get autoLogEventsCopied;
+
+  /// No description provided for @autoLogEventsShare.
+  ///
+  /// In hu, this message translates to:
+  /// **'Küldés (e-mail, üzenet, fájl)'**
+  String get autoLogEventsShare;
+
+  /// No description provided for @autoLogEventsFileTitle.
+  ///
+  /// In hu, this message translates to:
+  /// **'RadRecon – automatikus mérés eseményei'**
+  String get autoLogEventsFileTitle;
+
+  /// No description provided for @navFullScreen.
+  ///
+  /// In hu, this message translates to:
+  /// **'Műszer'**
+  String get navFullScreen;
+
+  /// No description provided for @navSaveAndNew.
+  ///
+  /// In hu, this message translates to:
+  /// **'Mentés + új'**
+  String get navSaveAndNew;
+
+  /// No description provided for @navAutoLog.
+  ///
+  /// In hu, this message translates to:
+  /// **'Auto mérés'**
+  String get navAutoLog;
+
+  /// No description provided for @navProtocol.
+  ///
+  /// In hu, this message translates to:
+  /// **'Jegyzőkönyv'**
+  String get navProtocol;
+
+  /// No description provided for @navSearching.
+  ///
+  /// In hu, this message translates to:
+  /// **'Keresés…'**
+  String get navSearching;
+
+  /// No description provided for @navAddIp.
+  ///
+  /// In hu, this message translates to:
+  /// **'IP-cím'**
+  String get navAddIp;
+
+  /// No description provided for @navNewCompany.
+  ///
+  /// In hu, this message translates to:
+  /// **'Új cég'**
+  String get navNewCompany;
+
+  /// No description provided for @navCompanyFromFile.
+  ///
+  /// In hu, this message translates to:
+  /// **'Fájlból'**
+  String get navCompanyFromFile;
+
+  /// No description provided for @extDisplayLayoutValueUnit.
+  ///
+  /// In hu, this message translates to:
+  /// **'Érték és mértékegység'**
+  String get extDisplayLayoutValueUnit;
+
+  /// No description provided for @extDisplayLayoutValueUnitHint.
+  ///
+  /// In hu, this message translates to:
+  /// **'Felül nagy betűkkel az érték, alatta a mértékegység (pl. nSv/h).'**
+  String get extDisplayLayoutValueUnitHint;
+
+  /// No description provided for @autoLogEventFirstValue.
+  ///
+  /// In hu, this message translates to:
+  /// **'Első érték megérkezett: {value}'**
+  String autoLogEventFirstValue(String value);
+
+  /// No description provided for @autoLogAvgSwitch.
+  ///
+  /// In hu, this message translates to:
+  /// **'Átlagolt mentés'**
+  String get autoLogAvgSwitch;
+
+  /// No description provided for @autoLogAvgSwitchHint.
+  ///
+  /// In hu, this message translates to:
+  /// **'Nem minden leolvasást ment, hanem az átlagot a bizonytalansággal. Az átlagolás alatt maradj egy helyben.'**
+  String get autoLogAvgSwitchHint;
+
+  /// No description provided for @autoLogAvgFixed.
+  ///
+  /// In hu, this message translates to:
+  /// **'Fix idő'**
+  String get autoLogAvgFixed;
+
+  /// No description provided for @autoLogAvgPrecision.
+  ///
+  /// In hu, this message translates to:
+  /// **'Cél pontosság'**
+  String get autoLogAvgPrecision;
+
+  /// No description provided for @autoLogAvgSecondsLabel.
+  ///
+  /// In hu, this message translates to:
+  /// **'Átlagolási idő (másodperc)'**
+  String get autoLogAvgSecondsLabel;
+
+  /// No description provided for @autoLogAvgTargetLabel.
+  ///
+  /// In hu, this message translates to:
+  /// **'Cél bizonytalanság (k=2), %'**
+  String get autoLogAvgTargetLabel;
+
+  /// No description provided for @autoLogAvgMaxLabel.
+  ///
+  /// In hu, this message translates to:
+  /// **'Legfeljebb (másodperc)'**
+  String get autoLogAvgMaxLabel;
+
+  /// No description provided for @autoLogAvgInvalid.
+  ///
+  /// In hu, this message translates to:
+  /// **'Az átlagolási idő legalább {seconds} másodperc legyen (5 s és az időköz kétszerese), a cél bizonytalanság 0,5 és 100 % között.'**
+  String autoLogAvgInvalid(int seconds);
+
+  /// No description provided for @autoLogAvgStayStill.
+  ///
+  /// In hu, this message translates to:
+  /// **'Átlagolás folyik – ne mozogj a műszerrel!'**
+  String get autoLogAvgStayStill;
+
+  /// No description provided for @autoLogAvgProgress.
+  ///
+  /// In hu, this message translates to:
+  /// **'Átlagolás: {elapsed} / {total} s · {count} leolvasás'**
+  String autoLogAvgProgress(int elapsed, int total, int count);
+
+  /// No description provided for @autoLogAvgUncertainty.
+  ///
+  /// In hu, this message translates to:
+  /// **'Bizonytalanság most: ±{percent} % (k=2)'**
+  String autoLogAvgUncertainty(String percent);
+
+  /// No description provided for @autoLogAvgUncertaintyPending.
+  ///
+  /// In hu, this message translates to:
+  /// **'Bizonytalanság: még kevés a leolvasás'**
+  String get autoLogAvgUncertaintyPending;
+
+  /// No description provided for @autoLogAvgStartFixed.
+  ///
+  /// In hu, this message translates to:
+  /// **'Átlagolt mentés: {seconds} másodpercenként egy átlag-pont'**
+  String autoLogAvgStartFixed(int seconds);
+
+  /// No description provided for @autoLogAvgStartTarget.
+  ///
+  /// In hu, this message translates to:
+  /// **'Átlagolt mentés: ±{percent} % (k=2) eléréséig, legfeljebb {seconds} s-ig'**
+  String autoLogAvgStartTarget(String percent, int seconds);
+
+  /// No description provided for @autoLogAvgSaved.
+  ///
+  /// In hu, this message translates to:
+  /// **'Átlag mentve ({channel}): {value} (1σ, n={count}, {seconds} s)'**
+  String autoLogAvgSaved(String channel, String value, int count, int seconds);
+
+  /// No description provided for @autoLogAvgTargetMissed.
+  ///
+  /// In hu, this message translates to:
+  /// **'A cél pontosság {seconds} s alatt nem jött ki, az átlag így is mentve.'**
+  String autoLogAvgTargetMissed(int seconds);
+
+  /// No description provided for @autoLogAvgMoved.
+  ///
+  /// In hu, this message translates to:
+  /// **'Elmozdulás átlagolás közben: {instrument}, kb. {meters} m'**
+  String autoLogAvgMoved(String instrument, int meters);
+
+  /// No description provided for @autoLogAvgMovedNote.
+  ///
+  /// In hu, this message translates to:
+  /// **'Átlagolás közben kb. {meters} m elmozdulás'**
+  String autoLogAvgMovedNote(int meters);
 }
 
 class _AppLocalizationsDelegate

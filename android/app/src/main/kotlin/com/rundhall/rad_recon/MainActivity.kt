@@ -1,5 +1,10 @@
 package com.rundhall.rad_recon
 
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.net.wifi.WifiManager
+import android.os.Build
 import android.view.KeyEvent
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -29,6 +34,64 @@ class MainActivity : FlutterActivity() {
             }
         }
         channel = c
+
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, NETWORK_CHANNEL)
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "hold" -> result.success(holdNetwork(call.arguments == true))
+                    else -> result.notImplemented()
+                }
+            }
+    }
+
+    private var wifiLock: WifiManager.WifiLock? = null
+    private var boundToWifi = false
+
+    /**
+     * Automatikus mérés közben: a wifi ne menjen energiatakarékos módba, és
+     * ha a műszer wifijén nincs internet (ezért az Android a mobilnetet teszi
+     * alapértelmezetté), a folyamat forgalma a wifin menjen. Leálláskor minden
+     * visszaáll.
+     */
+    @Suppress("DEPRECATION")
+    private fun holdNetwork(on: Boolean): Map<String, Boolean> {
+        val wifi = applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
+        val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        if (on) {
+            if (wifiLock == null) {
+                val mode = if (Build.VERSION.SDK_INT >= 29) {
+                    WifiManager.WIFI_MODE_FULL_LOW_LATENCY
+                } else {
+                    WifiManager.WIFI_MODE_FULL_HIGH_PERF
+                }
+                wifiLock = wifi.createWifiLock(mode, "radrecon:autolog").apply {
+                    setReferenceCounted(false)
+                    acquire()
+                }
+            }
+            val active = cm.activeNetwork
+            val activeIsWifi = active != null &&
+                cm.getNetworkCapabilities(active)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
+            if (!activeIsWifi && !boundToWifi) {
+                val wifiNet = cm.allNetworks.firstOrNull {
+                    cm.getNetworkCapabilities(it)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
+                }
+                if (wifiNet != null) boundToWifi = cm.bindProcessToNetwork(wifiNet)
+            }
+        } else {
+            wifiLock?.let { if (it.isHeld) it.release() }
+            wifiLock = null
+            if (boundToWifi) {
+                cm.bindProcessToNetwork(null)
+                boundToWifi = false
+            }
+        }
+        return mapOf("wifiLock" to (wifiLock?.isHeld == true), "boundToWifi" to boundToWifi)
+    }
+
+    override fun onDestroy() {
+        holdNetwork(false)
+        super.onDestroy()
     }
 
     private fun nameOf(code: Int): String? = when (code) {
@@ -55,5 +118,6 @@ class MainActivity : FlutterActivity() {
 
     companion object {
         private const val CHANNEL = "radrecon/keys"
+        private const val NETWORK_CHANNEL = "radrecon/network"
     }
 }

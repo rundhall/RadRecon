@@ -1,12 +1,17 @@
 import 'dart:async';
 
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../l10n/app_localizations.dart';
 import '../services/display/led_sign.dart';
 import '../services/display/measurement_display_service.dart';
+import '../widgets/bottom_action_bar.dart';
 import '../widgets/led_matrix_view.dart';
 import 'external_display_screen.dart';
+import 'phone_display_screen.dart';
 
 /// Figyelmeztető kijelző: szöveg és veszélyjel a helyszínen lévőknek, a mérés
 /// nélkül. Ugyanazokat a kijelzőket használja, mint a mért érték (Külső
@@ -30,6 +35,80 @@ class _WarningSignScreenState extends State<WarningSignScreen> {
   final Set<String> _targets = {};
   bool _loaded = false;
 
+  /// A gyakran használt szövegek; `null`: még az alapértelmezettek (a nyelv
+  /// szerint), amíg a felhasználó nem szerkeszti őket.
+  List<String>? _presets;
+  static const _presetsKey = 'sign_presets_v1';
+
+  Future<void> _loadPresets() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_presetsKey);
+    if (raw == null) return;
+    try {
+      final j = jsonDecode(raw);
+      if (j is List) _presets = [for (final x in j) if (x is String && x.isNotEmpty) x];
+    } catch (_) {}
+  }
+
+  Future<void> _savePresets(List<String> list) async {
+    setState(() => _presets = list);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_presetsKey, jsonEncode(list));
+  }
+
+  /// Gyakori szöveg törlése az × gombbal, a SnackBarban visszavonható.
+  Future<void> _deletePreset(List<String> current, int index) async {
+    final loc = AppLocalizations.of(context)!;
+    final before = List<String>.of(current);
+    final removed = current[index];
+    await _savePresets(List<String>.of(current)..removeAt(index));
+    if (!mounted) return;
+    final messenger = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
+    final bar = messenger.showSnackBar(SnackBar(
+      content: Text(loc.signPresetDeleted(removed)),
+      duration: const Duration(seconds: 4),
+      action: SnackBarAction(
+        label: loc.signPresetUndo,
+        onPressed: () => _savePresets(before),
+      ),
+    ));
+    // Az újabb Flutter a gombos üzenetet magától nem zárja be: 4 mp után
+    // bezárjuk, ha addig nem tűnt el (például egy újabb üzenet miatt).
+    var closed = false;
+    unawaited(bar.closed.then((_) => closed = true));
+    Timer(const Duration(seconds: 4), () {
+      if (!closed) bar.close();
+    });
+  }
+
+  /// Gyakori szöveg szerkesztése vagy törlése; [index] `null`: új.
+  Future<void> _editPreset(List<String> current, int? index) async {
+    final loc = AppLocalizations.of(context)!;
+    final initial = index == null ? _text.text.trim() : current[index];
+    final result = await showDialog<_PresetResult>(
+      context: context,
+      builder: (_) => _PresetDialog(
+        title: loc.signPresetEditTitle,
+        initial: initial,
+        canDelete: index != null,
+      ),
+    );
+    if (result == null || !mounted) return;
+    final list = List<String>.of(current);
+    if (result.delete) {
+      if (index != null) list.removeAt(index);
+    } else {
+      final t = result.text.trim();
+      if (t.isEmpty) return;
+      if (index == null) {
+        list.add(t);
+      } else {
+        list[index] = t;
+      }
+    }
+    await _savePresets(list);
+  }
+
   @override
   void initState() {
     super.initState();
@@ -40,6 +119,7 @@ class _WarningSignScreenState extends State<WarningSignScreen> {
 
   Future<void> _init() async {
     await _service.ensureLoaded();
+    await _loadPresets();
     unawaited(_service.start());
     final s = _service.lastSign;
     final icon = s['icon'];
@@ -138,26 +218,37 @@ class _WarningSignScreenState extends State<WarningSignScreen> {
     final loc = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final preview = LedSignFrame.tryParse(_command());
-    final presets = [
-      loc.signPreset1,
-      loc.signPreset2,
-      loc.signPreset3,
-      loc.signPreset4,
-      loc.signPreset5,
-    ];
+    final presets = _presets ??
+        [loc.signPreset1, loc.signPreset2, loc.signPreset3, loc.signPreset4, loc.signPreset5];
     return Scaffold(
-      appBar: AppBar(
-        title: Text(loc.signTitle),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.connected_tv),
-            tooltip: loc.extDisplayTitle,
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const ExternalDisplayScreen()),
-            ),
+      appBar: AppBar(title: Text(loc.signTitle)),
+      bottomNavigationBar: BottomActionBar(actions: [
+        BottomAction(
+          icon: Icons.campaign,
+          label: loc.signShow,
+          color: theme.colorScheme.primary,
+          onTap: _loaded ? _show : null,
+        ),
+        BottomAction(
+          icon: Icons.stop_circle_outlined,
+          label: loc.signStop,
+          onTap: _service.signActive ? _stop : null,
+        ),
+        BottomAction(
+          icon: Icons.connected_tv,
+          label: loc.navExtDisplays,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const ExternalDisplayScreen()),
           ),
-        ],
-      ),
+        ),
+        BottomAction(
+          icon: Icons.smartphone,
+          label: loc.navPhoneDisplay,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const PhoneDisplayScreen()),
+          ),
+        ),
+      ]),
       body: !_loaded
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -240,10 +331,26 @@ class _WarningSignScreenState extends State<WarningSignScreen> {
                   spacing: 6,
                   runSpacing: 6,
                   children: [
-                    for (final p in presets)
-                      ActionChip(label: Text(p), onPressed: () => _text.text = p),
+                    for (var i = 0; i < presets.length; i++)
+                      GestureDetector(
+                        onLongPress: () => _editPreset(presets, i),
+                        child: InputChip(
+                          label: Text(presets[i]),
+                          onPressed: () => _text.text = presets[i],
+                          // Az × törli; visszavonható.
+                          onDeleted: () => _deletePreset(presets, i),
+                          deleteButtonTooltipMessage: loc.deleteButton,
+                        ),
+                      ),
+                    ActionChip(
+                      avatar: const Icon(Icons.add, size: 18),
+                      label: Text(loc.signPresetAdd),
+                      onPressed: () => _editPreset(presets, null),
+                    ),
                   ],
                 ),
+                const SizedBox(height: 4),
+                Text(loc.signPresetEditHint, style: theme.textTheme.bodySmall),
                 const SizedBox(height: 16),
                 Text(loc.signModeLabel, style: theme.textTheme.titleSmall),
                 const SizedBox(height: 8),
@@ -358,40 +465,70 @@ class _WarningSignScreenState extends State<WarningSignScreen> {
                         ? loc.extDisplayStatusOnline
                         : loc.extDisplayStatusOffline),
                   ),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: TextButton.icon(
-                    icon: const Icon(Icons.connected_tv),
-                    label: Text(loc.signManageDisplays),
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(builder: (_) => const ExternalDisplayScreen()),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    Expanded(
-                      child: FilledButton.icon(
-                        onPressed: _show,
-                        icon: const Icon(Icons.campaign),
-                        label: Text(loc.signShow),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: _service.signActive ? _stop : null,
-                        icon: const Icon(Icons.stop),
-                        label: Text(loc.signStop),
-                      ),
-                    ),
-                  ],
-                ),
                 const SizedBox(height: 12),
                 Text(loc.signFirmwareHint, style: theme.textTheme.bodySmall),
               ],
             ),
+    );
+  }
+}
+
+
+class _PresetResult {
+  const _PresetResult(this.text, {this.delete = false});
+  final String text;
+  final bool delete;
+}
+
+/// Egy gyakori szöveg szerkesztése. A vezérlő a State-ben él.
+class _PresetDialog extends StatefulWidget {
+  const _PresetDialog({required this.title, required this.initial, required this.canDelete});
+
+  final String title;
+  final String initial;
+  final bool canDelete;
+
+  @override
+  State<_PresetDialog> createState() => _PresetDialogState();
+}
+
+class _PresetDialogState extends State<_PresetDialog> {
+  late final _controller = TextEditingController(text: widget.initial);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    return AlertDialog(
+      scrollable: true,
+      title: Text(widget.title),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        maxLength: 100,
+        decoration: InputDecoration(labelText: loc.signTextLabel),
+        onSubmitted: (v) => Navigator.of(context).pop(_PresetResult(v)),
+      ),
+      actions: [
+        if (widget.canDelete)
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(const _PresetResult('', delete: true)),
+            child: Text(loc.deleteButton),
+          ),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(loc.cancelButton),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(context).pop(_PresetResult(_controller.text)),
+          child: Text(loc.saveButton),
+        ),
+      ],
     );
   }
 }

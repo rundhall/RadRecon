@@ -17,6 +17,7 @@ import '../services/modbus_reader_service.dart';
 import '../widgets/calibration_record_dialog.dart';
 import '../services/modbus_probe_service.dart';
 import '../widgets/modbus_unit_scan_dialog.dart';
+import '../services/unit_format.dart';
 
 /// Egy műszer felvétele/szerkesztése: alapadatok, kalibráció, opcionális
 /// Modbus/TCP elérhetőség.
@@ -258,7 +259,7 @@ class _InstrumentEntryScreenState extends State<InstrumentEntryScreen> {
         if (result.success) {
           final valueText = result.value == null
               ? 'N/A'
-              : '${result.value!.toStringAsFixed(4)} ${channel.unit}';
+              : '${formatSmartNumber(result.value!)} ${channel.unit}';
           lines.add('$label: ${loc.modbusTestValue(valueText)}');
           if (result.hasGps && gpsInfo == null) {
             gpsInfo = loc.modbusTestPosition(

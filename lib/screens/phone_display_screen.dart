@@ -12,6 +12,7 @@ import '../services/display/led_frame.dart';
 import '../services/display/led_sign.dart';
 import '../services/display/phone_display_link.dart';
 import '../widgets/led_matrix_view.dart';
+import '../widgets/phone_display_view.dart';
 
 /// A telefon mint kijelző: úgy viselkedik, mint egy LED-kijelző (firmware
 /// 1.1.20), így egy másik telefonon futó RadRecon a mért értéket ide küldheti.
@@ -29,6 +30,7 @@ class _PhoneDisplayScreenState extends State<PhoneDisplayScreen>
   static const _keyKey = 'phone_display_key';
   static const _brightnessKey = 'phone_display_brightness';
   static const _orientationKey = 'phone_display_orientation';
+  static const _ledStyleKey = 'phone_display_led_style';
 
   PhoneDisplayLink? _link;
   String _deviceId = '';
@@ -41,6 +43,9 @@ class _PhoneDisplayScreenState extends State<PhoneDisplayScreen>
   int _brightness = 255;
   int _orientation = 0;
   bool _showInfo = true;
+
+  /// LED-es (pixeles) kép a telefon saját, normál képe helyett.
+  bool _ledStyle = false;
 
   @override
   void initState() {
@@ -61,6 +66,7 @@ class _PhoneDisplayScreenState extends State<PhoneDisplayScreen>
     final hex = prefs.getString(_keyKey);
     _brightness = (prefs.getInt(_brightnessKey) ?? 255).clamp(1, 255);
     _orientation = (prefs.getInt(_orientationKey) ?? 0).clamp(0, 3);
+    _ledStyle = prefs.getBool(_ledStyleKey) ?? false;
     if (!mounted) return;
     _deviceId = id;
     _key = hex != null && isKeyHex(hex) ? hexToBytes(hex) : null;
@@ -185,6 +191,15 @@ class _PhoneDisplayScreenState extends State<PhoneDisplayScreen>
               title: Text(loc.phoneDisplayTitle),
               actions: [
                 IconButton(
+                  icon: Icon(_ledStyle ? Icons.smartphone : Icons.grid_on),
+                  tooltip: _ledStyle ? loc.phoneDisplayNormalStyle : loc.phoneDisplayLedStyle,
+                  onPressed: () async {
+                    setState(() => _ledStyle = !_ledStyle);
+                    final prefs = await SharedPreferences.getInstance();
+                    await prefs.setBool(_ledStyleKey, _ledStyle);
+                  },
+                ),
+                IconButton(
                   icon: Icon(_key == null ? Icons.lock_open : Icons.lock),
                   tooltip: loc.phoneDisplayPassword,
                   onPressed: _password,
@@ -200,18 +215,27 @@ class _PhoneDisplayScreenState extends State<PhoneDisplayScreen>
           child: Column(
             children: [
               Expanded(
-                child: Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: LedMatrixView(
-                      frame: _frame,
-                      sign: _sign,
-                      on: _on,
-                      brightness: _brightness,
-                      quarterTurns: _orientation,
-                    ),
-                  ),
-                ),
+                child: _ledStyle
+                    ? Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(12),
+                          child: LedMatrixView(
+                            frame: _frame,
+                            sign: _sign,
+                            on: _on,
+                            brightness: _brightness,
+                            quarterTurns: _orientation,
+                          ),
+                        ),
+                      )
+                    // A telefon saját képe a teljes szélességet kitölti.
+                    : PhoneDisplayView(
+                        frame: _frame,
+                        sign: _sign,
+                        on: _on,
+                        brightness: _brightness,
+                        quarterTurns: _orientation,
+                      ),
               ),
               if (_showInfo)
                 Padding(

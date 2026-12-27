@@ -69,6 +69,7 @@ import '../widgets/quantity_field.dart';
 import 'instrument_entry_screen.dart';
 import 'map_point_picker_screen.dart';
 import 'point_source_link_screen.dart';
+import '../widgets/bottom_action_bar.dart';
 
 /// Kerekít és levágja a felesleges záró nullákat (pl. float32 műszerértékhez).
 String _fmt(double v, int decimals) =>
@@ -2563,7 +2564,7 @@ class _MeasurementEntryFormState extends State<_MeasurementEntryForm> {
         title: Text(loc.thresholdExceededTitle),
         content: Text(
           loc.thresholdExceededMessage(
-            '${double.parse(comparable.toStringAsFixed(4))}',
+            formatSmartNumber(comparable),
             shownUnit,
             point.type.label(context),
             '$threshold',
@@ -2626,26 +2627,30 @@ class _MeasurementEntryFormState extends State<_MeasurementEntryForm> {
         title: Text(
           widget.existingPoint == null ? loc.newPointTitle : loc.editPointTitle,
         ),
-        actions: [
-          if (_editingPoint != null && _sessionOpen)
-            IconButton(
-              icon: const Icon(Icons.delete_outline),
-              tooltip: loc.deletePointTooltip,
-              onPressed: _confirmDeletePoint,
-            ),
-          IconButton(
-            icon: const Icon(Icons.save),
-            tooltip: loc.saveButton,
-            onPressed: _isSaving ? null : _save,
-          ),
-          if (widget.existingPoint == null)
-            IconButton(
-              icon: const Icon(Icons.playlist_add),
-              tooltip: loc.btnCommandSaveAndNew,
-              onPressed: _isSaving ? null : _saveAndNewPoint,
-            ),
-        ],
       ),
+      // Mentés mindig kéznél, a hosszú űrlap végéig görgetés nélkül.
+      bottomNavigationBar: BottomActionBar(actions: [
+        BottomAction(
+          icon: Icons.save,
+          label: loc.saveButton,
+          color: Theme.of(context).colorScheme.primary,
+          onTap: _isSaving ? null : _save,
+        ),
+        if (widget.existingPoint == null)
+          BottomAction(
+            icon: Icons.playlist_add,
+            label: loc.navSaveAndNew,
+            tooltip: loc.btnCommandSaveAndNew,
+            onTap: _isSaving ? null : _saveAndNewPoint,
+          ),
+        if (_editingPoint != null && _sessionOpen)
+          BottomAction(
+            icon: Icons.delete_outline,
+            label: loc.deleteButton,
+            color: Theme.of(context).colorScheme.error,
+            onTap: _confirmDeletePoint,
+          ),
+      ]),
       body: Form(
         key: _formKey,
         child: ListView(
@@ -3007,18 +3012,6 @@ class _MeasurementEntryFormState extends State<_MeasurementEntryForm> {
             const SizedBox(height: 16),
             _buildPhotoPicker(loc),
             const SizedBox(height: 24),
-            FilledButton(
-              onPressed: _isSaving ? null : _save,
-              child: Text(loc.saveButton),
-            ),
-            if (widget.existingPoint == null) ...[
-              const SizedBox(height: 8),
-              OutlinedButton.icon(
-                onPressed: _isSaving ? null : _saveAndNewPoint,
-                icon: const Icon(Icons.playlist_add),
-                label: Text(loc.btnCommandSaveAndNew),
-              ),
-            ],
           ],
         ),
       ),

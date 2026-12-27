@@ -23,6 +23,7 @@ import 'plan_calibration_screen.dart';
 import 'radiation_source_list_screen.dart';
 import 'settings_screen.dart';
 import 'warning_sign_screen.dart';
+import '../widgets/bottom_action_bar.dart';
 
 /// Alaprajz forrása plan módban: feltöltött kép vagy generált háttér.
 enum _PlanSource { image, generated }
@@ -434,45 +435,6 @@ class _SurveySessionScreenState extends State<SurveySessionScreen> {
         title: const Text('RadRecon'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.sensors),
-            tooltip: loc.instrumentsTooltip,
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const InstrumentListScreen()),
-            ),
-          ),
-          IconButton(
-            icon: const Icon(Icons.sunny),
-            tooltip: loc.sourcesTooltip,
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => const RadiationSourceListScreen(),
-              ),
-            ),
-          ),
-          IconButton(
-            icon: const Icon(Icons.people_outline),
-            tooltip: loc.personsTooltip,
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const PersonListScreen()),
-            ),
-          ),
-          IconButton(
-            icon: const Icon(Icons.description_outlined),
-            tooltip: loc.companyDocumentsTooltip,
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => const CompanyDocumentListScreen(),
-              ),
-            ),
-          ),
-          IconButton(
-            icon: const Icon(Icons.campaign_outlined),
-            tooltip: loc.signTitle,
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const WarningSignScreen()),
-            ),
-          ),
-          IconButton(
             icon: const Icon(Icons.settings),
             tooltip: loc.alertThresholdsTooltip,
             onPressed: () => Navigator.of(context).push(
@@ -648,6 +610,44 @@ class _SurveySessionScreenState extends State<SurveySessionScreen> {
           );
         },
       ),
+      // A gyakran használt listák alul, felirattal; a beállítások fent maradnak.
+      bottomNavigationBar: BottomActionBar(actions: [
+        BottomAction(
+          icon: Icons.sensors,
+          label: loc.instrumentsTooltip,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const InstrumentListScreen()),
+          ),
+        ),
+        BottomAction(
+          icon: Icons.sunny,
+          label: loc.sourcesTooltip,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const RadiationSourceListScreen()),
+          ),
+        ),
+        BottomAction(
+          icon: Icons.people_outline,
+          label: loc.personsTooltip,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const PersonListScreen()),
+          ),
+        ),
+        BottomAction(
+          icon: Icons.description_outlined,
+          label: loc.navDocuments,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const CompanyDocumentListScreen()),
+          ),
+        ),
+        BottomAction(
+          icon: Icons.campaign_outlined,
+          label: loc.navWarningSign,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const WarningSignScreen()),
+          ),
+        ),
+      ]),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _createSession,
         icon: const Icon(Icons.add),

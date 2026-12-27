@@ -6,10 +6,12 @@ import '../l10n/app_localizations.dart';
 import '../services/display/display_key.dart';
 import '../services/display/led_frame.dart';
 import '../services/display/measurement_display_service.dart';
+import '../widgets/bottom_action_bar.dart';
 import '../widgets/led_matrix_view.dart';
 import 'external_display_detail_screen.dart';
 import 'firmware_update_screen.dart';
 import 'phone_display_screen.dart';
+import 'warning_sign_screen.dart';
 
 /// Külső kijelzők: a TimerSidekick/MatchSidekick LED-kijelzői és a telefonos
 /// kijelzők, amelyekre az automatikus mérés aktuális értéke kimegy.
@@ -32,7 +34,12 @@ class _ExternalDisplayScreenState extends State<ExternalDisplayScreen>
     _service.addListener(_changed);
     unawaited(_service.start());
     // Az elérhetőség az időtől függ: kétmásodpercenként frissül a lista.
-    _refresh = Timer.periodic(const Duration(seconds: 2), (_) => _changed());
+    // A jelszavas kijelzők állapotához 8 másodpercenként egy próba is megy.
+    var tick = 0;
+    _refresh = Timer.periodic(const Duration(seconds: 2), (_) {
+      if (tick++ % 4 == 0) unawaited(_service.probeAll());
+      _changed();
+    });
   }
 
   @override
@@ -128,18 +135,34 @@ class _ExternalDisplayScreenState extends State<ExternalDisplayScreen>
       alarm: 0.3,
     )));
     return Scaffold(
-      appBar: AppBar(
-        title: Text(loc.extDisplayTitle),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.smartphone),
-            tooltip: loc.phoneDisplayTitle,
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const PhoneDisplayScreen()),
-            ),
+      appBar: AppBar(title: Text(loc.extDisplayTitle)),
+      bottomNavigationBar: BottomActionBar(actions: [
+        BottomAction(
+          icon: Icons.search,
+          label: s.scanning ? loc.navSearching : loc.extDisplaySearch,
+          color: Theme.of(context).colorScheme.primary,
+          onTap: s.scanning ? null : s.scan,
+        ),
+        BottomAction(
+          icon: Icons.add,
+          label: loc.navAddIp,
+          onTap: _addIp,
+        ),
+        BottomAction(
+          icon: Icons.smartphone,
+          label: loc.navPhoneDisplay,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const PhoneDisplayScreen()),
           ),
-        ],
-      ),
+        ),
+        BottomAction(
+          icon: Icons.campaign_outlined,
+          label: loc.navWarningSign,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const WarningSignScreen()),
+          ),
+        ),
+      ]),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -173,11 +196,13 @@ class _ExternalDisplayScreenState extends State<ExternalDisplayScreen>
                             LedLayout.valueBars => loc.extDisplayLayoutValueBars,
                             LedLayout.bigValue => loc.extDisplayLayoutBigValue,
                             LedLayout.scroll => loc.extDisplayLayoutScroll,
+                            LedLayout.valueUnit => loc.extDisplayLayoutValueUnit,
                           }),
                           subtitle: Text(switch (l) {
                             LedLayout.valueBars => loc.extDisplayLayoutValueBarsHint,
                             LedLayout.bigValue => loc.extDisplayLayoutBigValueHint,
                             LedLayout.scroll => loc.extDisplayLayoutScrollHint,
+                            LedLayout.valueUnit => loc.extDisplayLayoutValueUnitHint,
                           }),
                         ),
                     ],
@@ -256,23 +281,6 @@ class _ExternalDisplayScreenState extends State<ExternalDisplayScreen>
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
             ),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              FilledButton.tonalIcon(
-                onPressed: s.scanning ? null : s.scan,
-                icon: const Icon(Icons.search),
-                label: Text(loc.extDisplaySearch),
-              ),
-              OutlinedButton.icon(
-                onPressed: _addIp,
-                icon: const Icon(Icons.add),
-                label: Text(loc.extDisplayAddIp),
-              ),
-            ],
-          ),
           const SizedBox(height: 8),
           if (s.displays.isEmpty)
             Padding(

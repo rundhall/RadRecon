@@ -1093,7 +1093,7 @@ class _SurveyMapScreenState extends State<SurveyMapScreen> {
     if (!hasScale && others.isEmpty) return const SizedBox.shrink();
     final (lo, hi) = _scaleLimits(samples);
     String fmt(double v) => _manualScale == null
-        ? '${double.parse(v.toStringAsFixed(4))}'
+        ? formatSmartNumber(v)
         : '$v';
     const style = TextStyle(fontSize: 11, color: Colors.black87);
     return Container(
@@ -1247,7 +1247,7 @@ class _SurveyMapScreenState extends State<SurveyMapScreen> {
                 subtitle: p.value == null
                     ? null
                     : Text(loc.valueLabel(
-                        '${double.parse(displayValueOf(p).value!.toStringAsFixed(4))}',
+                        formatSmartNumber(displayValueOf(p).value!),
                         displayValueOf(p).unit)),
                 onTap: () {
                   Navigator.of(context).pop();
@@ -1279,7 +1279,7 @@ class _SurveyMapScreenState extends State<SurveyMapScreen> {
               Text(p.type.label(context)),
               if (p.value != null)
                 Text(loc.valueLabel(
-                    '${double.parse(displayValueOf(p).value!.toStringAsFixed(4))}', displayValueOf(p).unit)),
+                    formatSmartNumber(displayValueOf(p).value!), displayValueOf(p).unit)),
               if (p.distanceFromSourceMeters != null)
                 Text('${loc.distanceFromSourceShortLabel}: '
                     '${formatDistanceMeters(p.distanceFromSourceMeters!)}'),

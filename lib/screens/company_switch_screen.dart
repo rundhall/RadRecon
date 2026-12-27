@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../l10n/app_localizations.dart';
 import '../services/app_reset.dart';
 import '../services/database_transfer_service.dart';
+import '../widgets/bottom_action_bar.dart';
 
 /// Cégváltó képernyő: kilistázza a cégek mappájában lévő mentéseket, és a
 /// kiválasztottat betölti. Váltáskor az aktuális állapot automatikusan
@@ -211,19 +212,20 @@ class _CompanySwitchScreenState extends State<CompanySwitchScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(loc.companySwitchTitle),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.add_business_outlined),
-            tooltip: loc.newCompanyButton,
-            onPressed: _busy ? null : _createCompany,
-          ),
-          IconButton(
-            icon: const Icon(Icons.file_open_outlined),
-            tooltip: loc.addCompanyFromFileButton,
-            onPressed: _busy ? null : _addFromFile,
-          ),
-        ],
       ),
+      bottomNavigationBar: BottomActionBar(actions: [
+        BottomAction(
+          icon: Icons.add_business_outlined,
+          label: loc.navNewCompany,
+          color: Theme.of(context).colorScheme.primary,
+          onTap: _busy ? null : _createCompany,
+        ),
+        BottomAction(
+          icon: Icons.file_open_outlined,
+          label: loc.navCompanyFromFile,
+          onTap: _busy ? null : _addFromFile,
+        ),
+      ]),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : Stack(

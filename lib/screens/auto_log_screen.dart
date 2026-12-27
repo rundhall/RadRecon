@@ -1,9 +1,16 @@
 import 'dart:async';
+import 'dart:math' as math;
+import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show HapticFeedback;
+import 'package:flutter/services.dart'
+    show Clipboard, ClipboardData, HapticFeedback, SystemChrome, SystemUiMode;
 import 'package:geolocator/geolocator.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:latlong2/latlong.dart' as ll;
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../database/database_helper.dart';
@@ -25,9 +32,11 @@ import '../services/dose_unit_controller.dart';
 import '../services/dose_unit_converter.dart';
 import '../services/hardware_buttons.dart';
 import '../services/modbus_reader_service.dart';
+import '../services/network_hold.dart';
 import '../services/number_input.dart';
 import '../services/display/measurement_display_service.dart';
 import '../services/settings_service.dart';
+import '../services/value_averager.dart';
 import '../widgets/dose_widgets.dart';
 import '../widgets/quantity_field.dart';
 import '../widgets/instrument_display.dart';
@@ -37,8 +46,13 @@ import 'instrument_list_screen.dart';
 import 'external_display_screen.dart';
 import 'map_point_picker_screen.dart';
 import 'package:intl/intl.dart';
+import '../widgets/bottom_action_bar.dart';
 
 enum _TriggerMode { time, distance }
+
+/// Átlagolt mentésnél mikor zárul egy átlag: fix idő után, vagy ha a
+/// bizonytalanság elérte a célt (legfeljebb a megadott ideig mér).
+enum _AvgEnd { fixedTime, precision }
 
 /// Mérési érték nagy kijelzőre: a műszer-kijelzőhöz hasonló, kevés tizedessel,
 /// a helyi tizedesjellel.
@@ -81,6 +95,17 @@ class _Fix {
   final double latitude;
   final double longitude;
   final double? accuracy;
+}
+
+/// Az eseménylista egy sora.
+enum _EventKind { start, stop, alarm, warning, normal, error, recovered, network, average }
+
+class _LogEvent {
+  _LogEvent(this.kind, this.text) : at = DateTime.now();
+
+  final DateTime at;
+  final _EventKind kind;
+  final String text;
 }
 
 class _ActiveSource {
@@ -266,6 +291,303 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
   int _errorCount = 0;
   String? _lastError;
 
+  /// Események (újabb elöl): indítás, leállítás, szintváltás, olvasási hiba,
+  /// helyreállás. Csak a képernyő nyitva tartása alatt él.
+  final List<_LogEvent> _events = [];
+  bool _gotFirstValue = false;
+
+  /// A pozíció hiánya külön sor (nem olvasási hiba: az érték megjött).
+  String? _positionIssue;
+
+  // ------------------------------------------------------ átlagolt mentés
+  // Idő alapú mérésnél nem minden leolvasás lesz pont, hanem egy-egy
+  // átlagolási ablak átlaga, az A típusú (GUM 4.2) bizonytalansággal.
+
+  bool _avgOn = false;
+  _AvgEnd _avgEnd = _AvgEnd.fixedTime;
+  final _avgSecondsCtrl = TextEditingController(text: '60');
+  final _avgTargetCtrl = TextEditingController(text: '10');
+  final _avgMaxCtrl = TextEditingController(text: '600');
+
+  /// Ebben a futásban átlagol-e (az indításkor rögzül).
+  bool _averaging = false;
+  int _avgSeconds = 60;
+  double _avgTarget = 0.10; // relatív, k = 2
+  int _avgMax = 600;
+  DateTime? _avgStart;
+  final Map<_Source, List<double>> _avgValues = {};
+  final Map<int?, _Fix> _avgStartFix = {};
+  final Map<int?, double> _avgMoved = {};
+
+  void _resetAverage() {
+    _avgStart = null;
+    _avgValues.clear();
+    _avgStartFix.clear();
+    _avgMoved.clear();
+  }
+
+  /// Egy leolvasási kör az átlagba. Igaz, ha az ablak lezárult.
+  bool _averageStep(
+    AppLocalizations loc,
+    List<(_ActiveSource, ModbusReadResult)> readings,
+    _Fix? Function(Instrument) fixFor,
+    DateTime now,
+  ) {
+    final start = _avgStart ??= now;
+    for (final (a, r) in readings) {
+      final c = a.source.channel;
+      if (!_isRadiation(c.type)) continue;
+      _avgValues.putIfAbsent(a.source, () => []).add(channelReadingInAppUnit(c, r.value!));
+      final inst = a.source.instrument;
+      final fix = fixFor(inst);
+      if (fix == null) continue;
+      final first = _avgStartFix[inst.id];
+      if (first == null) {
+        _avgStartFix[inst.id] = fix;
+        continue;
+      }
+      // Elmozdulás: a GPS pontatlanságánál (legalább 10 m) nagyobb eltérés.
+      final d = Geolocator.distanceBetween(
+          first.latitude, first.longitude, fix.latitude, fix.longitude);
+      final limit = math.max(10.0, 2 * (fix.accuracy ?? 5));
+      if (d > limit) {
+        if (!_avgMoved.containsKey(inst.id)) {
+          _event(_EventKind.warning, loc.autoLogAvgMoved(inst.name, d.round()));
+        }
+        _avgMoved[inst.id] = math.max(_avgMoved[inst.id] ?? 0, d);
+      }
+    }
+    final elapsed = now.difference(start).inMilliseconds / 1000;
+    if (_avgEnd == _AvgEnd.fixedTime) return elapsed >= _avgSeconds;
+    final reached = _avgValues.isNotEmpty &&
+        _avgValues.values.every((v) {
+          final rel = averageReadings(v)?.relativeExpanded();
+          return rel != null && rel <= _avgTarget;
+        });
+    if (reached) return true;
+    if (elapsed >= _avgMax) {
+      _event(_EventKind.warning, loc.autoLogAvgTargetMissed(_avgMax));
+      return true;
+    }
+    return false;
+  }
+
+  /// Az ablak átlagai pontként (sugárzási csatornánként egy). A pozíció az
+  /// ablak elejéé, ahol a mérést kezdte. A beírt pontok számát adja.
+  Future<int> _flushAverage(AppLocalizations loc, _Fix? Function(Instrument)? fixFor,
+      {bool partial = false}) async {
+    final start = _avgStart;
+    if (start == null) return 0;
+    final now = DateTime.now();
+    final seconds = now.difference(start).inSeconds;
+    var saved = 0;
+    // A feliratok a mentések (await) előtt, amíg a context biztosan él.
+    final labels = {
+      for (final src in _avgValues.keys) src: _chartChannelLabel(context, loc, src),
+    };
+    for (final e in _avgValues.entries) {
+      final src = e.key;
+      final a = averageReadings(e.value);
+      if (a == null || (partial && a.n < averagingMinSamples)) continue;
+      final inst = src.instrument;
+      final fix = _avgStartFix[inst.id] ?? fixFor?.call(inst);
+      if (fix == null) {
+        _noPosition(loc, inst.name);
+        continue;
+      }
+      final moved = _avgMoved[inst.id];
+      final unit = src.channel.type.defaultUnit;
+      await DatabaseHelper.instance.insertMeasurementPoint(MeasurementPoint(
+        surveySessionId: widget.surveySessionId,
+        latitude: fix.latitude,
+        longitude: fix.longitude,
+        gpsAccuracyMeters: fix.accuracy,
+        type: src.channel.type,
+        value: a.mean,
+        valueError: a.standardUncertainty,
+        averagingSamples: a.n,
+        averagingSeconds: seconds,
+        unit: unit,
+        instrumentId: inst.id,
+        notes: moved == null ? null : loc.autoLogAvgMovedNote(moved.round()),
+        timestamp: now,
+        createdAt: now,
+        updatedAt: now,
+      ));
+      saved++;
+      _event(
+        _EventKind.average,
+        loc.autoLogAvgSaved(
+          labels[src] ?? '',
+          '${formatValueWithError(a.mean, a.standardUncertainty)} $unit',
+          a.n,
+          seconds,
+        ),
+      );
+    }
+    if (saved > 0) _positionIssue = null;
+    _resetAverage();
+    return saved;
+  }
+
+  /// Rezgés a figyelmeztetési és riasztási szint felett.
+  Future<void> _haptics(List<(_ActiveSource, ModbusReadResult)> readings) async {
+    for (final (a, r) in readings) {
+      final c = a.source.channel;
+      if (!_isRadiation(c.type)) continue;
+      final threshold = await SettingsService().getThreshold(c.type);
+      final warning = await SettingsService().getWarningLevel(c.type);
+      final value = channelReadingInAppUnit(c, r.value!);
+      if (threshold != null && value >= threshold) {
+        HapticFeedback.heavyImpact();
+      } else if (warning != null && value >= warning) {
+        HapticFeedback.lightImpact();
+      }
+    }
+  }
+
+  void _noPosition(AppLocalizations loc, String name) {
+    final text = loc.autoLogNoPosition(name);
+    if (_positionIssue == null) _event(_EventKind.warning, text);
+    _positionIssue = text;
+  }
+
+  // ---------------------------------------------- az utoljára indított mérés
+
+  static const _lastKey = 'auto_log_last_v1';
+
+  /// A csatorna azonosítója a mentéshez: műszer és regiszter.
+  static String _sourceKey(_Source s) => '${s.instrument.id}:${s.channel.address}';
+
+  Future<void> _saveLast(List<_Source> selected, int interval, double distanceM) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_lastKey, jsonEncode({
+        'mode': _mode.name,
+        'interval': interval,
+        'distanceM': distanceM,
+        'unit': _distanceUnit.name,
+        'sources': [for (final s in selected) _sourceKey(s)],
+        'avgOn': _avgOn,
+        'avgEnd': _avgEnd.name,
+        'avgSeconds': _avgSecondsCtrl.text.trim(),
+        'avgTarget': _avgTargetCtrl.text.trim(),
+        'avgMax': _avgMaxCtrl.text.trim(),
+      }));
+    } catch (_) {}
+  }
+
+  Future<Map<String, dynamic>?> _readLast() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final raw = prefs.getString(_lastKey);
+      if (raw == null) return null;
+      final j = jsonDecode(raw);
+      return j is Map<String, dynamic> ? j : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Az utoljára indított mérés beállításai: mód, időköz, távolság, csatornák.
+  /// Igaz, ha a mentett csatornák közül legalább egy megvan.
+  bool _applyLast(Map<String, dynamic> j) {
+    final mode = _TriggerMode.values.where((m) => m.name == j['mode']).firstOrNull;
+    if (mode != null) _mode = mode;
+    final interval = j['interval'];
+    if (interval is int && interval >= 1) _intervalCtrl.text = '$interval';
+    final unit = DistanceUnit.values.where((u) => u.name == j['unit']).firstOrNull;
+    if (unit != null) _distanceUnit = unit;
+    final d = j['distanceM'];
+    if (d is num && d > 0) {
+      _distanceCtrl.text = QuantityField.formatNumber(_distanceUnit.fromMeters(d.toDouble()));
+    }
+    if (j['avgOn'] is bool) _avgOn = j['avgOn'] as bool;
+    final end = _AvgEnd.values.where((e) => e.name == j['avgEnd']).firstOrNull;
+    if (end != null) _avgEnd = end;
+    for (final (key, ctrl) in [
+      ('avgSeconds', _avgSecondsCtrl),
+      ('avgTarget', _avgTargetCtrl),
+      ('avgMax', _avgMaxCtrl),
+    ]) {
+      final v = j[key];
+      if (v is String && v.isNotEmpty) ctrl.text = v;
+    }
+    final keys = {for (final k in (j['sources'] as List? ?? const [])) '$k'};
+    var any = false;
+    for (final s in _sources) {
+      s.selected = keys.contains(_sourceKey(s));
+      any |= s.selected;
+    }
+    return any;
+  }
+  bool _showAllEvents = false;
+  static const _maxEvents = 200;
+
+  /// Csatornánként a legutóbbi szint (az eseményekhez).
+  final Map<_Source, LevelState> _lastLevels = {};
+
+  /// Műszerenként az egymás utáni sikertelen olvasások száma.
+  final Map<String, int> _failStreaks = {};
+
+  /// Minden új mérésnél nő: a teljes képernyős műszer ebből frissül.
+  final ValueNotifier<int> _tick = ValueNotifier(0);
+
+  void _event(_EventKind kind, String text) {
+    _events.insert(0, _LogEvent(kind, text));
+    if (_events.length > _maxEvents) _events.removeLast();
+    _tick.value++;
+  }
+
+  /// Az első beérkezett érték az eseménylistába: látszik, hogy jönnek adatok.
+  void _noteFirstValue(AppLocalizations loc) {
+    if (_gotFirstValue || !mounted) return;
+    final src = _chartSrc;
+    final list = src == null ? null : _series[src];
+    if (src == null || list == null || list.isEmpty) return;
+    _gotFirstValue = true;
+    _event(_EventKind.recovered, loc.autoLogEventFirstValue(
+        '${_formatReading(context, list.last.value)} ${src.channel.type.defaultUnit}'));
+  }
+
+  /// Szintváltás figyelése csatornánként: túllépés és visszaállás.
+  void _checkLevels(AppLocalizations loc) {
+    if (!mounted) return;
+    for (final s in _selectedSources) {
+      final list = _series[s];
+      if (list == null || list.isEmpty) continue;
+      final now = _stateOf(s);
+      final before = _lastLevels[s] ?? LevelState.normal;
+      _lastLevels[s] = now;
+      if (now == before) continue;
+      final label = _chartChannelLabel(context, loc, s);
+      final value = '${_formatReading(context, list.last.value)} ${s.channel.type.defaultUnit}';
+      switch (now) {
+        case LevelState.alarm:
+          _event(_EventKind.alarm, loc.autoLogEventAlarm(label, value));
+        case LevelState.warning:
+          _event(_EventKind.warning, loc.autoLogEventWarning(label, value));
+        case LevelState.normal:
+          _event(_EventKind.normal, loc.autoLogEventNormal(label, value));
+      }
+    }
+  }
+
+  /// Olvasási eredmény műszerenként: az első hiba és a helyreállás esemény.
+  void _trackRead(AppLocalizations loc, Instrument inst, ModbusReadResult r) {
+    final key = inst.name;
+    final streak = _failStreaks[key] ?? 0;
+    if (r.success && r.value != null) {
+      if (streak > 0) _event(_EventKind.recovered, loc.autoLogEventRecovered(inst.name, streak));
+      _failStreaks[key] = 0;
+    } else {
+      if (streak == 0) {
+        _event(_EventKind.error, loc.autoLogEventReadError(inst.name, r.errorMessage ?? ''));
+      }
+      _failStreaks[key] = streak + 1;
+    }
+  }
+
   List<_Source> get _selectedSources => [
         for (final s in _sources)
           if (s.selected) s,
@@ -294,6 +616,7 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
     final list = src == null ? null : _series[src];
     if (!mounted || src == null || list == null || list.isEmpty) return;
     final value = list.last.value;
+    _tick.value++;
     final recent = list.length > 16 ? list.sublist(list.length - 16) : list;
     unawaited(MeasurementDisplayService.instance.publish(LedSnapshot(
       value: value,
@@ -351,6 +674,7 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
 
   Future<void> _loadInstruments({bool allowAutoStart = true}) async {
     final all = await DatabaseHelper.instance.getInstruments();
+    final last = allowAutoStart ? await _readLast() : null;
     if (!mounted) return;
     _positions.clear();
     for (final i in all) {
@@ -373,7 +697,8 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
           if (i.isModbusConnected)
             for (final c in i.effectiveModbusChannels) _Source(i, c),
       ];
-      if (_sources.isNotEmpty) _sources.first.selected = true;
+      final restored = last != null && _applyLast(last);
+      if (!restored && _sources.isNotEmpty) _sources.first.selected = true;
     });
     if (allowAutoStart && widget.autoStart && !_isRunning && !_starting) {
       unawaited(_start());
@@ -419,6 +744,23 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
       _showError(loc.distanceMinError);
       return;
     }
+    final averaging = _mode == _TriggerMode.time && _avgOn;
+    if (averaging) {
+      final secs = int.tryParse(_avgSecondsCtrl.text.trim());
+      final target = parseDecimal(_avgTargetCtrl.text);
+      final max = int.tryParse(_avgMaxCtrl.text.trim());
+      final minWindow = math.max(5, 2 * interval);
+      final ok = _avgEnd == _AvgEnd.fixedTime
+          ? secs != null && secs >= minWindow
+          : target != null && target >= 0.5 && target <= 100 && max != null && max >= minWindow;
+      if (!ok) {
+        _showError(loc.autoLogAvgInvalid(minWindow));
+        return;
+      }
+      if (secs != null) _avgSeconds = secs;
+      if (target != null) _avgTarget = target / 100;
+      if (max != null) _avgMax = max;
+    }
 
     // Pozíció-beállítások ellenőrzése műszerenként.
     final instruments = <Instrument>[];
@@ -458,6 +800,10 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
     if (anyPhone && !await _ensureLocationPermission()) return;
 
     setState(() => _starting = true);
+    // Androidon a wifi ne aludjon el, és internet nélküli wifinél is azon
+    // menjen a forgalom.
+    final hold = await NetworkHold.hold(true);
+    if (!mounted) return;
     final opened = <_ActiveSource>[];
     try {
       for (final s in selected) {
@@ -469,7 +815,9 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
       for (final a in opened) {
         await a.session.close();
       }
+      unawaited(NetworkHold.hold(false));
       _showError(loc.modbusConnectErrorMessage('$e'));
+      _event(_EventKind.error, loc.modbusConnectErrorMessage('$e'));
       if (mounted) setState(() => _starting = false);
       return;
     }
@@ -493,11 +841,30 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
       _errorCount = 0;
       _lastError = null;
       _lastTriggerPosition = null;
+      _lastLevels.clear();
+      _failStreaks.clear();
+      _gotFirstValue = false;
+      _positionIssue = null;
+      _averaging = averaging;
+      _resetAverage();
+      if (averaging) {
+        _event(
+          _EventKind.average,
+          _avgEnd == _AvgEnd.fixedTime
+              ? loc.autoLogAvgStartFixed(_avgSeconds)
+              : loc.autoLogAvgStartTarget(
+                  QuantityField.formatNumber(_avgTarget * 100), _avgMax),
+        );
+      }
+      _event(_EventKind.start, loc.autoLogEventStart(selected.length));
+      if (hold?.boundToWifi ?? false) _event(_EventKind.network, loc.autoLogEventWifiBound);
       _doses.clear();
       for (final s in doseSources) {
         _doses[s] = DoseIntegrator();
       }
     });
+
+    unawaited(_saveLast(selected, interval, distance));
 
     if (_mode == _TriggerMode.time) {
       // Telefon-GPS esetén a legfrissebb pozíciót folyamatosan frissítjük,
@@ -508,6 +875,9 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
             accuracy: LocationAccuracy.best,
           ),
         ).listen((position) => _currentPosition = position);
+        // Az első pozíciót ne a folyamatos jelzés első üzenetére várjuk (iOS-en
+        // beltérben ez sokáig tarthat): az utolsó ismert, majd egy friss.
+        unawaited(_seedPhonePosition());
       }
       _timer = Timer.periodic(
         Duration(seconds: interval),
@@ -537,6 +907,20 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
     }
   }
 
+  Future<void> _seedPhonePosition() async {
+    try {
+      final last = await Geolocator.getLastKnownPosition();
+      if (last != null && _currentPosition == null) _currentPosition = last;
+    } catch (_) {}
+    try {
+      final fresh = await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high,
+        timeLimit: const Duration(seconds: 20),
+      );
+      if (_isRunning) _currentPosition ??= fresh;
+    } catch (_) {}
+  }
+
   /// Csak dózis-integráláshoz szükséges olvasás (nem rögzít mérési pontot).
   Future<void> _doseTick() async {
     final doseActives = [
@@ -561,6 +945,7 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
         }
       }
       if (any && mounted) {
+        _noteFirstValue(AppLocalizations.of(context)!);
         setState(() {});
         _publishDisplay();
       }
@@ -703,6 +1088,10 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
             !gpsByInstrument.containsKey(id)) {
           gpsByInstrument[id] = (lat, lon);
         }
+        if (identical(a, actives.firstWhere(
+            (o) => identical(o.source.instrument, a.source.instrument)))) {
+          _trackRead(loc, a.source.instrument, r);
+        }
         if (!r.success || r.value == null) {
           _errorCount++;
           _lastError = r.errorMessage;
@@ -718,7 +1107,11 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
             ?.addSample(raw, a.source.channel.unit, DateTime.now());
         _addSample(raw, a.source);
       }
-      if (readings.isNotEmpty) _publishDisplay();
+      if (readings.isNotEmpty) {
+        _noteFirstValue(loc);
+        _publishDisplay();
+        _checkLevels(loc);
+      }
 
       // Távolság módban a mozgást adó műszer GPS-e dönti el, rögzítünk-e.
       final trigger = _triggerInstrument;
@@ -770,25 +1163,38 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
       final now = DateTime.now();
       final points = <MeasurementPoint>[];
 
-      // Sugárzási csatornánként egy pont.
-      for (final (a, r) in readings) {
-        final c = a.source.channel;
-        if (!_isRadiation(c.type)) continue;
-        final fix = fixFor(a.source.instrument);
-        if (fix == null) {
-          _lastError = loc.autoLogNoPosition(a.source.instrument.name);
-          continue;
+      // Átlagolt mentés: az ablak végéig csak gyűjt; a végén sugárzási
+      // csatornánként egy átlag-pont, a többi (meteorológia, gáz) a legutóbbi
+      // leolvasásból.
+      var averaged = 0;
+      if (_averaging) {
+        if (!_averageStep(loc, readings, fixFor, now)) {
+          await _haptics(readings);
+          if (mounted) setState(() {});
+          return;
         }
-        points.add(_point(
-          type: c.type,
-          value: channelReadingInAppUnit(c, r.value!),
-          unit: c.type.defaultUnit,
-          latitude: fix.latitude,
-          longitude: fix.longitude,
-          accuracy: fix.accuracy,
-          now: now,
-          instrumentId: a.source.instrument.id,
-        ));
+        averaged = await _flushAverage(loc, fixFor);
+      } else {
+        // Sugárzási csatornánként egy pont.
+        for (final (a, r) in readings) {
+          final c = a.source.channel;
+          if (!_isRadiation(c.type)) continue;
+          final fix = fixFor(a.source.instrument);
+          if (fix == null) {
+            _noPosition(loc, a.source.instrument.name);
+            continue;
+          }
+          points.add(_point(
+            type: c.type,
+            value: channelReadingInAppUnit(c, r.value!),
+            unit: c.type.defaultUnit,
+            latitude: fix.latitude,
+            longitude: fix.longitude,
+            accuracy: fix.accuracy,
+            now: now,
+            instrumentId: a.source.instrument.id,
+          ));
+        }
       }
 
       // Meteorológia és gáz: műszerenként egy-egy összevont pont.
@@ -807,7 +1213,7 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
         final inst = entry.value.first.$1.source.instrument;
         final fix = fixFor(inst);
         if (fix == null) {
-          _lastError = loc.autoLogNoPosition(inst.name);
+          _noPosition(loc, inst.name);
           continue;
         }
         final meteo = _meteorologyFrom(entry.value);
@@ -826,7 +1232,7 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
         final inst = entry.value.first.$1.source.instrument;
         final fix = fixFor(inst);
         if (fix == null) {
-          _lastError = loc.autoLogNoPosition(inst.name);
+          _noPosition(loc, inst.name);
           continue;
         }
         final gases = _gasesFrom(entry.value);
@@ -847,20 +1253,10 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
       }
 
       // Küszöb: a sugárzási pontokra, típusonként.
-      for (final (a, r) in readings) {
-        final c = a.source.channel;
-        if (!_isRadiation(c.type)) continue;
-        final threshold = await SettingsService().getThreshold(c.type);
-        final warning = await SettingsService().getWarningLevel(c.type);
-        final value = channelReadingInAppUnit(c, r.value!);
-        if (threshold != null && value >= threshold) {
-          HapticFeedback.heavyImpact();
-        } else if (warning != null && value >= warning) {
-          HapticFeedback.lightImpact();
-        }
-      }
+      await _haptics(readings);
 
-      _capturedCount += points.length;
+      _capturedCount += points.length + averaged;
+      if (points.isNotEmpty) _positionIssue = null;
       if (mounted) setState(() {});
     } finally {
       _busy = false;
@@ -880,6 +1276,171 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
     return false;
   }
 
+  (IconData, Color) _eventLook(_EventKind k) => switch (k) {
+        _EventKind.alarm => (Icons.notifications_active, LevelColors.alarm),
+        _EventKind.warning => (Icons.warning_amber_rounded, const Color(0xFFB08A00)),
+        _EventKind.normal => (Icons.check_circle_outline, const Color(0xFF2E7D32)),
+        _EventKind.error => (Icons.error_outline, LevelColors.alarm),
+        _EventKind.recovered => (Icons.link, const Color(0xFF2E7D32)),
+        _EventKind.network => (Icons.wifi, Colors.blueGrey),
+        _EventKind.start => (Icons.play_arrow, Colors.blueGrey),
+        _EventKind.stop => (Icons.stop, Colors.blueGrey),
+        _EventKind.average => (Icons.functions, const Color(0xFF00796B)),
+      };
+
+  String _eventTime(DateTime t) =>
+      '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}:'
+      '${t.second.toString().padLeft(2, '0')}';
+
+  /// Az eseménylista szövegként, időrendben (a legrégebbi elöl).
+  String _eventsText(AppLocalizations loc) {
+    String day(DateTime t) =>
+        '${t.year}-${t.month.toString().padLeft(2, '0')}-${t.day.toString().padLeft(2, '0')}';
+    final b = StringBuffer('${loc.autoLogEventsFileTitle}\n');
+    for (final e in _events.reversed) {
+      b.writeln('${day(e.at)} ${_eventTime(e.at)}  ${e.text}');
+    }
+    return b.toString();
+  }
+
+  Future<void> _copyEvents(AppLocalizations loc) async {
+    await Clipboard.setData(ClipboardData(text: _eventsText(loc)));
+    _showError(loc.autoLogEventsCopied);
+  }
+
+  /// Szövegfájlként csatolva megosztja (e-mail, üzenet, mentés fájlba).
+  Future<void> _shareEvents(AppLocalizations loc, BuildContext buttonContext) async {
+    final box = buttonContext.findRenderObject() as RenderBox?;
+    try {
+      final t = DateTime.now();
+      String two(int v) => v.toString().padLeft(2, '0');
+      final name = 'RadRecon_events_${t.year}${two(t.month)}${two(t.day)}-'
+          '${two(t.hour)}${two(t.minute)}${two(t.second)}.txt';
+      final dir = await getTemporaryDirectory();
+      final file = File('${dir.path}/$name');
+      await file.writeAsString(_eventsText(loc));
+      await SharePlus.instance.share(ShareParams(
+        files: [XFile(file.path, mimeType: 'text/plain')],
+        subject: loc.autoLogEventsFileTitle,
+        sharePositionOrigin:
+            box == null ? null : box.localToGlobal(Offset.zero) & box.size,
+      ));
+    } catch (e) {
+      _showError(loc.exportErrorMessage('$e'));
+    }
+  }
+
+  Widget _buildEventsCard(AppLocalizations loc) {
+    final shown = _showAllEvents ? _events : _events.take(8).toList();
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(loc.autoLogEventsTitle,
+                      style: Theme.of(context).textTheme.titleSmall),
+                ),
+                IconButton(
+                  tooltip: loc.autoLogEventsCopy,
+                  icon: const Icon(Icons.copy),
+                  onPressed: () => _copyEvents(loc),
+                ),
+                Builder(
+                  builder: (buttonContext) => IconButton(
+                    tooltip: loc.autoLogEventsShare,
+                    icon: const Icon(Icons.share),
+                    onPressed: () => _shareEvents(loc, buttonContext),
+                  ),
+                ),
+                IconButton(
+                  tooltip: loc.autoLogEventsClear,
+                  icon: const Icon(Icons.delete_sweep_outlined),
+                  onPressed: () => setState(_events.clear),
+                ),
+              ],
+            ),
+            for (final e in shown)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 3),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(_eventLook(e.kind).$1, size: 18, color: _eventLook(e.kind).$2),
+                    const SizedBox(width: 8),
+                    Text(
+                      _eventTime(e.at),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(child: Text(e.text)),
+                  ],
+                ),
+              ),
+            if (_events.length > 8)
+              TextButton(
+                onPressed: () => setState(() => _showAllEvents = !_showAllEvents),
+                child: Text(_showAllEvents
+                    ? loc.autoLogEventsShowLess
+                    : loc.autoLogEventsShowAll(_events.length)),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// A teljes képernyős műszer tartalma (élő adatokkal).
+  Widget _buildPanel(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    final src = _chartSrc;
+    if (src == null) return const SizedBox.shrink();
+    final state = _displayState;
+    final last = _events.isEmpty ? null : _events.first;
+    return InstrumentPanel(
+      title: _chartChannelLabel(context, loc, src),
+      readouts: [
+        for (final s in _readoutSources)
+          InstrumentReadout(
+            text: (_series[s]?.isNotEmpty ?? false)
+                ? _formatReading(context, _series[s]!.last.value)
+                : '–',
+            unit: s.channel.type.defaultUnit,
+            state: _stateOf(s),
+          ),
+      ],
+      samples: _lastSamples(AutoLogChartController.points.value),
+      unit: _chartUnit,
+      warning: _warning,
+      alarm: _threshold,
+      state: state,
+      running: _isRunning,
+      statusText: switch (state) {
+        LevelState.alarm => loc.autoLogAlarmExceeded,
+        LevelState.warning => loc.autoLogWarningExceeded,
+        LevelState.normal => _isRunning ? loc.autoLogStatusMeasuring : loc.autoLogStatusStopped,
+      },
+      nowLabel: loc.autoLogChartNow,
+      footer: last == null ? null : '${_eventTime(last.at)}  ${last.text}',
+    );
+  }
+
+  void _openFullScreen() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => _InstrumentFullScreen(
+          listenable: Listenable.merge([_tick, AutoLogChartController.points]),
+          builder: _buildPanel,
+        ),
+      ),
+    );
+  }
+
   Future<void> _closeSessions() async {
     final actives = _active;
     _active = [];
@@ -893,11 +1454,29 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
     _timer = null;
     _doseTimer?.cancel();
     _doseTimer = null;
+    if (_averaging && mounted) {
+      // A félbehagyott ablak átlaga is megmarad, ha van elég leolvasás.
+      for (var i = 0; i < 150 && _busy; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      }
+      if (mounted) {
+        _capturedCount += await _flushAverage(AppLocalizations.of(context)!, null, partial: true);
+      }
+    }
     await _positionSub?.cancel();
     _positionSub = null;
     await _closeSessions();
+    unawaited(NetworkHold.hold(false));
+    // A kijelzőkön ne maradjon régi érték.
+    unawaited(MeasurementDisplayService.instance.clearMeasurement());
     unawaited(HardwareButtonController.applyScreenWake());
-    if (mounted) setState(() => _isRunning = false);
+    if (mounted) {
+      final loc = AppLocalizations.of(context)!;
+      setState(() {
+        _isRunning = false;
+        _event(_EventKind.stop, loc.autoLogEventStop(_capturedCount));
+      });
+    }
 
     final (count, dose) = await _persistDose();
     if (!mounted || count == null) return;
@@ -931,7 +1510,12 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
     _doseTimer?.cancel();
     // Ha a képernyőt a felhasználó leállítás nélkül hagyja el, a már
     // összegzett dózis akkor sem veszhet el.
-    if (_isRunning) unawaited(_persistDose());
+    if (_isRunning) {
+      unawaited(_persistDose());
+      unawaited(NetworkHold.hold(false));
+      unawaited(MeasurementDisplayService.instance.clearMeasurement());
+    }
+    _tick.dispose();
     _positionSub?.cancel();
     for (final a in _active) {
       unawaited(a.session.close());
@@ -939,7 +1523,114 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
     unawaited(HardwareButtonController.applyScreenWake());
     _intervalCtrl.dispose();
     _distanceCtrl.dispose();
+    _avgSecondsCtrl.dispose();
+    _avgTargetCtrl.dispose();
+    _avgMaxCtrl.dispose();
     super.dispose();
+  }
+
+  List<Widget> _buildAveragingOptions(AppLocalizations loc) {
+    final enabled = !_isRunning;
+    return [
+      SwitchListTile(
+        contentPadding: EdgeInsets.zero,
+        value: _avgOn,
+        onChanged: enabled ? (v) => setState(() => _avgOn = v) : null,
+        title: Text(loc.autoLogAvgSwitch),
+        subtitle: Text(loc.autoLogAvgSwitchHint),
+      ),
+      if (_avgOn) ...[
+        SegmentedButton<_AvgEnd>(
+          segments: [
+            ButtonSegment(
+              value: _AvgEnd.fixedTime,
+              label: Text(loc.autoLogAvgFixed),
+              icon: const Icon(Icons.timer_outlined),
+            ),
+            ButtonSegment(
+              value: _AvgEnd.precision,
+              label: Text(loc.autoLogAvgPrecision),
+              icon: const Icon(Icons.track_changes),
+            ),
+          ],
+          selected: {_avgEnd},
+          onSelectionChanged: enabled ? (s) => setState(() => _avgEnd = s.first) : null,
+        ),
+        const SizedBox(height: 8),
+        if (_avgEnd == _AvgEnd.fixedTime)
+          TextField(
+            controller: _avgSecondsCtrl,
+            enabled: enabled,
+            decoration: InputDecoration(labelText: loc.autoLogAvgSecondsLabel),
+            keyboardType: TextInputType.number,
+          )
+        else
+          Row(
+            children: [
+              Expanded(
+                child: TextField(
+                  controller: _avgTargetCtrl,
+                  enabled: enabled,
+                  decoration: InputDecoration(labelText: loc.autoLogAvgTargetLabel),
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: TextField(
+                  controller: _avgMaxCtrl,
+                  enabled: enabled,
+                  decoration: InputDecoration(labelText: loc.autoLogAvgMaxLabel),
+                  keyboardType: TextInputType.number,
+                ),
+              ),
+            ],
+          ),
+      ],
+    ];
+  }
+
+  /// Futás közben: az ablak állása, a bizonytalanság és a figyelmeztetés.
+  Widget _buildAveragingStatus(AppLocalizations loc) {
+    final start = _avgStart;
+    final elapsed = start == null ? 0 : DateTime.now().difference(start).inSeconds;
+    final src = _chartSrc;
+    final values = src == null ? null : _avgValues[src];
+    final a = values == null ? null : averageReadings(values);
+    final rel = a?.relativeExpanded();
+    final total = _avgEnd == _AvgEnd.fixedTime ? _avgSeconds : _avgMax;
+    final progress = _avgEnd == _AvgEnd.fixedTime
+        ? (elapsed / _avgSeconds).clamp(0.0, 1.0)
+        : (rel == null ? 0.0 : (_avgTarget / rel).clamp(0.0, 1.0));
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.do_not_step, size: 18, color: scheme.tertiary),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  loc.autoLogAvgStayStill,
+                  style: TextStyle(color: scheme.tertiary, fontWeight: FontWeight.w600),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          LinearProgressIndicator(value: progress.toDouble()),
+          const SizedBox(height: 4),
+          Text(loc.autoLogAvgProgress(elapsed, total, a?.n ?? 0)),
+          Text(rel == null
+              ? loc.autoLogAvgUncertaintyPending
+              : loc.autoLogAvgUncertainty(QuantityField.formatNumber(
+                  double.parse((rel * 100).toStringAsPrecision(2))))),
+        ],
+      ),
+    );
   }
 
   Widget _buildDoseSourcePicker(AppLocalizations loc) {
@@ -1137,25 +1828,43 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
     final hasDose =
         selected.any((s) => s.channel.type == MeasurementType.doseRate);
     return Scaffold(
-      appBar: AppBar(
-        title: Text(loc.autoLogMenuItem),
-        actions: [
-          // Futás közben nem nyitható meg: a visszatéréskor újratöltött
-          // műszerlista lecserélné a futó lekérdezés csatornáit.
-          IconButton(
-            icon: const Icon(Icons.connected_tv),
-            tooltip: loc.extDisplayTitle,
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const ExternalDisplayScreen()),
-            ),
+      appBar: AppBar(title: Text(loc.autoLogMenuItem)),
+      // A mérés indítása és leállítása mindig kéznél van, görgetés nélkül.
+      bottomNavigationBar: BottomActionBar(actions: [
+        if (_isRunning)
+          BottomAction(
+            icon: Icons.stop_circle,
+            label: loc.stopButton,
+            color: LevelColors.alarm,
+            onTap: _stop,
+          )
+        else
+          BottomAction(
+            icon: Icons.play_circle,
+            label: _starting ? loc.connectingLabel : loc.startButton,
+            color: Theme.of(context).colorScheme.primary,
+            onTap: _starting || selected.isEmpty ? null : _start,
           ),
-          IconButton(
-            icon: const Icon(Icons.sensors),
-            tooltip: loc.instrumentsTooltip,
-            onPressed: _isRunning || _starting ? null : _openInstruments,
+        BottomAction(
+          icon: Icons.fullscreen,
+          label: loc.navFullScreen,
+          onTap: _chartSrc == null ? null : _openFullScreen,
+        ),
+        BottomAction(
+          icon: Icons.connected_tv,
+          label: loc.navExtDisplays,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const ExternalDisplayScreen()),
           ),
-        ],
-      ),
+        ),
+        // Futás közben nem nyitható meg: a visszatéréskor újratöltött
+        // műszerlista lecserélné a futó lekérdezés csatornáit.
+        BottomAction(
+          icon: Icons.sensors,
+          label: loc.instrumentsTooltip,
+          onTap: _isRunning || _starting ? null : _openInstruments,
+        ),
+      ]),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -1232,7 +1941,7 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
                   : (s) => setState(() => _mode = s.first),
             ),
             const SizedBox(height: 12),
-            if (_mode == _TriggerMode.time)
+            if (_mode == _TriggerMode.time) ...[
               TextField(
                 controller: _intervalCtrl,
                 enabled: !_isRunning,
@@ -1240,8 +1949,9 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
                   labelText: loc.intervalSecondsLabel,
                 ),
                 keyboardType: TextInputType.number,
-              )
-            else
+              ),
+              ..._buildAveragingOptions(loc),
+            ] else
               IgnorePointer(
                 ignoring: _isRunning,
                 child: Opacity(
@@ -1254,25 +1964,6 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
                     onUnitChanged: (u) => setState(() => _distanceUnit = u),
                   ),
                 ),
-              ),
-            const SizedBox(height: 24),
-            if (!_isRunning)
-              FilledButton.icon(
-                onPressed: _starting || selected.isEmpty ? null : _start,
-                icon: _starting
-                    ? const SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.play_arrow),
-                label: Text(_starting ? loc.connectingLabel : loc.startButton),
-              )
-            else
-              FilledButton.tonalIcon(
-                onPressed: _stop,
-                icon: const Icon(Icons.stop),
-                label: Text(loc.stopButton),
               ),
             const SizedBox(height: 24),
             if (_chartSrc != null)
@@ -1383,6 +2074,7 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
                       ),
                       const SizedBox(height: 8),
                       Text(loc.capturedPointsLabel(_capturedCount)),
+                      if (_isRunning && _averaging) _buildAveragingStatus(loc),
                       for (final s in _doseSources) ...[
                         if (_doses[s]?.hasData ?? false)
                           Text(
@@ -1400,6 +2092,11 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
                                 color: Theme.of(context).colorScheme.error),
                           ),
                       ],
+                      if (_positionIssue != null)
+                        Text(
+                          _positionIssue!,
+                          style: TextStyle(color: Theme.of(context).colorScheme.error),
+                        ),
                       if (_errorCount > 0)
                         Text(
                           loc.failedReadingsLabel(_errorCount) +
@@ -1413,6 +2110,10 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
                   ),
                 ),
               ),
+            if (_events.isNotEmpty) ...[
+              const SizedBox(height: 16),
+              _buildEventsCard(loc),
+            ],
           ],
         ],
       ),
@@ -1509,6 +2210,63 @@ class _CoordinateDialogState extends State<_CoordinateDialog> {
         ),
         FilledButton(onPressed: _save, child: Text(loc.saveButton)),
       ],
+    );
+  }
+}
+
+
+/// Teljes képernyős műszer üzemmód: csak a kijelző látszik, a rendszer sávjai
+/// elrejtve. Az adatok a futó automatikus mérésből jönnek, a mérés a háttérben
+/// (ezen a képernyőn maradva) tovább fut.
+class _InstrumentFullScreen extends StatefulWidget {
+  const _InstrumentFullScreen({required this.listenable, required this.builder});
+
+  final Listenable listenable;
+  final WidgetBuilder builder;
+
+  @override
+  State<_InstrumentFullScreen> createState() => _InstrumentFullScreenState();
+}
+
+class _InstrumentFullScreenState extends State<_InstrumentFullScreen> {
+  @override
+  void initState() {
+    super.initState();
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+  }
+
+  @override
+  void dispose() {
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    return Scaffold(
+      backgroundColor: const Color(0xFF0B0F0E),
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: ListenableBuilder(
+              listenable: widget.listenable,
+              builder: (context, _) => widget.builder(context),
+            ),
+          ),
+          Positioned(
+            right: 4,
+            bottom: 4,
+            child: SafeArea(
+              child: IconButton(
+                tooltip: loc.autoLogFullScreenExit,
+                icon: const Icon(Icons.fullscreen_exit, color: Colors.white54),
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -227,6 +227,15 @@ class _LedPainter extends CustomPainter {
               lit[p] = color;
             }
           }
+        case LedLayout.valueUnit:
+          if (!hidden) {
+            for (final p in ledTinyPixels(f.text, top: 0, scaleY: 2)) {
+              lit[p] = color;
+            }
+          }
+          for (final p in ledUnitPixels(f.unit, top: 11)) {
+            lit[p] = color;
+          }
         case LedLayout.scroll:
           if (!hidden) {
             scroll = f.text;

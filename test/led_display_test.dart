@@ -70,6 +70,28 @@ void main() {
     expect(LedMeasurementFrame.tryParse('19,0,0,1,1,0,4,a'), isNull);
   });
 
+  test('érték és mértékegység', () {
+    expect(ledUnitText('µSv/h'), 'uSv/h');
+    expect(ledUnitText('Bq/cm²'), 'Bq/cm');
+    final cmd = ledMeasurementCommand(
+      layout: LedLayout.valueUnit,
+      level: LedLevel.normal,
+      blink: false,
+      colorCode: 4,
+      text: '12.3',
+      unit: 'nSv/h',
+    );
+    expect(cmd, '30,3,0,0,4,12.3,nSv/h,a');
+    final f = LedMeasurementFrame.tryParse(cmd)!;
+    expect(f.layout, LedLayout.valueUnit);
+    expect(f.unit, 'nSv/h');
+    expect(f.bars, isEmpty);
+    for (final u in ['nSv/h', 'µSv/h', 'mSv/h', 'µGy/h', 'Bq/kg', 'Bq/cm²', 'cps']) {
+      final px = ledUnitPixels(u);
+      expect(px.every((p) => p.$1 >= 0 && p.$1 < 16 && p.$2 >= 0 && p.$2 < 5), isTrue, reason: u);
+    }
+  });
+
   test('PBKDF2-HMAC-SHA256 (RFC 7914 tesztvektor)', () {
     expect(
       bytesToHex(pbkdf2Sha256('password'.codeUnits, 'salt'.codeUnits, 1)),

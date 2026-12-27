@@ -127,14 +127,8 @@ void main() {
       await tester.pumpAndSettle();
 
       await fillPoint('48', '2');
-      await tester.scrollUntilVisible(
-        find.text('Save and new point'),
-        500,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.tap(
-        find.widgetWithText(OutlinedButton, 'Save and new point'),
-      );
+      // A Mentés + új az alsó sávban van, görgetés nélkül elérhető.
+      await tester.tap(saveAndNew);
       await waitForNewForm();
       await tester.pumpAndSettle();
       final points = await db.getMeasurementPoints(surveyId);

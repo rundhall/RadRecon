@@ -51,7 +51,21 @@ class ExternalDisplay {
   int lastSeenMs = 0;
 
   /// A kijelző jelszóval védett, és a RadRecon kulcsát nem fogadta el.
-  bool refused = false;
+  /// Mikor utasította el utoljára a parancsunkat (E,AUTH), és mikor küldtünk
+  /// neki utoljára. A heartbeat nem bizonyítja az elfogadást: a kijelző minden
+  /// korábbi vezérlőjének küldi, akkor is, ha a mostani parancsokat elutasítja.
+  int lastRefusedMs = 0;
+  int lastSentMs = 0;
+
+  /// Elutasítja-e a parancsainkat: igen, ha a legutóbbi küldésünkre E,AUTH
+  /// jött, vagy a küldés óta még nem telt el 3 másodperc egy friss elutasítás
+  /// után. Ha a küldés után 3 másodpercig nem jön elutasítás, elfogadta.
+  bool get refused {
+    if (lastRefusedMs == 0) return false;
+    if (lastRefusedMs >= lastSentMs) return true;
+    final now = DateTime.now().millisecondsSinceEpoch;
+    return now - lastSentMs < 3000 && lastSentMs - lastRefusedMs < 15000;
+  }
 
   Map<String, dynamic> toJson() => {
         'ip': ip,
@@ -298,6 +312,12 @@ class MeasurementDisplayService extends ChangeNotifier {
     notifyListeners();
     await _save();
     if (this.enabled) await start();
+    // A kép, a szín vagy a villogás váltásakor az elérhető kijelzők azonnal
+    // mutatják, hogyan néz ki (a következő mért érték felülírja).
+    if (layout != null || colorCode != null || alarmBlink != null) {
+      // A villogás csak riasztási szinten látszik: ahhoz riasztó példaérték.
+      await previewSettings(alarm: alarmBlink != null);
+    }
   }
 
   bool isOnline(ExternalDisplay d) => _now() - d.lastSeenMs < onlineMs;
@@ -376,7 +396,6 @@ class MeasurementDisplayService extends ChangeNotifier {
       final d = _accept(ip);
       if (d == null) return;
       d.lastSeenMs = now;
-      d.refused = false;
       for (final part in msg.split(',')) {
         if (part == 'PH=1') _setKind(d, ExternalDisplayKind.phone);
         if (part.startsWith('BAT=')) d.batteryMv = int.tryParse(part.substring(4));
@@ -394,7 +413,7 @@ class MeasurementDisplayService extends ChangeNotifier {
       final d = _accept(ip);
       if (d == null) return;
       d.lastSeenMs = now;
-      d.refused = true;
+      d.lastRefusedMs = now;
       if (d.id == null && d.kind == ExternalDisplayKind.led) unawaited(_resolveId(d));
     } else if (msg.startsWith('E,STALE,')) {
       final floor = int.tryParse(msg.substring(8));
@@ -461,6 +480,7 @@ class MeasurementDisplayService extends ChangeNotifier {
   Future<bool> _send(String ip, String command) async {
     final target = InternetAddress.tryParse(ip);
     if (target == null) return false;
+    _find(ip)?.lastSentMs = _now();
     try {
       final socket = await (_tx ??= _bindSender());
       final data = utf8.encode(_sign(ip, command));
@@ -569,6 +589,29 @@ class MeasurementDisplayService extends ChangeNotifier {
     await _save();
   }
 
+  /// Állapot-próba: üres csomag minden kijelzőnek. A jelszavas kijelző erre
+  /// E,AUTH-tal felel, ha nem ismerjük a kulcsát, így a lista pontos marad.
+  Future<void> probeAll() async {
+    await start();
+    for (final d in List.of(displays)) {
+      await _send(d.ip, ' ');
+    }
+  }
+
+  /// Az automatikus mérés leállt: a mért értéket mutató kijelzők elsötétülnek,
+  /// hogy ne maradjon rajtuk régi adat. A tábla, ha kint van, marad.
+  Future<void> clearMeasurement() async {
+    final had = _lastCommand != null || _lastSentMs > 0;
+    _lastCommand = null;
+    _lastSentMs = 0;
+    _lastLevel = LedLevel.normal;
+    if (!enabled || !had) return;
+    for (final d in List.of(displays)) {
+      if (_signIps.contains(d.ip)) continue;
+      await _send(d.ip, _blankSign);
+    }
+  }
+
   /// A kép be- vagy kikapcsolása (a kijelző hálózaton marad).
   Future<void> setPower(ExternalDisplay d, bool on) async {
     d.on = on;
@@ -615,17 +658,19 @@ class MeasurementDisplayService extends ChangeNotifier {
     final hex = await deriveDisplayKey(password, id);
     final previous = _keys[id];
     _keys[id] = hex;
-    d.refused = false;
     _refusedRetryMs.remove(d.ip);
-    // A kijelző egy aláírt próbára heartbeattel (a telefon köszönéssel) felel,
-    // rossz kulcsra E,AUTH-tal. A LED-kijelző heartbeatje 4-6 másodpercenként jön.
+    // Rossz kulcsra a kijelző azonnal E,AUTH-ot küld. Ha 3 másodpercig nem
+    // jön, a kulcs jó; hogy egyáltalán elérhető-e, azt a heartbeat (LED:
+    // 4-6 másodpercenként) vagy a telefon köszönése mutatja.
     final sentAt = _now();
     await _send(d.ip, ' ');
-    for (var i = 0; i < 32 && !d.refused && d.lastSeenMs < sentAt; i++) {
+    for (var i = 0; i < 28; i++) {
       await Future<void>.delayed(const Duration(milliseconds: 250));
+      if (d.lastRefusedMs >= sentAt) break;
+      if (i >= 12 && d.lastSeenMs >= sentAt) break;
       if (i == 8) await _send(d.ip, ' ');
     }
-    if (d.refused) {
+    if (d.lastRefusedMs >= sentAt) {
       if (previous == null) {
         _keys.remove(id);
       } else {
@@ -667,6 +712,7 @@ class MeasurementDisplayService extends ChangeNotifier {
       bars: layout == LedLayout.valueBars
           ? ledBars(s.history, warning: s.warning, alarm: s.alarm)
           : '',
+      unit: s.unit,
     );
   }
 
@@ -697,16 +743,26 @@ class MeasurementDisplayService extends ChangeNotifier {
     }
   }
 
-  /// Próbakép egy kijelzőre: a beállított képpel egy példaértéket mutat.
-  Future<void> sendTest(ExternalDisplay d) async {
+  /// Próbakép minden elérhető kijelzőre, amelyen nincs kint tábla.
+  Future<void> previewSettings({bool alarm = false}) async {
     await start();
-    const sample = [0.11, 0.12, 0.13, 0.12, 0.14, 0.16, 0.19, 0.22, 0.25, 0.27,
-        0.3, 0.34, 0.31, 0.28, 0.24, 0.21];
+    for (final d in List.of(displays)) {
+      if (!isOnline(d) || _signIps.contains(d.ip)) continue;
+      await sendTest(d, alarm: alarm);
+    }
+  }
+
+  /// Próbakép egy kijelzőre: a beállított képpel egy példaértéket mutat.
+  Future<void> sendTest(ExternalDisplay d, {bool alarm = false}) async {
+    await start();
+    final value = alarm ? 0.34 : 0.21;
+    final sample = [0.11, 0.12, 0.13, 0.12, 0.14, 0.16, 0.19, 0.22, 0.25, 0.27,
+        0.3, 0.34, 0.31, 0.28, 0.24, value];
     await _send(
       d.ip,
-      commandFor(const LedSnapshot(
-        value: 0.21,
-        reading: '0.21',
+      commandFor(LedSnapshot(
+        value: value,
+        reading: alarm ? '0.34' : '0.21',
         unit: 'µSv/h',
         history: sample,
         warning: 0.25,

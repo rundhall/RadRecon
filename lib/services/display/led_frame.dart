@@ -11,7 +11,10 @@ import 'dart:math' as math;
 ///    görgetőn bármi (vessző és kis `a` nélkül: az zárja a parancsot)
 ///  - oszlopok: 16 karakter, a legrégebbi elöl: `0`..`8` normál, `A`..`I`
 ///    sárga, `J`..`R` piros oszlop, 0..8 pixel magas
-enum LedLayout { valueBars, bigValue, scroll }
+///  - a 3-as képen az oszlopok helyén a mértékegység ([ledUnitText])
+///
+/// Új kép csak a végére kerülhet: a sorszáma megy a kijelzőre és a mentésbe.
+enum LedLayout { valueBars, bigValue, scroll, valueUnit }
 
 enum LedLevel { normal, warning, alarm }
 
@@ -102,8 +105,14 @@ String ledMeasurementCommand({
   required int colorCode,
   required String text,
   String bars = '',
+  String unit = '',
 }) {
-  final tail = layout == LedLayout.valueBars && bars.isNotEmpty ? ',$bars' : '';
+  final u = ledUnitText(unit);
+  final tail = switch (layout) {
+    LedLayout.valueBars when bars.isNotEmpty => ',$bars',
+    LedLayout.valueUnit when u.isNotEmpty => ',$u',
+    _ => '',
+  };
   return '30,${layout.index},${level.index},${blink ? 1 : 0},'
       '${colorCode.clamp(1, 10)},$text$tail,a';
 }
@@ -120,6 +129,7 @@ class LedMeasurementFrame {
     required this.colorCode,
     required this.text,
     this.bars = const [],
+    this.unit = '',
   });
 
   final LedLayout layout;
@@ -128,6 +138,9 @@ class LedMeasurementFrame {
   final int colorCode;
   final String text;
   final List<LedBar> bars;
+
+  /// A [LedLayout.valueUnit] képen a mértékegység, a kijelző betűivel.
+  final String unit;
 
   /// `null`, ha nem 30-as parancs vagy hibás.
   static LedMeasurementFrame? tryParse(String command) {
@@ -139,11 +152,12 @@ class LedMeasurementFrame {
     final level = int.tryParse(p[2]);
     final blink = int.tryParse(p[3]);
     final color = int.tryParse(p[4]);
-    if (mode == null || mode < 0 || mode > 2) return null;
+    if (mode == null || mode < 0 || mode >= LedLayout.values.length) return null;
     if (level == null || level < 0 || level > 2) return null;
     if (blink == null || color == null || color < 1 || color > 10) return null;
     final bars = <LedBar>[];
-    if (p.length > 6) {
+    final layout = LedLayout.values[mode];
+    if (p.length > 6 && layout != LedLayout.valueUnit) {
       for (final r in p[6].runes.take(ledColumns)) {
         if (r >= 0x30 && r <= 0x38) {
           bars.add((height: r - 0x30, level: LedLevel.normal));
@@ -155,12 +169,13 @@ class LedMeasurementFrame {
       }
     }
     return LedMeasurementFrame(
-      layout: LedLayout.values[mode],
+      layout: layout,
       level: LedLevel.values[level],
       blink: blink == 1,
       colorCode: color,
       text: p[5],
       bars: bars,
+      unit: layout == LedLayout.valueUnit && p.length > 6 ? ledUnitText(p[6]) : '',
     );
   }
 }
@@ -208,6 +223,87 @@ List<(int, int)> ledTinyPixels(String text, {int top = 0, int scaleY = 1}) {
       }
     }
     x += g.length + 1;
+  }
+  return out;
+}
+
+/// A mértékegység 3×5-ös betűi (firmware 1.1.24), oszloponként, a 0. bit a
+/// felső sor. A kisbetűk az 1-4. sorban vannak.
+const Map<String, List<int>> ledUnitFont = {
+  'n': [0x1E, 0x02, 0x1C],
+  'u': [0x1E, 0x10, 0x1E],
+  'm': [0x1E, 0x06, 0x1E],
+  'v': [0x06, 0x18, 0x06],
+  'h': [0x1F, 0x04, 0x18],
+  'y': [0x16, 0x08, 0x06],
+  'c': [0x1C, 0x14, 0x14],
+  'p': [0x1E, 0x0A, 0x0E],
+  's': [0x14, 0x12, 0x0A],
+  'q': [0x0E, 0x0A, 0x1E],
+  'k': [0x1F, 0x04, 0x1B],
+  'g': [0x0E, 0x0A, 0x1E],
+  'i': [0x1D],
+  'S': [0x17, 0x15, 0x1D],
+  'G': [0x1F, 0x11, 0x1D],
+  'B': [0x1F, 0x15, 0x0A],
+  'M': [0x1F, 0x02, 0x1F],
+  'C': [0x0E, 0x11, 0x11],
+  'R': [0x1F, 0x05, 0x1A],
+  'T': [0x01, 0x1F, 0x01],
+  '/': [0x10, 0x0C, 0x03],
+};
+
+/// A mértékegység a kijelző betűivel: a µ `u` lesz, a többi ismeretlen jel
+/// (pl. a ²) kimarad, legfeljebb 8 betű.
+String ledUnitText(String unit) {
+  final buf = StringBuffer();
+  var n = 0;
+  for (final r in unit.runes) {
+    var c = String.fromCharCode(r);
+    if (c == 'µ' || c == 'μ') c = 'u';
+    if (!ledUnitFont.containsKey(c)) continue;
+    buf.write(c);
+    if (++n == 8) break;
+  }
+  return buf.toString();
+}
+
+/// A mértékegység pixelei (x, sor) középre igazítva, mint a firmware-ben. A
+/// perjel előtt nincs köz, utána a következő betű szárával közös oszlopa van
+/// (így fér ki az `nSv/h` 16 oszlopba); ha így sem fér ki, köz nélkül.
+List<(int, int)> ledUnitPixels(String unit, {int top = 0}) {
+  final glyphs = ledUnitText(unit).split('').where((c) => c.isNotEmpty).toList();
+  final gaps = <int>[];
+  for (var i = 1; i < glyphs.length; i++) {
+    final prev = glyphs[i - 1];
+    final cur = glyphs[i];
+    if (prev == '/' && ledUnitFont[cur]!.first == 0x1F) {
+      gaps.add(-1);
+    } else if (prev == '/' || cur == '/') {
+      gaps.add(0);
+    } else {
+      gaps.add(1);
+    }
+  }
+  int total() =>
+      glyphs.fold<int>(0, (s, c) => s + ledUnitFont[c]!.length) +
+      gaps.fold<int>(0, (s, g) => s + g);
+  if (total() > ledColumns) {
+    for (var i = 0; i < gaps.length; i++) {
+      if (gaps[i] > 0) gaps[i] = 0;
+    }
+  }
+  var x = math.max(0, (ledColumns - total()) ~/ 2);
+  final out = <(int, int)>[];
+  for (var i = 0; i < glyphs.length; i++) {
+    if (i > 0) x += gaps[i - 1];
+    final g = ledUnitFont[glyphs[i]]!;
+    for (var cx = 0; cx < g.length; cx++) {
+      for (var row = 0; row < 5; row++) {
+        if (g[cx] & (1 << row) != 0) out.add((x + cx, top + row));
+      }
+    }
+    x += g.length;
   }
   return out;
 }

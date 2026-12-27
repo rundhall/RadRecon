@@ -3332,7 +3332,7 @@
   "@autoLogDoseSourceLabel": {},
   "autoLogDoseSourceHelper": "Csak ennek a műszernek a dózisa kerül a személyekhez. A többi dózisa csak a mérés alatt látszik.",
   "@autoLogDoseSourceHelper": {},
-  "autoLogDoseSourceLine": "{channel}: {dose}",
+  "autoLogDoseSourceLine": "Összegyűlt dózis ({channel}): {dose}",
   "@autoLogDoseSourceLine": {
     "placeholders": {
       "channel": {
@@ -3343,7 +3343,7 @@
       }
     }
   },
-  "autoLogDoseSavedMark": " · mentésre kerül",
+  "autoLogDoseSavedMark": " · leálláskor a személyekhez mentődik",
   "@autoLogDoseSavedMark": {},
   "mapTimeFilterTooltip": "Időszűrő",
   "@mapTimeFilterTooltip": {},
@@ -3786,5 +3786,271 @@
   "signTextSizeTall": "magas",
   "@signTextSizeTall": {},
   "signTextSizeLarge": "nagy",
-  "@signTextSizeLarge": {}
+  "@signTextSizeLarge": {},
+  "autoLogEventsTitle": "Események",
+  "@autoLogEventsTitle": {},
+  "autoLogEventsClear": "Események törlése",
+  "@autoLogEventsClear": {},
+  "autoLogEventsShowAll": "Mind a {count} esemény",
+  "@autoLogEventsShowAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "autoLogEventsShowLess": "Kevesebb",
+  "@autoLogEventsShowLess": {},
+  "autoLogEventStart": "Mérés indítva, {count} csatorna",
+  "@autoLogEventStart": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "autoLogEventStop": "Mérés leállítva, {count} rögzített pont",
+  "@autoLogEventStop": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "autoLogEventAlarm": "Riasztási szint túllépve: {channel}, {value}",
+  "@autoLogEventAlarm": {
+    "placeholders": {
+      "channel": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "autoLogEventWarning": "Figyelmeztetési szint túllépve: {channel}, {value}",
+  "@autoLogEventWarning": {
+    "placeholders": {
+      "channel": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "autoLogEventNormal": "Normál szinten: {channel}, {value}",
+  "@autoLogEventNormal": {
+    "placeholders": {
+      "channel": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "autoLogEventReadError": "Olvasási hiba: {instrument}: {message}",
+  "@autoLogEventReadError": {
+    "placeholders": {
+      "instrument": {
+        "type": "String"
+      },
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "autoLogEventRecovered": "Kapcsolat helyreállt: {instrument} ({count} sikertelen olvasás után)",
+  "@autoLogEventRecovered": {
+    "placeholders": {
+      "instrument": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "autoLogEventWifiBound": "A wifin nincs internet: a műszer forgalma a wifin marad, nem a mobilneten.",
+  "@autoLogEventWifiBound": {},
+  "autoLogFullScreen": "Teljes képernyős műszer",
+  "@autoLogFullScreen": {},
+  "autoLogFullScreenExit": "Kilépés a teljes képernyőből",
+  "@autoLogFullScreenExit": {},
+  "navDocuments": "Dokuk",
+  "@navDocuments": {},
+  "navWarningSign": "Kijelzés",
+  "@navWarningSign": {},
+  "navExtDisplays": "Kijelzők",
+  "@navExtDisplays": {},
+  "navPhoneDisplay": "Telefon kijelző",
+  "@navPhoneDisplay": {},
+  "phoneDisplayNormalStyle": "Telefonos kép",
+  "@phoneDisplayNormalStyle": {},
+  "phoneDisplayLedStyle": "LED-es kép",
+  "@phoneDisplayLedStyle": {},
+  "signPresetAdd": "Hozzáadás",
+  "@signPresetAdd": {},
+  "signPresetEditTitle": "Gyakori szöveg",
+  "@signPresetEditTitle": {},
+  "signPresetEditHint": "Koppintásra beíródik, az × törli, hosszan nyomva szerkeszthető.",
+  "@signPresetEditHint": {},
+  "signPresetDeleted": "Törölve: {text}",
+  "signPresetUndo": "Visszavonás",
+  "@signPresetDeleted": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "@signPresetUndo": {},
+  "autoLogEventsCopy": "Másolás a vágólapra",
+  "@autoLogEventsCopy": {},
+  "autoLogEventsCopied": "Az események a vágólapra kerültek.",
+  "@autoLogEventsCopied": {},
+  "autoLogEventsShare": "Küldés (e-mail, üzenet, fájl)",
+  "@autoLogEventsShare": {},
+  "autoLogEventsFileTitle": "RadRecon – automatikus mérés eseményei",
+  "@autoLogEventsFileTitle": {},
+  "navFullScreen": "Műszer",
+  "@navFullScreen": {},
+  "navSaveAndNew": "Mentés + új",
+  "@navSaveAndNew": {},
+  "navAutoLog": "Auto mérés",
+  "@navAutoLog": {},
+  "navProtocol": "Jegyzőkönyv",
+  "@navProtocol": {},
+  "navSearching": "Keresés…",
+  "@navSearching": {},
+  "navAddIp": "IP-cím",
+  "@navAddIp": {},
+  "navNewCompany": "Új cég",
+  "@navNewCompany": {},
+  "navCompanyFromFile": "Fájlból",
+  "@navCompanyFromFile": {},
+  "extDisplayLayoutValueUnit": "Érték és mértékegység",
+  "extDisplayLayoutValueUnitHint": "Felül nagy betűkkel az érték, alatta a mértékegység (pl. nSv/h).",
+  "@extDisplayLayoutValueUnit": {},
+  "@extDisplayLayoutValueUnitHint": {},
+  "autoLogEventFirstValue": "Első érték megérkezett: {value}",
+  "@autoLogEventFirstValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "autoLogAvgSwitch": "Átlagolt mentés",
+  "@autoLogAvgSwitch": {},
+  "autoLogAvgSwitchHint": "Nem minden leolvasást ment, hanem az átlagot a bizonytalansággal. Az átlagolás alatt maradj egy helyben.",
+  "@autoLogAvgSwitchHint": {},
+  "autoLogAvgFixed": "Fix idő",
+  "@autoLogAvgFixed": {},
+  "autoLogAvgPrecision": "Cél pontosság",
+  "@autoLogAvgPrecision": {},
+  "autoLogAvgSecondsLabel": "Átlagolási idő (másodperc)",
+  "@autoLogAvgSecondsLabel": {},
+  "autoLogAvgTargetLabel": "Cél bizonytalanság (k=2), %",
+  "@autoLogAvgTargetLabel": {},
+  "autoLogAvgMaxLabel": "Legfeljebb (másodperc)",
+  "@autoLogAvgMaxLabel": {},
+  "autoLogAvgInvalid": "Az átlagolási idő legalább {seconds} másodperc legyen (5 s és az időköz kétszerese), a cél bizonytalanság 0,5 és 100 % között.",
+  "@autoLogAvgInvalid": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "autoLogAvgStayStill": "Átlagolás folyik – ne mozogj a műszerrel!",
+  "@autoLogAvgStayStill": {},
+  "autoLogAvgProgress": "Átlagolás: {elapsed} / {total} s · {count} leolvasás",
+  "@autoLogAvgProgress": {
+    "placeholders": {
+      "elapsed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "autoLogAvgUncertainty": "Bizonytalanság most: ±{percent} % (k=2)",
+  "@autoLogAvgUncertainty": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "autoLogAvgUncertaintyPending": "Bizonytalanság: még kevés a leolvasás",
+  "@autoLogAvgUncertaintyPending": {},
+  "autoLogAvgStartFixed": "Átlagolt mentés: {seconds} másodpercenként egy átlag-pont",
+  "@autoLogAvgStartFixed": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "autoLogAvgStartTarget": "Átlagolt mentés: ±{percent} % (k=2) eléréséig, legfeljebb {seconds} s-ig",
+  "@autoLogAvgStartTarget": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "autoLogAvgSaved": "Átlag mentve ({channel}): {value} (1σ, n={count}, {seconds} s)",
+  "@autoLogAvgSaved": {
+    "placeholders": {
+      "channel": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "autoLogAvgTargetMissed": "A cél pontosság {seconds} s alatt nem jött ki, az átlag így is mentve.",
+  "@autoLogAvgTargetMissed": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "autoLogAvgMoved": "Elmozdulás átlagolás közben: {instrument}, kb. {meters} m",
+  "@autoLogAvgMoved": {
+    "placeholders": {
+      "instrument": {
+        "type": "String"
+      },
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "autoLogAvgMovedNote": "Átlagolás közben kb. {meters} m elmozdulás",
+  "@autoLogAvgMovedNote": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  }
 }

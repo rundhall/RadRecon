@@ -4437,11 +4437,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String autoLogDoseSourceLine(String channel, String dose) {
-    return '$channel: $dose';
+    return 'Dose cumulée ($channel) : $dose';
   }
 
   @override
-  String get autoLogDoseSavedMark => ' · enregistrée';
+  String get autoLogDoseSavedMark =>
+      ' · enregistrée pour les personnes à l’arrêt';
 
   @override
   String get mapTimeFilterTooltip => 'Filtre temporel';
@@ -5003,4 +5004,223 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get signTextSizeLarge => 'grande';
+
+  @override
+  String get autoLogEventsTitle => 'Événements';
+
+  @override
+  String get autoLogEventsClear => 'Effacer les événements';
+
+  @override
+  String autoLogEventsShowAll(int count) {
+    return 'Les $count événements';
+  }
+
+  @override
+  String get autoLogEventsShowLess => 'Moins';
+
+  @override
+  String autoLogEventStart(int count) {
+    return 'Mesure démarrée, $count canaux';
+  }
+
+  @override
+  String autoLogEventStop(int count) {
+    return 'Mesure arrêtée, $count points enregistrés';
+  }
+
+  @override
+  String autoLogEventAlarm(String channel, String value) {
+    return 'Niveau d’alarme dépassé : $channel, $value';
+  }
+
+  @override
+  String autoLogEventWarning(String channel, String value) {
+    return 'Niveau d’avertissement dépassé : $channel, $value';
+  }
+
+  @override
+  String autoLogEventNormal(String channel, String value) {
+    return 'Retour à la normale : $channel, $value';
+  }
+
+  @override
+  String autoLogEventReadError(String instrument, String message) {
+    return 'Erreur de lecture : $instrument : $message';
+  }
+
+  @override
+  String autoLogEventRecovered(String instrument, int count) {
+    return 'Connexion rétablie : $instrument (après $count lectures échouées)';
+  }
+
+  @override
+  String get autoLogEventWifiBound =>
+      'Le Wi-Fi n’a pas d’internet : le trafic de l’instrument reste sur le Wi-Fi, pas sur les données mobiles.';
+
+  @override
+  String get autoLogFullScreen => 'Instrument plein écran';
+
+  @override
+  String get autoLogFullScreenExit => 'Quitter le plein écran';
+
+  @override
+  String get navDocuments => 'Docs';
+
+  @override
+  String get navWarningSign => 'Affichage';
+
+  @override
+  String get navExtDisplays => 'Afficheurs';
+
+  @override
+  String get navPhoneDisplay => 'Téléphone afficheur';
+
+  @override
+  String get phoneDisplayNormalStyle => 'Vue téléphone';
+
+  @override
+  String get phoneDisplayLedStyle => 'Vue LED';
+
+  @override
+  String get signPresetAdd => 'Ajouter';
+
+  @override
+  String get signPresetEditTitle => 'Texte fréquent';
+
+  @override
+  String get signPresetEditHint =>
+      'Touchez pour l’utiliser, × supprime, maintenez pour modifier.';
+
+  @override
+  String signPresetDeleted(String text) {
+    return 'Supprimé : $text';
+  }
+
+  @override
+  String get signPresetUndo => 'Annuler';
+
+  @override
+  String get autoLogEventsCopy => 'Copier dans le presse-papiers';
+
+  @override
+  String get autoLogEventsCopied => 'Événements copiés dans le presse-papiers.';
+
+  @override
+  String get autoLogEventsShare => 'Envoyer (e-mail, message, fichier)';
+
+  @override
+  String get autoLogEventsFileTitle =>
+      'RadRecon – événements de l’enregistrement automatique';
+
+  @override
+  String get navFullScreen => 'Instrument';
+
+  @override
+  String get navSaveAndNew => 'Enreg. + nouveau';
+
+  @override
+  String get navAutoLog => 'Auto';
+
+  @override
+  String get navProtocol => 'Rapport';
+
+  @override
+  String get navSearching => 'Recherche…';
+
+  @override
+  String get navAddIp => 'Adresse IP';
+
+  @override
+  String get navNewCompany => 'Nouvelle entreprise';
+
+  @override
+  String get navCompanyFromFile => 'Depuis un fichier';
+
+  @override
+  String get extDisplayLayoutValueUnit => 'Valeur et unité';
+
+  @override
+  String get extDisplayLayoutValueUnitHint =>
+      'La valeur en grand, l’unité en dessous (p. ex. nSv/h).';
+
+  @override
+  String autoLogEventFirstValue(String value) {
+    return 'Première valeur reçue : $value';
+  }
+
+  @override
+  String get autoLogAvgSwitch => 'Enregistrement moyenné';
+
+  @override
+  String get autoLogAvgSwitchHint =>
+      'Enregistre la moyenne avec son incertitude au lieu de chaque lecture. Restez immobile pendant la moyenne.';
+
+  @override
+  String get autoLogAvgFixed => 'Durée fixe';
+
+  @override
+  String get autoLogAvgPrecision => 'Précision visée';
+
+  @override
+  String get autoLogAvgSecondsLabel => 'Durée de moyenne (secondes)';
+
+  @override
+  String get autoLogAvgTargetLabel => 'Incertitude visée (k=2), %';
+
+  @override
+  String get autoLogAvgMaxLabel => 'Au plus (secondes)';
+
+  @override
+  String autoLogAvgInvalid(int seconds) {
+    return 'La durée de moyenne doit être d’au moins $seconds secondes (5 s et deux fois l’intervalle), l’incertitude visée entre 0,5 et 100 %.';
+  }
+
+  @override
+  String get autoLogAvgStayStill =>
+      'Moyenne en cours – ne bougez pas l’instrument !';
+
+  @override
+  String autoLogAvgProgress(int elapsed, int total, int count) {
+    return 'Moyenne : $elapsed / $total s · $count lectures';
+  }
+
+  @override
+  String autoLogAvgUncertainty(String percent) {
+    return 'Incertitude actuelle : ±$percent % (k=2)';
+  }
+
+  @override
+  String get autoLogAvgUncertaintyPending =>
+      'Incertitude : pas encore assez de lectures';
+
+  @override
+  String autoLogAvgStartFixed(int seconds) {
+    return 'Enregistrement moyenné : un point moyen toutes les $seconds secondes';
+  }
+
+  @override
+  String autoLogAvgStartTarget(String percent, int seconds) {
+    return 'Enregistrement moyenné : jusqu’à ±$percent % (k=2), au plus $seconds s';
+  }
+
+  @override
+  String autoLogAvgSaved(String channel, String value, int count, int seconds) {
+    return 'Moyenne enregistrée ($channel) : $value (1σ, n=$count, $seconds s)';
+  }
+
+  @override
+  String autoLogAvgTargetMissed(int seconds) {
+    return 'La précision visée n’a pas été atteinte en $seconds s ; la moyenne a tout de même été enregistrée.';
+  }
+
+  @override
+  String autoLogAvgMoved(String instrument, int meters) {
+    return 'Déplacement pendant la moyenne : $instrument, environ $meters m';
+  }
+
+  @override
+  String autoLogAvgMovedNote(int meters) {
+    return 'Déplacement d’environ $meters m pendant la moyenne';
+  }
 }

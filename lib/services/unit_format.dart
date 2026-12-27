@@ -10,6 +10,15 @@ String _fmt(double v) {
   return v.toStringAsFixed(3);
 }
 
+/// Kijelzéshez: legfeljebb 4 tizedes, de nagyon kicsi (0,001 alatti) vagy
+/// nagyon nagy (millió feletti) értéknél tudományos alak, hogy például
+/// 60 nSv/h Sv/h-ban ne 0.0000 legyen.
+String formatSmartNumber(double v) {
+  final a = v.abs();
+  if (a != 0 && (a < 0.001 || a >= 1e6)) return v.toStringAsExponential(3);
+  return '${double.parse(v.toStringAsFixed(4))}';
+}
+
 String formatDoseRateUSvH(double microSvPerHour) {
   final u = DoseUnitController.current;
   return '${_fmt(u.fromMicroSvPerHour(microSvPerHour))} ${u.symbol}';

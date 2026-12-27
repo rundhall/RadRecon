@@ -38,6 +38,7 @@ import 'measurement_entry_screen.dart';
 import 'session_person_link_screen.dart';
 import 'survey_map_screen.dart';
 import 'sample_analysis_screen.dart';
+import '../widgets/bottom_action_bar.dart';
 
 enum _ListMenuAction {
   editSurveyDetails,
@@ -747,17 +748,6 @@ class _MeasurementListScreenState extends State<MeasurementListScreen> {
           ],
         ),
         actions: [
-         
-          IconButton(
-            icon: const Icon(Icons.map_outlined),
-            tooltip: loc.mapTitle,
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) =>
-                    SurveyMapScreen(surveySessionId: widget.surveySessionId),
-              ),
-            ),
-          ),
           if (_isExporting || _isExchanging)
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 16),
@@ -788,20 +778,6 @@ class _MeasurementListScreenState extends State<MeasurementListScreen> {
                   ),
                 ),
         
-                PopupMenuItem(
-                  value: _ListMenuAction.sessionPersons,
-                  child: ListTile(
-                    leading: const Icon(Icons.people_outline),
-                    title: Text(loc.sessionPersonsTitle),
-                  ),
-                ),
-                PopupMenuItem(
-                  value: _ListMenuAction.autoLog,
-                  child: ListTile(
-                    leading: const Icon(Icons.radar),
-                    title: Text(loc.autoLogMenuItem),
-                  ),
-                ),
                 const PopupMenuDivider(),
                 PopupMenuItem(
                   value: _ListMenuAction.distanceTool,
@@ -854,13 +830,6 @@ class _MeasurementListScreenState extends State<MeasurementListScreen> {
                       title: Text(loc.closeSurveyTitle),
                     ),
                   ),
-                PopupMenuItem(
-                  value: _ListMenuAction.exportProtocol,
-                  child: ListTile(
-                    leading: const Icon(Icons.description_outlined),
-                    title: Text(loc.exportProtocolMenuItem),
-                  ),
-                ),
                 const PopupMenuDivider(),
                 PopupMenuItem(
                   value: _ListMenuAction.exportJsonData,
@@ -1086,6 +1055,36 @@ class _MeasurementListScreenState extends State<MeasurementListScreen> {
           );
         },
       ),
+      // A terepen leggyakrabban használt eszközök alul, felirattal; a többi a
+      // ⋮ menüben.
+      bottomNavigationBar: BottomActionBar(actions: [
+        BottomAction(
+          icon: Icons.map_outlined,
+          label: loc.mapTitle,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => SurveyMapScreen(surveySessionId: widget.surveySessionId),
+            ),
+          ),
+        ),
+        BottomAction(
+          icon: Icons.radar,
+          label: loc.navAutoLog,
+          onTap: () => _handleMenuAction(_ListMenuAction.autoLog),
+        ),
+        BottomAction(
+          icon: Icons.people_outline,
+          label: loc.personsTooltip,
+          onTap: () => _handleMenuAction(_ListMenuAction.sessionPersons),
+        ),
+        BottomAction(
+          icon: Icons.description_outlined,
+          label: loc.navProtocol,
+          onTap: _isExporting || _isExchanging
+              ? null
+              : () => _handleMenuAction(_ListMenuAction.exportProtocol),
+        ),
+      ]),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _openEntryScreen(),
         icon: const Icon(Icons.add),

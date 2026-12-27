@@ -72,10 +72,10 @@ class _CompanyDocumentListScreenState extends State<CompanyDocumentListScreen> {
     final loc = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(title: Text(loc.companyDocumentsTooltip)),
-      floatingActionButton: FloatingActionButton(
-        tooltip: loc.companyDocumentNew,
+      floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _open(),
-        child: const Icon(Icons.add),
+        icon: const Icon(Icons.add),
+        label: Text(loc.companyDocumentNew),
       ),
       body: FutureBuilder<List<CompanyDocument>>(
         future: _future,

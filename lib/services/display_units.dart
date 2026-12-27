@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/measurement_point.dart';
 import '../models/measurement_type.dart';
 import '../models/unit_catalog.dart';
+import 'unit_format.dart';
 
 /// A tárolt (kanonikus) mértékegységek. Az adatbázisban, a CSV/JSON
 /// exportban és a mentésben mindig ezek szerepelnek; a megjelenítési egység
@@ -135,6 +136,6 @@ String displayValueText(MeasurementPoint p) {
   final shown = displayValueOf(p);
   final v = shown.value == null
       ? '—'
-      : '${double.parse(shown.value!.toStringAsFixed(4))}';
+      : formatSmartNumber(shown.value!);
   return '$v ${shown.unit}';
 }

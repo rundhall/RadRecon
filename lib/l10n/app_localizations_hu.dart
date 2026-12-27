@@ -4600,7 +4600,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get extDisplayPortBusy =>
-      'A 6328-as port foglalt, a kijelzők visszajelzése nem érkezik meg. Valószínűleg ezen a telefonon fut a TimerSidekick vagy a MatchSidekick; zárd be, és nyisd meg újra ezt az oldalt.';
+      'A 6328-as port foglalt, a kijelzők visszajelzése nem érkezik meg. Valószínűleg ezen a telefonon fut a TimerSidekick vagy a MatchSidekick: zárd be, vagy a TimerSidekickben állítsd a Beállítások > Háttérben pontot Automatikusra vagy Mindig leállra, majd nyisd meg újra ezt az oldalt.';
 
   @override
   String get extDisplaySearch => 'Keresés';
@@ -4705,7 +4705,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get phoneDisplayPortBusy =>
-      'A 6327-es port foglalt: egy másik app kijelző módban van ezen a telefonon.';
+      'A 6327-es port foglalt: egy másik app (TimerSidekick vagy MatchSidekick) kijelző módban van ezen a telefonon. Lépj ki ott a kijelző módból, vagy zárd be az appot.';
 
   @override
   String phoneDisplayConnected(String ip) {
@@ -5184,4 +5184,74 @@ class AppLocalizationsHu extends AppLocalizations {
   String autoLogAvgMovedNote(int meters) {
     return 'Átlagolás közben kb. $meters m elmozdulás';
   }
+
+  @override
+  String get simShot => 'Támadóidő';
+
+  @override
+  String get simGame => 'Játékidő';
+
+  @override
+  String get simScore => 'Eredmény';
+
+  @override
+  String get simExclusions => 'Kiállítások';
+
+  @override
+  String get simTimeout => 'Időkérés';
+
+  @override
+  String get simLap => 'Köridő';
+
+  @override
+  String get simTotal => 'Összidő';
+
+  @override
+  String get simLaps => 'Körök';
+
+  @override
+  String get simTimeOfDay => 'Pontos idő';
+
+  @override
+  String get bgSectionTitle => 'Háttérben';
+
+  @override
+  String get bgAutomatic => 'Automatikus (alapértelmezett)';
+
+  @override
+  String get bgAutomaticHint =>
+      'A futó automatikus mérés háttérben is gyűjti az adatokat és frissíti a kijelzőket. Mérés nélkül a kijelzők portja felszabadul, így ugyanezen a telefonon a TimerSidekick vagy a MatchSidekick is elérheti a kijelzőket.';
+
+  @override
+  String get bgAlwaysStop => 'Mindig leáll';
+
+  @override
+  String get bgAlwaysStopHint =>
+      'Háttérbe kerüléskor vagy a képernyő lezárásakor az automatikus mérés leáll, és a kijelzők portja felszabadul.';
+
+  @override
+  String get bgAlwaysRun => 'Mindig fut tovább';
+
+  @override
+  String get bgAlwaysRunHint =>
+      'A kijelzők portja háttérben sem szabadul fel. Ilyenkor ugyanezen a telefonon a TimerSidekick és a MatchSidekick nem éri el a kijelzőket.';
+
+  @override
+  String get bgPhoneNote =>
+      'A telefon rendszere a háttérben lévő appot egy idő után felfüggesztheti, főleg iPhone-on. Hosszú méréshez tartsd előtérben az appot.';
+
+  @override
+  String get signPreview => 'Előnézet';
+
+  @override
+  String get signPreviewTooltip =>
+      'A beállított tábla teljes képernyőn ezen a telefonon, kiküldés előtt';
+
+  @override
+  String get signPreviewHint =>
+      'Így fog kinézni a kijelzőkön. Koppints a bezáráshoz.';
+
+  @override
+  String get displaysPurpose =>
+      'Ugyanazon a LAN- vagy WiFi-hálózaton lévő LED-kijelzőkön vagy kijelzőként futó telefonokon figyelmeztető információt tehetsz ki a helyszínen lévőknek, automatikus adatlekérdezésnél pedig a mért érték jelenik meg rajtuk.';
 }

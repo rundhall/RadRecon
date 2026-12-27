@@ -4636,7 +4636,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get extDisplayPortBusy =>
-      'Le port 6328 est occupé, les réponses des afficheurs n\'arrivent pas. Timer Sidekick ou Match Sidekick tourne sans doute sur ce téléphone ; ferme-le et rouvre cette page.';
+      'Le port 6328 est occupé, les réponses des afficheurs n’arrivent pas. Timer Sidekick ou Match Sidekick tourne sans doute sur ce téléphone : fermez-le, ou dans Timer Sidekick réglez Réglages > En arrière-plan sur Automatique ou S’arrête toujours, puis rouvrez cette page.';
 
   @override
   String get extDisplaySearch => 'Rechercher';
@@ -4741,7 +4741,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get phoneDisplayPortBusy =>
-      'Le port 6327 est occupé : une autre app est en mode afficheur sur ce téléphone.';
+      'Le port 6327 est occupé : une autre app (Timer Sidekick ou Match Sidekick) est en mode afficheur sur ce téléphone. Quittez ce mode ou fermez l’app.';
 
   @override
   String phoneDisplayConnected(String ip) {
@@ -5223,4 +5223,74 @@ class AppLocalizationsFr extends AppLocalizations {
   String autoLogAvgMovedNote(int meters) {
     return 'Déplacement d’environ $meters m pendant la moyenne';
   }
+
+  @override
+  String get simShot => 'Temps d’attaque';
+
+  @override
+  String get simGame => 'Temps de jeu';
+
+  @override
+  String get simScore => 'Score';
+
+  @override
+  String get simExclusions => 'Exclusions';
+
+  @override
+  String get simTimeout => 'Temps mort';
+
+  @override
+  String get simLap => 'Temps au tour';
+
+  @override
+  String get simTotal => 'Temps total';
+
+  @override
+  String get simLaps => 'Tours';
+
+  @override
+  String get simTimeOfDay => 'Heure';
+
+  @override
+  String get bgSectionTitle => 'En arrière-plan';
+
+  @override
+  String get bgAutomatic => 'Automatique (par défaut)';
+
+  @override
+  String get bgAutomaticHint =>
+      'Un enregistrement automatique en cours continue de collecter les données et de mettre à jour les afficheurs en arrière-plan. Sans enregistrement, le port des afficheurs est libéré, pour que Timer Sidekick ou Match Sidekick sur le même téléphone puisse les joindre.';
+
+  @override
+  String get bgAlwaysStop => 'S’arrête toujours';
+
+  @override
+  String get bgAlwaysStopHint =>
+      'L’enregistrement automatique s’arrête quand l’app passe en arrière-plan ou que l’écran se verrouille, et le port des afficheurs est libéré.';
+
+  @override
+  String get bgAlwaysRun => 'Continue toujours';
+
+  @override
+  String get bgAlwaysRunHint =>
+      'Le port des afficheurs n’est pas libéré en arrière-plan. Timer Sidekick et Match Sidekick sur le même téléphone ne peuvent alors pas joindre les afficheurs.';
+
+  @override
+  String get bgPhoneNote =>
+      'Le téléphone peut suspendre une app en arrière-plan au bout d’un moment, surtout un iPhone. Pour un long enregistrement, gardez l’app au premier plan.';
+
+  @override
+  String get signPreview => 'Aperçu';
+
+  @override
+  String get signPreviewTooltip =>
+      'Afficher le panneau en plein écran sur ce téléphone avant de l’envoyer';
+
+  @override
+  String get signPreviewHint =>
+      'Voici son aspect sur les afficheurs. Touchez pour fermer.';
+
+  @override
+  String get displaysPurpose =>
+      'Affichez des avertissements pour les personnes sur place sur des afficheurs LED ou des téléphones en mode afficheur du même réseau LAN ou Wi-Fi ; pendant l’acquisition automatique, ils montrent la valeur mesurée.';
 }

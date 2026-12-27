@@ -4585,7 +4585,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get extDisplayPortBusy =>
-      'Port 6328 is in use, so the displays\' replies do not arrive. Timer Sidekick or Match Sidekick is probably running on this phone; close it and open this page again.';
+      'Port 6328 is in use, so the displays\' replies do not arrive. Timer Sidekick or Match Sidekick is probably running on this phone: close it, or in Timer Sidekick set Settings > In the background to Automatic or Always stops, then open this page again.';
 
   @override
   String get extDisplaySearch => 'Search';
@@ -4690,7 +4690,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get phoneDisplayPortBusy =>
-      'Port 6327 is in use: another app is in display mode on this phone.';
+      'Port 6327 is in use: another app (Timer Sidekick or Match Sidekick) is in display mode on this phone. Leave its display mode or close the app.';
 
   @override
   String phoneDisplayConnected(String ip) {
@@ -5170,4 +5170,74 @@ class AppLocalizationsEn extends AppLocalizations {
   String autoLogAvgMovedNote(int meters) {
     return 'Moved about $meters m while averaging';
   }
+
+  @override
+  String get simShot => 'Shot clock';
+
+  @override
+  String get simGame => 'Game time';
+
+  @override
+  String get simScore => 'Score';
+
+  @override
+  String get simExclusions => 'Exclusions';
+
+  @override
+  String get simTimeout => 'Timeout';
+
+  @override
+  String get simLap => 'Lap time';
+
+  @override
+  String get simTotal => 'Total time';
+
+  @override
+  String get simLaps => 'Laps';
+
+  @override
+  String get simTimeOfDay => 'Time of day';
+
+  @override
+  String get bgSectionTitle => 'In the background';
+
+  @override
+  String get bgAutomatic => 'Automatic (default)';
+
+  @override
+  String get bgAutomaticHint =>
+      'A running automatic logging keeps collecting data and updating the displays in the background. Without logging the display port is freed, so Timer Sidekick or Match Sidekick on the same phone can reach the displays.';
+
+  @override
+  String get bgAlwaysStop => 'Always stops';
+
+  @override
+  String get bgAlwaysStopHint =>
+      'Automatic logging stops when the app goes to the background or the screen locks, and the display port is freed.';
+
+  @override
+  String get bgAlwaysRun => 'Always keeps running';
+
+  @override
+  String get bgAlwaysRunHint =>
+      'The display port is not freed in the background. Timer Sidekick and Match Sidekick on the same phone then cannot reach the displays.';
+
+  @override
+  String get bgPhoneNote =>
+      'The phone may suspend an app in the background after a while, especially an iPhone. For long logging keep the app in the foreground.';
+
+  @override
+  String get signPreview => 'Preview';
+
+  @override
+  String get signPreviewTooltip =>
+      'Show the sign full screen on this phone before sending it';
+
+  @override
+  String get signPreviewHint =>
+      'This is how it will look on the displays. Tap to close.';
+
+  @override
+  String get displaysPurpose =>
+      'Put warning information for people on site on LED displays or phones running as displays on the same LAN or Wi-Fi network; during automatic data logging they show the measured value.';
 }

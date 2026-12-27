@@ -42,6 +42,7 @@ import '../widgets/quantity_field.dart';
 import '../widgets/instrument_display.dart';
 import '../widgets/time_series_chart.dart';
 import '../services/auto_log_chart_controller.dart';
+import '../services/background_mode.dart';
 import 'instrument_list_screen.dart';
 import 'external_display_screen.dart';
 import 'map_point_picker_screen.dart';
@@ -155,7 +156,8 @@ class AutoLogScreen extends StatefulWidget {
   State<AutoLogScreen> createState() => _AutoLogScreenState();
 }
 
-class _AutoLogScreenState extends State<AutoLogScreen> {
+class _AutoLogScreenState extends State<AutoLogScreen>
+    with WidgetsBindingObserver {
   List<_Source> _sources = [];
   List<_ActiveSource> _active = [];
 
@@ -653,6 +655,7 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     HardwareButtons.register(_buttonHandler);
     _loadInstruments();
     _loadLevels();
@@ -836,6 +839,8 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
     setState(() {
       _series.clear();
       _isRunning = true;
+      // Futó mérés közben a kijelzők portja háttérben se szabaduljon fel.
+      MeasurementDisplayService.instance.holdInBackground = true;
       _starting = false;
       _capturedCount = 0;
       _errorCount = 0;
@@ -1474,6 +1479,7 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
       final loc = AppLocalizations.of(context)!;
       setState(() {
         _isRunning = false;
+        MeasurementDisplayService.instance.holdInBackground = false;
         _event(_EventKind.stop, loc.autoLogEventStop(_capturedCount));
       });
     }
@@ -1492,6 +1498,16 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
         .showSnackBar(SnackBar(content: Text(message)));
   }
 
+  /// „Mindig leáll” háttér-beállításnál a mérés háttérbe kerüléskor leáll.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused &&
+        _isRunning &&
+        BackgroundModeController.mode.value == BackgroundMode.alwaysStop) {
+      unawaited(_stop());
+    }
+  }
+
   /// Bluetooth-gomb: automatikus rögzítés indítása vagy leállítása.
   bool _onButtonCommand(ButtonCommand command) {
     if (!mounted || command != ButtonCommand.toggleAutoLog) return false;
@@ -1505,12 +1521,14 @@ class _AutoLogScreenState extends State<AutoLogScreen> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     HardwareButtons.unregister(_buttonHandler);
     _timer?.cancel();
     _doseTimer?.cancel();
     // Ha a képernyőt a felhasználó leállítás nélkül hagyja el, a már
     // összegzett dózis akkor sem veszhet el.
     if (_isRunning) {
+      MeasurementDisplayService.instance.holdInBackground = false;
       unawaited(_persistDose());
       unawaited(NetworkHold.hold(false));
       unawaited(MeasurementDisplayService.instance.clearMeasurement());

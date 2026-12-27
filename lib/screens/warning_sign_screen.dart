@@ -9,6 +9,7 @@ import '../l10n/app_localizations.dart';
 import '../services/display/led_sign.dart';
 import '../services/display/measurement_display_service.dart';
 import '../widgets/bottom_action_bar.dart';
+import '../widgets/displays_purpose_card.dart';
 import '../widgets/led_matrix_view.dart';
 import 'external_display_screen.dart';
 import 'phone_display_screen.dart';
@@ -202,6 +203,14 @@ class _WarningSignScreenState extends State<WarningSignScreen> {
       ..showSnackBar(SnackBar(content: Text(text)));
   }
 
+  /// A beállított tábla teljes képernyőn ezen a telefonon, kiküldés előtt.
+  void _openPreview(LedSignFrame? frame) {
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      fullscreenDialog: true,
+      builder: (_) => _SignPreviewPage(frame: frame),
+    ));
+  }
+
   String _iconName(AppLocalizations loc, LedSignIcon i) => switch (i) {
         LedSignIcon.none => loc.signIconNone,
         LedSignIcon.radiation => loc.signIconRadiation,
@@ -223,6 +232,12 @@ class _WarningSignScreenState extends State<WarningSignScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(loc.signTitle)),
       bottomNavigationBar: BottomActionBar(actions: [
+        BottomAction(
+          icon: Icons.fullscreen,
+          label: loc.signPreview,
+          tooltip: loc.signPreviewTooltip,
+          onTap: _loaded ? () => _openPreview(preview) : null,
+        ),
         BottomAction(
           icon: Icons.campaign,
           label: loc.signShow,
@@ -254,10 +269,18 @@ class _WarningSignScreenState extends State<WarningSignScreen> {
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
+                DisplaysPurposeCard(text: loc.displaysPurpose),
+                const SizedBox(height: 12),
                 Center(
                   child: SizedBox(
                     width: 180,
-                    child: LedMatrixView(sign: preview),
+                    child: Tooltip(
+                      message: loc.signPreviewTooltip,
+                      child: GestureDetector(
+                        onTap: () => _openPreview(preview),
+                        child: LedMatrixView(sign: preview),
+                      ),
+                    ),
                   ),
                 ),
                 if (_service.signActive) ...[
@@ -473,6 +496,50 @@ class _WarningSignScreenState extends State<WarningSignScreen> {
   }
 }
 
+/// Teljes képernyős előnézet: fekete háttér, a tábla a lehető legnagyobban;
+/// koppintásra vagy a × gombbal bezárul.
+class _SignPreviewPage extends StatelessWidget {
+  const _SignPreviewPage({required this.frame});
+
+  final LedSignFrame? frame;
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    return Scaffold(
+      backgroundColor: Colors.black,
+      appBar: AppBar(
+        backgroundColor: Colors.black,
+        foregroundColor: Colors.white,
+        title: Text(loc.signPreview),
+      ),
+      body: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => Navigator.of(context).pop(),
+        child: SafeArea(
+          child: Column(
+            children: [
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Center(child: LedMatrixView(sign: frame)),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 16),
+                child: Text(
+                  loc.signPreviewHint,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: Colors.white70),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 class _PresetResult {
   const _PresetResult(this.text, {this.delete = false});

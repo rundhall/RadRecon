@@ -4631,7 +4631,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get extDisplayPortBusy =>
-      'Port 6328 ist belegt, die Rückmeldungen der Anzeigen kommen nicht an. Vermutlich läuft auf diesem Telefon Timer Sidekick oder Match Sidekick; schließe die App und öffne diese Seite erneut.';
+      'Port 6328 ist belegt, die Rückmeldungen der Anzeigen kommen nicht an. Vermutlich läuft auf diesem Telefon Timer Sidekick oder Match Sidekick: Schließe die App oder stelle in Timer Sidekick Einstellungen > Im Hintergrund auf Automatisch oder Stoppt immer, und öffne diese Seite erneut.';
 
   @override
   String get extDisplaySearch => 'Suchen';
@@ -4736,7 +4736,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get phoneDisplayPortBusy =>
-      'Port 6327 ist belegt: Eine andere App ist auf diesem Telefon im Anzeigemodus.';
+      'Port 6327 ist belegt: Eine andere App (Timer Sidekick oder Match Sidekick) ist auf diesem Telefon im Anzeigemodus. Beende dort den Anzeigemodus oder schließe die App.';
 
   @override
   String phoneDisplayConnected(String ip) {
@@ -5218,4 +5218,74 @@ class AppLocalizationsDe extends AppLocalizations {
   String autoLogAvgMovedNote(int meters) {
     return 'Während der Mittelung etwa $meters m bewegt';
   }
+
+  @override
+  String get simShot => 'Angriffszeit';
+
+  @override
+  String get simGame => 'Spielzeit';
+
+  @override
+  String get simScore => 'Spielstand';
+
+  @override
+  String get simExclusions => 'Hinausstellungen';
+
+  @override
+  String get simTimeout => 'Auszeit';
+
+  @override
+  String get simLap => 'Rundenzeit';
+
+  @override
+  String get simTotal => 'Gesamtzeit';
+
+  @override
+  String get simLaps => 'Runden';
+
+  @override
+  String get simTimeOfDay => 'Uhrzeit';
+
+  @override
+  String get bgSectionTitle => 'Im Hintergrund';
+
+  @override
+  String get bgAutomatic => 'Automatisch (Standard)';
+
+  @override
+  String get bgAutomaticHint =>
+      'Eine laufende automatische Erfassung sammelt im Hintergrund weiter Daten und aktualisiert die Anzeigen. Ohne Erfassung wird der Anzeige-Port frei, sodass Timer Sidekick oder Match Sidekick auf demselben Telefon die Anzeigen erreichen.';
+
+  @override
+  String get bgAlwaysStop => 'Stoppt immer';
+
+  @override
+  String get bgAlwaysStopHint =>
+      'Die automatische Erfassung stoppt, wenn die App in den Hintergrund geht oder der Bildschirm sperrt, und der Anzeige-Port wird frei.';
+
+  @override
+  String get bgAlwaysRun => 'Läuft immer weiter';
+
+  @override
+  String get bgAlwaysRunHint =>
+      'Der Anzeige-Port wird im Hintergrund nicht frei. Timer Sidekick und Match Sidekick auf demselben Telefon erreichen die Anzeigen dann nicht.';
+
+  @override
+  String get bgPhoneNote =>
+      'Das Telefon kann eine App im Hintergrund nach einer Weile anhalten, vor allem ein iPhone. Für lange Erfassungen die App im Vordergrund lassen.';
+
+  @override
+  String get signPreview => 'Vorschau';
+
+  @override
+  String get signPreviewTooltip =>
+      'Die Tafel vor dem Senden im Vollbild auf diesem Telefon anzeigen';
+
+  @override
+  String get signPreviewHint =>
+      'So erscheint sie auf den Anzeigen. Zum Schließen tippen.';
+
+  @override
+  String get displaysPurpose =>
+      'Auf LED-Anzeigen oder als Anzeige laufenden Telefonen im selben LAN oder WLAN kannst du Warnhinweise für Personen vor Ort anzeigen; bei der automatischen Datenabfrage zeigen sie den Messwert.';
 }

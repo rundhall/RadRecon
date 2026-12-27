@@ -37,13 +37,14 @@ List<String> displaySearchTargets(String ownIp) {
 ///
 /// - Amíg nincs vezérlője, végigköszön a helyi hálózaton (`P,<ip>,ID=<id>`).
 /// - Bármelyik vezérlő küldhet neki, a legutóbbi parancs számít.
-/// - Heartbeat: `H,<uptime>,Q=0,PH=1` minden vezérlőnek, amelytől 30
+/// - Heartbeat: `H,<uptime>,Q=<seq>,PH=1` minden vezérlőnek, amelytől 30
 ///   másodpercen belül parancs jött; kilépéskor `X,BYE`.
 /// - Jelszóval ([key]) csak a jól aláírt parancsot fogadja el: rossz kulcsnál
 ///   `E,AUTH`-ot, túl régi számlálónál `E,STALE,<n>`-t válaszol.
 class PhoneDisplayLink extends ChangeNotifier {
   PhoneDisplayLink({
     required this.apply,
+    this.appliedSeq,
     this.deviceId = '',
     this.key,
     this.commandPort = 6327,
@@ -53,6 +54,11 @@ class PhoneDisplayLink extends ChangeNotifier {
 
   /// Egy parancs alkalmazása. Igaz, ha a kijelző értette.
   final bool Function(String command) apply;
+
+  /// Az utoljára alkalmazott sorszám (19-es és 21-es parancs), a heartbeat
+  /// visszaküldi: a TimerSidekick és a MatchSidekick ebből látja, hogy
+  /// megkapta-e a kijelző a legutóbbi állapotot.
+  final int Function()? appliedSeq;
   final String deviceId;
   final List<int>? Function()? key;
   final int commandPort;
@@ -126,8 +132,23 @@ class PhoneDisplayLink extends ChangeNotifier {
     _closeSockets();
   }
 
+  bool _suspended = false;
+
+  /// Háttérbe kerüléskor: a vezérlők megtudják, hogy a kijelző kilépett, és a
+  /// 6327-es port felszabadul (iOS-en a felfüggesztett app socketje különben
+  /// foglalva marad). A [reopen] folytatja.
+  void suspend() {
+    if (_stopped || _suspended) return;
+    _suspended = true;
+    for (final ip in _controllers) {
+      _send(ip, 'X,BYE');
+    }
+    _closeSockets();
+  }
+
   Future<void> reopen() async {
     if (_stopped) return;
+    _suspended = false;
     _closeSockets();
     _lastBeatMs = -_heartbeatMs;
     await _second();
@@ -200,7 +221,7 @@ class PhoneDisplayLink extends ChangeNotifier {
   }
 
   Future<void> _second() async {
-    if (_busy || _stopped) return;
+    if (_busy || _stopped || _suspended) return;
     _busy = true;
     try {
       await _open();
@@ -277,7 +298,7 @@ class PhoneDisplayLink extends ChangeNotifier {
     if (ips.isEmpty) return;
     _lastBeatMs = now;
     for (final ip in ips) {
-      _send(ip, 'H,${now - _startedMs},Q=0,PH=1');
+      _send(ip, 'H,${now - _startedMs},Q=${appliedSeq?.call() ?? 0},PH=1');
     }
   }
 

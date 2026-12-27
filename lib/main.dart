@@ -21,6 +21,7 @@ import 'dart:ui' show PlatformDispatcher;
 
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 import 'services/auto_log_chart_controller.dart';
+import 'services/background_mode.dart';
 
 void main() async {
   // A mentett téma- és nyelv-választást még a runApp előtt be kell tölteni,
@@ -95,6 +96,7 @@ void main() async {
     await BasisUnitController.load();
     await LastMeasurementTypeController.load();
     await AutoLogChartController.load();
+    await BackgroundModeController.load();
     await SettingsService().migrateLegacyCountRateThreshold();
     SpectrumService.sweepOrphans();
     await RegulatoryProfileController.load()

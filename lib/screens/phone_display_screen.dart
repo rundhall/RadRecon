@@ -7,12 +7,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../l10n/app_localizations.dart';
+import '../display_sim/led_matrix_view.dart';
+import '../display_sim/phone_display.dart';
+import '../display_sim/phone_display_face.dart';
+import '../display_sim/traffic_icon_view.dart';
+import '../display_sim/traffic_icons.dart';
 import '../services/display/display_key.dart';
-import '../services/display/led_frame.dart';
-import '../services/display/led_sign.dart';
 import '../services/display/phone_display_link.dart';
-import '../widgets/led_matrix_view.dart';
-import '../widgets/phone_display_view.dart';
 
 /// A telefon mint kijelző: úgy viselkedik, mint egy LED-kijelző (firmware
 /// 1.1.20), így egy másik telefonon futó RadRecon a mért értéket ide küldheti.
@@ -35,13 +36,21 @@ class _PhoneDisplayScreenState extends State<PhoneDisplayScreen>
   PhoneDisplayLink? _link;
   String _deviceId = '';
   List<int>? _key;
-  LedMeasurementFrame? _frame;
-  LedSignFrame? _sign;
-  bool _on = true;
+
+  /// A LED-kijelző firmware-ének megfelelője, ugyanaz, mint a TimerSidekick
+  /// és a MatchSidekick telefonos kijelzőjében: mért érték, tábla, lámpa,
+  /// időmérő, meccs, pontos idő.
+  late final PhoneDisplay _display = PhoneDisplay(onBuzz: (ms, hz) {
+    HapticFeedback.heavyImpact();
+    SystemSound.play(SystemSoundType.alert);
+  });
+  final Stopwatch _clock = Stopwatch()..start();
+  int _now() => _clock.elapsedMilliseconds;
+  Timer? _tick;
 
   /// Mint a LED-kijelző: a fényerőt és a forgatást megjegyzi.
-  int _brightness = 255;
-  int _orientation = 0;
+  int _savedBrightness = 255;
+  int _savedOrientation = 0;
   bool _showInfo = true;
 
   /// LED-es (pixeles) kép a telefon saját, normál képe helyett.
@@ -64,13 +73,25 @@ class _PhoneDisplayScreenState extends State<PhoneDisplayScreen>
       await prefs.setString(_idKey, id);
     }
     final hex = prefs.getString(_keyKey);
-    _brightness = (prefs.getInt(_brightnessKey) ?? 255).clamp(1, 255);
-    _orientation = (prefs.getInt(_orientationKey) ?? 0).clamp(0, 3);
+    _savedBrightness = (prefs.getInt(_brightnessKey) ?? 255).clamp(1, 255);
+    _savedOrientation = (prefs.getInt(_orientationKey) ?? 0).clamp(0, 3);
+    _display.brightness = _savedBrightness;
+    _display.quarterTurns = _savedOrientation;
     _ledStyle = prefs.getBool(_ledStyleKey) ?? false;
     if (!mounted) return;
     _deviceId = id;
     _key = hex != null && isKeyHex(hex) ? hexToBytes(hex) : null;
-    final link = PhoneDisplayLink(apply: _apply, deviceId: id, key: () => _key);
+    final link = PhoneDisplayLink(
+      apply: _apply,
+      appliedSeq: () => _display.appliedSeq,
+      deviceId: id,
+      key: () => _key,
+    );
+    // Az önállóan számoló órák (időmérő, meccs) és a villogás miatt.
+    _tick = Timer.periodic(const Duration(milliseconds: 100), (_) {
+      _display.tick(_now());
+      if (mounted) setState(() {});
+    });
     link.addListener(_changed);
     _link = link;
     await link.start();
@@ -79,12 +100,17 @@ class _PhoneDisplayScreenState extends State<PhoneDisplayScreen>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) unawaited(_link?.reopen());
+    if (state == AppLifecycleState.resumed) {
+      unawaited(_link?.reopen());
+    } else if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) {
+      _link?.suspend();
+    }
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _tick?.cancel();
     unawaited(WakelockPlus.disable());
     final link = _link;
     _link = null;
@@ -97,54 +123,92 @@ class _PhoneDisplayScreenState extends State<PhoneDisplayScreen>
     if (mounted) setState(() {});
   }
 
-  /// A vezérlő parancsa: 30 mérés, 31 tábla, 7 kikapcsolás, 14 bekapcsolás,
-  /// 13 fényerő, 17 forgatás, 27 hangjelzés.
+  /// A vezérlő parancsa, mint a LED-kijelzőn (lásd [PhoneDisplay]). A
+  /// fényerőt és a forgatást megjegyzi.
   bool _apply(String command) {
     if (!mounted) return false;
-    final code = command.split(',').first.trim();
-    switch (code) {
-      case '30':
-        final f = LedMeasurementFrame.tryParse(command);
-        if (f == null) return false;
-        setState(() {
-          _frame = f;
-          _sign = null;
-          _on = true;
-        });
-        return true;
-      case '31':
-        final g = LedSignFrame.tryParse(command);
-        if (g == null) return false;
-        setState(() {
-          _sign = g;
-          _on = true;
-        });
-        return true;
-      case '7':
-        setState(() => _on = false);
-        return true;
-      case '14':
-        setState(() => _on = true);
-        return true;
-      case '13':
-        final v = int.tryParse(command.split(',').elementAtOrNull(1) ?? '');
-        if (v == null || v < 1 || v > 255) return false;
-        setState(() => _brightness = v);
-        unawaited(SharedPreferences.getInstance().then((p) => p.setInt(_brightnessKey, v)));
-        return true;
-      case '17':
-        final v = int.tryParse(command.split(',').elementAtOrNull(1) ?? '');
-        if (v == null || v < 0 || v > 3) return false;
-        setState(() => _orientation = v);
-        unawaited(SharedPreferences.getInstance().then((p) => p.setInt(_orientationKey, v)));
-        return true;
-      case '27':
-        HapticFeedback.heavyImpact();
-        SystemSound.play(SystemSoundType.alert);
-        return true;
+    final ok = _display.apply(command, _now());
+    if (!ok) return false;
+    setState(() {});
+    if (_display.brightness != _savedBrightness) {
+      _savedBrightness = _display.brightness;
+      final v = _savedBrightness;
+      unawaited(SharedPreferences.getInstance().then((p) => p.setInt(_brightnessKey, v)));
     }
-    return false;
+    if (_display.quarterTurns != _savedOrientation) {
+      _savedOrientation = _display.quarterTurns;
+      final v = _savedOrientation;
+      unawaited(SharedPreferences.getInstance().then((p) => p.setInt(_orientationKey, v)));
+    }
+    return true;
   }
+
+  /// LED-es képen a mért érték és a tábla pixelesen, a lámpa is; az idő és a
+  /// meccs (amihez a RadRecon nem rajzol LED-számokat) a telefonos képen.
+  Widget _ledView(AppLocalizations loc) {
+    final d = _display;
+    switch (d.overlay) {
+      case PhoneDisplayOverlay.measurement:
+      case PhoneDisplayOverlay.sign:
+        return Center(
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: LedMatrixView(
+              frame: d.measurement,
+              sign: d.sign,
+              on: d.on,
+              brightness: d.brightness,
+              quarterTurns: d.quarterTurns,
+            ),
+          ),
+        );
+      case PhoneDisplayOverlay.traffic:
+        final t = d.trafficView(_now())!;
+        final icon = t.code >= 0 && t.code < TrafficIcon.values.length
+            ? TrafficIcon.values[t.code]
+            : TrafficIcon.dark;
+        return Center(
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: RotatedBox(
+              quarterTurns: d.quarterTurns,
+              child: LayoutBuilder(
+                builder: (context, c) => TrafficIconView(
+                  icon: d.on ? icon : TrafficIcon.dark,
+                  size: c.biggest.shortestSide,
+                  visible: t.visible,
+                ),
+              ),
+            ),
+          ),
+        );
+      case PhoneDisplayOverlay.none:
+        return _normalView(loc);
+    }
+  }
+
+  Widget _normalView(AppLocalizations loc) => RotatedBox(
+        quarterTurns: _display.quarterTurns,
+        child: ColoredBox(
+          color: Colors.black,
+          child: PhoneDisplayFace(
+            display: _display,
+            now: _now(),
+            everything: false,
+            labels: PhoneDisplayLabels(
+              pdShot: loc.simShot,
+              pdGame: loc.simGame,
+              pdScore: loc.simScore,
+              pdExclusions: loc.simExclusions,
+              pdTimeout: loc.simTimeout,
+              pdLap: loc.simLap,
+              pdTotal: loc.simTotal,
+              pdLaps: loc.simLaps,
+              pdTimeOfDay: loc.simTimeOfDay,
+            ),
+          ),
+        ),
+      );
 
   Future<void> _password() async {
     final loc = AppLocalizations.of(context)!;
@@ -215,27 +279,8 @@ class _PhoneDisplayScreenState extends State<PhoneDisplayScreen>
           child: Column(
             children: [
               Expanded(
-                child: _ledStyle
-                    ? Center(
-                        child: Padding(
-                          padding: const EdgeInsets.all(12),
-                          child: LedMatrixView(
-                            frame: _frame,
-                            sign: _sign,
-                            on: _on,
-                            brightness: _brightness,
-                            quarterTurns: _orientation,
-                          ),
-                        ),
-                      )
-                    // A telefon saját képe a teljes szélességet kitölti.
-                    : PhoneDisplayView(
-                        frame: _frame,
-                        sign: _sign,
-                        on: _on,
-                        brightness: _brightness,
-                        quarterTurns: _orientation,
-                      ),
+                // A telefon saját képe a teljes szélességet kitölti.
+                child: _ledStyle ? _ledView(loc) : _normalView(loc),
               ),
               if (_showInfo)
                 Padding(

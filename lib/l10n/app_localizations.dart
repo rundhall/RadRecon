@@ -8458,7 +8458,7 @@ abstract class AppLocalizations {
   /// No description provided for @extDisplayPortBusy.
   ///
   /// In hu, this message translates to:
-  /// **'A 6328-as port foglalt, a kijelzők visszajelzése nem érkezik meg. Valószínűleg ezen a telefonon fut a TimerSidekick vagy a MatchSidekick; zárd be, és nyisd meg újra ezt az oldalt.'**
+  /// **'A 6328-as port foglalt, a kijelzők visszajelzése nem érkezik meg. Valószínűleg ezen a telefonon fut a TimerSidekick vagy a MatchSidekick: zárd be, vagy a TimerSidekickben állítsd a Beállítások > Háttérben pontot Automatikusra vagy Mindig leállra, majd nyisd meg újra ezt az oldalt.'**
   String get extDisplayPortBusy;
 
   /// No description provided for @extDisplaySearch.
@@ -8650,7 +8650,7 @@ abstract class AppLocalizations {
   /// No description provided for @phoneDisplayPortBusy.
   ///
   /// In hu, this message translates to:
-  /// **'A 6327-es port foglalt: egy másik app kijelző módban van ezen a telefonon.'**
+  /// **'A 6327-es port foglalt: egy másik app (TimerSidekick vagy MatchSidekick) kijelző módban van ezen a telefonon. Lépj ki ott a kijelző módból, vagy zárd be az appot.'**
   String get phoneDisplayPortBusy;
 
   /// No description provided for @phoneDisplayConnected.
@@ -9462,6 +9462,132 @@ abstract class AppLocalizations {
   /// In hu, this message translates to:
   /// **'Átlagolás közben kb. {meters} m elmozdulás'**
   String autoLogAvgMovedNote(int meters);
+
+  /// No description provided for @simShot.
+  ///
+  /// In hu, this message translates to:
+  /// **'Támadóidő'**
+  String get simShot;
+
+  /// No description provided for @simGame.
+  ///
+  /// In hu, this message translates to:
+  /// **'Játékidő'**
+  String get simGame;
+
+  /// No description provided for @simScore.
+  ///
+  /// In hu, this message translates to:
+  /// **'Eredmény'**
+  String get simScore;
+
+  /// No description provided for @simExclusions.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kiállítások'**
+  String get simExclusions;
+
+  /// No description provided for @simTimeout.
+  ///
+  /// In hu, this message translates to:
+  /// **'Időkérés'**
+  String get simTimeout;
+
+  /// No description provided for @simLap.
+  ///
+  /// In hu, this message translates to:
+  /// **'Köridő'**
+  String get simLap;
+
+  /// No description provided for @simTotal.
+  ///
+  /// In hu, this message translates to:
+  /// **'Összidő'**
+  String get simTotal;
+
+  /// No description provided for @simLaps.
+  ///
+  /// In hu, this message translates to:
+  /// **'Körök'**
+  String get simLaps;
+
+  /// No description provided for @simTimeOfDay.
+  ///
+  /// In hu, this message translates to:
+  /// **'Pontos idő'**
+  String get simTimeOfDay;
+
+  /// No description provided for @bgSectionTitle.
+  ///
+  /// In hu, this message translates to:
+  /// **'Háttérben'**
+  String get bgSectionTitle;
+
+  /// No description provided for @bgAutomatic.
+  ///
+  /// In hu, this message translates to:
+  /// **'Automatikus (alapértelmezett)'**
+  String get bgAutomatic;
+
+  /// No description provided for @bgAutomaticHint.
+  ///
+  /// In hu, this message translates to:
+  /// **'A futó automatikus mérés háttérben is gyűjti az adatokat és frissíti a kijelzőket. Mérés nélkül a kijelzők portja felszabadul, így ugyanezen a telefonon a TimerSidekick vagy a MatchSidekick is elérheti a kijelzőket.'**
+  String get bgAutomaticHint;
+
+  /// No description provided for @bgAlwaysStop.
+  ///
+  /// In hu, this message translates to:
+  /// **'Mindig leáll'**
+  String get bgAlwaysStop;
+
+  /// No description provided for @bgAlwaysStopHint.
+  ///
+  /// In hu, this message translates to:
+  /// **'Háttérbe kerüléskor vagy a képernyő lezárásakor az automatikus mérés leáll, és a kijelzők portja felszabadul.'**
+  String get bgAlwaysStopHint;
+
+  /// No description provided for @bgAlwaysRun.
+  ///
+  /// In hu, this message translates to:
+  /// **'Mindig fut tovább'**
+  String get bgAlwaysRun;
+
+  /// No description provided for @bgAlwaysRunHint.
+  ///
+  /// In hu, this message translates to:
+  /// **'A kijelzők portja háttérben sem szabadul fel. Ilyenkor ugyanezen a telefonon a TimerSidekick és a MatchSidekick nem éri el a kijelzőket.'**
+  String get bgAlwaysRunHint;
+
+  /// No description provided for @bgPhoneNote.
+  ///
+  /// In hu, this message translates to:
+  /// **'A telefon rendszere a háttérben lévő appot egy idő után felfüggesztheti, főleg iPhone-on. Hosszú méréshez tartsd előtérben az appot.'**
+  String get bgPhoneNote;
+
+  /// No description provided for @signPreview.
+  ///
+  /// In hu, this message translates to:
+  /// **'Előnézet'**
+  String get signPreview;
+
+  /// No description provided for @signPreviewTooltip.
+  ///
+  /// In hu, this message translates to:
+  /// **'A beállított tábla teljes képernyőn ezen a telefonon, kiküldés előtt'**
+  String get signPreviewTooltip;
+
+  /// No description provided for @signPreviewHint.
+  ///
+  /// In hu, this message translates to:
+  /// **'Így fog kinézni a kijelzőkön. Koppints a bezáráshoz.'**
+  String get signPreviewHint;
+
+  /// No description provided for @displaysPurpose.
+  ///
+  /// In hu, this message translates to:
+  /// **'Ugyanazon a LAN- vagy WiFi-hálózaton lévő LED-kijelzőkön vagy kijelzőként futó telefonokon figyelmeztető információt tehetsz ki a helyszínen lévőknek, automatikus adatlekérdezésnél pedig a mért érték jelenik meg rajtuk.'**
+  String get displaysPurpose;
 }
 
 class _AppLocalizationsDelegate

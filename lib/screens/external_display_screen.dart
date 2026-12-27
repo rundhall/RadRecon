@@ -7,6 +7,7 @@ import '../services/display/display_key.dart';
 import '../services/display/led_frame.dart';
 import '../services/display/measurement_display_service.dart';
 import '../widgets/bottom_action_bar.dart';
+import '../widgets/displays_purpose_card.dart';
 import '../widgets/led_matrix_view.dart';
 import 'external_display_detail_screen.dart';
 import 'firmware_update_screen.dart';
@@ -166,6 +167,8 @@ class _ExternalDisplayScreenState extends State<ExternalDisplayScreen>
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          DisplaysPurposeCard(text: loc.displaysPurpose),
+          const SizedBox(height: 8),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             title: Text(loc.extDisplayEnable),

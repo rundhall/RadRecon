@@ -4631,7 +4631,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get extDisplayPortBusy =>
-      'El puerto 6328 está ocupado y no llegan las respuestas de las pantallas. Seguramente Timer Sidekick o Match Sidekick está abierto en este teléfono; ciérralo y vuelve a abrir esta página.';
+      'El puerto 6328 está ocupado y no llegan las respuestas de las pantallas. Seguramente Timer Sidekick o Match Sidekick está abierto en este teléfono: ciérralo o, en Timer Sidekick, pon Ajustes > En segundo plano en Automático o Siempre se detiene, y vuelve a abrir esta página.';
 
   @override
   String get extDisplaySearch => 'Buscar';
@@ -4736,7 +4736,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get phoneDisplayPortBusy =>
-      'El puerto 6327 está ocupado: otra app está en modo pantalla en este teléfono.';
+      'El puerto 6327 está ocupado: otra app (Timer Sidekick o Match Sidekick) está en modo pantalla en este teléfono. Sal de ese modo o cierra la app.';
 
   @override
   String phoneDisplayConnected(String ip) {
@@ -5217,4 +5217,74 @@ class AppLocalizationsEs extends AppLocalizations {
   String autoLogAvgMovedNote(int meters) {
     return 'Movimiento de unos $meters m durante el promedio';
   }
+
+  @override
+  String get simShot => 'Tiempo de posesión';
+
+  @override
+  String get simGame => 'Tiempo de juego';
+
+  @override
+  String get simScore => 'Marcador';
+
+  @override
+  String get simExclusions => 'Expulsiones';
+
+  @override
+  String get simTimeout => 'Tiempo muerto';
+
+  @override
+  String get simLap => 'Tiempo por vuelta';
+
+  @override
+  String get simTotal => 'Tiempo total';
+
+  @override
+  String get simLaps => 'Vueltas';
+
+  @override
+  String get simTimeOfDay => 'Hora';
+
+  @override
+  String get bgSectionTitle => 'En segundo plano';
+
+  @override
+  String get bgAutomatic => 'Automático (predeterminado)';
+
+  @override
+  String get bgAutomaticHint =>
+      'Un registro automático en curso sigue recogiendo datos y actualizando las pantallas en segundo plano. Sin registro, el puerto de las pantallas se libera para que Timer Sidekick o Match Sidekick en el mismo teléfono puedan alcanzarlas.';
+
+  @override
+  String get bgAlwaysStop => 'Siempre se detiene';
+
+  @override
+  String get bgAlwaysStopHint =>
+      'El registro automático se detiene cuando la app pasa a segundo plano o se bloquea la pantalla, y el puerto de las pantallas se libera.';
+
+  @override
+  String get bgAlwaysRun => 'Sigue siempre';
+
+  @override
+  String get bgAlwaysRunHint =>
+      'El puerto de las pantallas no se libera en segundo plano. Timer Sidekick y Match Sidekick en el mismo teléfono no podrán alcanzar las pantallas.';
+
+  @override
+  String get bgPhoneNote =>
+      'El teléfono puede suspender una app en segundo plano al cabo de un rato, sobre todo un iPhone. Para un registro largo, mantén la app en primer plano.';
+
+  @override
+  String get signPreview => 'Vista previa';
+
+  @override
+  String get signPreviewTooltip =>
+      'Ver el cartel a pantalla completa en este teléfono antes de enviarlo';
+
+  @override
+  String get signPreviewHint =>
+      'Así se verá en las pantallas. Toca para cerrar.';
+
+  @override
+  String get displaysPurpose =>
+      'Muestra avisos para las personas en el lugar en pantallas LED o teléfonos en modo pantalla de la misma red LAN o Wi-Fi; durante el registro automático muestran el valor medido.';
 }

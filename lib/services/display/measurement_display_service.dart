@@ -3,8 +3,10 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show AppLifecycleState, WidgetsBinding, WidgetsBindingObserver;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../background_mode.dart';
 import 'display_key.dart';
 import 'led_frame.dart';
 import 'phone_display_link.dart' show displaySearchTargets, localIpv4Addresses;
@@ -340,9 +342,47 @@ class MeasurementDisplayService extends ChangeNotifier {
 
   // ---------------------------------------------------------------- hálózat
 
+  /// Igaz, amíg futó automatikus mérés küld a kijelzőkre: ilyenkor (automatikus
+  /// háttér-beállításnál) háttérben sem engedi el a portot.
+  bool holdInBackground = false;
+
+  bool _suspended = false;
+  _Lifecycle? _lifecycle;
+
+  /// Háttérbe kerüléskor a 6328-as port felszabadul, hogy ugyanezen a
+  /// telefonon a TimerSidekick vagy a MatchSidekick megkaphassa (iOS-en a
+  /// felfüggesztett app socketje különben foglalva marad). Előtérben újra
+  /// megnyílik, ha kell.
+  void _onLifecycle(AppLifecycleState state) {
+    switch (state) {
+      case AppLifecycleState.paused:
+      case AppLifecycleState.hidden:
+      case AppLifecycleState.detached:
+        if (_rx == null) return;
+        // A „Háttérben” beállítás szerint: „Mindig fut” esetén megtartja,
+        // automatikusan csak a futó mérés idejére.
+        final mode = BackgroundModeController.mode.value;
+        if (mode == BackgroundMode.alwaysRun) return;
+        if (mode == BackgroundMode.automatic && holdInBackground) return;
+        _suspended = true;
+        final rx = _rx;
+        _rx = null;
+        rx?.close();
+        unawaited(_closeSender());
+      case AppLifecycleState.resumed:
+        if (!_suspended) return;
+        _suspended = false;
+        unawaited(reopen());
+      case AppLifecycleState.inactive:
+        break;
+    }
+  }
+
   /// A visszajelzések fogadása (heartbeat, köszönés, elutasítás).
   Future<void> start() async {
     await ensureLoaded();
+    _lifecycle ??= _Lifecycle(_onLifecycle)..attach();
+    if (_suspended) return; // háttérben nem nyitjuk újra
     if (_rx != null) return;
     try {
       final rx = await RawDatagramSocket.bind(InternetAddress.anyIPv4, eventPort);
@@ -771,4 +811,16 @@ class MeasurementDisplayService extends ChangeNotifier {
     );
     _lastCommand = null;
   }
+}
+
+/// Az app előtérbe és háttérbe kerülésének figyelése a szolgáltatásnak.
+class _Lifecycle with WidgetsBindingObserver {
+  _Lifecycle(this.onChange);
+
+  final void Function(AppLifecycleState) onChange;
+
+  void attach() => WidgetsBinding.instance.addObserver(this);
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) => onChange(state);
 }

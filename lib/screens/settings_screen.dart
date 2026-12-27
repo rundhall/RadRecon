@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import '../services/basis_unit_controller.dart';
 import '../models/activity_concentration.dart';
@@ -32,12 +33,13 @@ import '../services/theme_controller.dart';
 import 'company_switch_screen.dart';
 import 'contributors_screen.dart';
 import '../services/auto_log_chart_controller.dart';
+import '../services/background_mode.dart';
 import 'external_display_screen.dart';
 
 /// Típusonkénti riasztási küszöbértékek beállítása. Ha egy mérési pont
 /// rögzítésekor a mért érték eléri/túllépi a küszöböt, az app figyelmeztet.
 /// A Beállítások főmenüjének kategóriái (a null azt jelenti: a főmenü látszik).
-enum _SettingsCategory { appearance, units, bluetooth, alerts, expiry, data, help }
+enum _SettingsCategory { appearance, units, bluetooth, alerts, background, expiry, data, help }
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -324,6 +326,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           MaterialPageRoute<void>(builder: (_) => const ExternalDisplayScreen()),
         ),
       ),
+      tile(_SettingsCategory.background, Icons.flip_to_back, loc.bgSectionTitle),
       tile(_SettingsCategory.expiry, Icons.event_outlined, loc.expiryNotificationsSectionTitle),
       tile(_SettingsCategory.data, Icons.storage, loc.dataManagementSectionTitle),
       tile(_SettingsCategory.help, Icons.help_outline, loc.helpManualTitle),
@@ -335,6 +338,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         _SettingsCategory.units => loc.unitsSectionTitle,
         _SettingsCategory.bluetooth => loc.btnSectionTitle,
         _SettingsCategory.alerts => loc.alertThresholdsTooltip,
+        _SettingsCategory.background => loc.bgSectionTitle,
         _SettingsCategory.expiry => loc.expiryNotificationsSectionTitle,
         _SettingsCategory.data => loc.dataManagementSectionTitle,
         _SettingsCategory.help => loc.helpManualTitle,
@@ -854,6 +858,38 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     padding: EdgeInsets.only(top: 8),
                     child: LinearProgressIndicator(),
                   ),
+                ],
+                if (category == _SettingsCategory.background) ...[
+                ValueListenableBuilder<BackgroundMode>(
+                  valueListenable: BackgroundModeController.mode,
+                  builder: (context, mode, _) => RadioGroup<BackgroundMode>(
+                    groupValue: mode,
+                    onChanged: (v) {
+                      if (v != null) unawaited(BackgroundModeController.set(v));
+                    },
+                    child: Column(
+                      children: [
+                        for (final m in BackgroundMode.values)
+                          RadioListTile<BackgroundMode>(
+                            contentPadding: EdgeInsets.zero,
+                            value: m,
+                            title: Text(switch (m) {
+                              BackgroundMode.automatic => loc.bgAutomatic,
+                              BackgroundMode.alwaysStop => loc.bgAlwaysStop,
+                              BackgroundMode.alwaysRun => loc.bgAlwaysRun,
+                            }),
+                            subtitle: Text(switch (m) {
+                              BackgroundMode.automatic => loc.bgAutomaticHint,
+                              BackgroundMode.alwaysStop => loc.bgAlwaysStopHint,
+                              BackgroundMode.alwaysRun => loc.bgAlwaysRunHint,
+                            }),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(loc.bgPhoneNote, style: Theme.of(context).textTheme.bodySmall),
                 ],
                 if (category == _SettingsCategory.expiry) ...[
                 if (ExpiryNotificationService.isSupported) ...[

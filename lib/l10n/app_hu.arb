@@ -4090,5 +4090,172 @@
   "signPreview": "Előnézet",
   "signPreviewTooltip": "A beállított tábla teljes képernyőn ezen a telefonon, kiküldés előtt",
   "signPreviewHint": "Így fog kinézni a kijelzőkön. Koppints a bezáráshoz.",
-  "displaysPurpose": "Ugyanazon a LAN- vagy WiFi-hálózaton lévő LED-kijelzőkön vagy kijelzőként futó telefonokon figyelmeztető információt tehetsz ki a helyszínen lévőknek, automatikus adatlekérdezésnél pedig a mért érték jelenik meg rajtuk."
+  "displaysPurpose": "Ugyanazon a LAN- vagy WiFi-hálózaton lévő LED-kijelzőkön vagy kijelzőként futó telefonokon figyelmeztető információt tehetsz ki a helyszínen lévőknek, automatikus adatlekérdezésnél pedig a mért érték jelenik meg rajtuk.",
+  "ocrProfiles": "Kamerás profilok",
+  "ocrProfile": "Profil",
+  "ocrProfileTitle": "Kamerás profil",
+  "ocrProfilesEmpty": "Még nincs kamerás profil. Vegyél fel egyet a műszer kijelzőjéhez, és az app a kameraképről olvassa le az értéket.",
+  "ocrNewProfile": "Új profil",
+  "ocrGeneric": "Kamera (általános)",
+  "ocrDuplicate": "Másolat készítése",
+  "ocrCopyName": "{name} (másolat)",
+  "@ocrCopyName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrDeleteTitle": "Profil törlése",
+  "ocrDeleteBody": "Törlöd ezt a profilt: {name}? A vele rögzített mérések megmaradnak.",
+  "@ocrDeleteBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrSettingsTitle": "Kamera beállítás",
+  "ocrUnitApp": "Csak a szám, az app mértékegységével",
+  "ocrNumberOnlyHelper": "A kijelzőn látszó betűket kihagyja. Ha egyértelműen más mértékegységet lát, nem veszi át az értéket.",
+  "ocrIssueUnitDiffers": "A kijelzőn más mértékegység látszik, mint a beállított.",
+  "ocrTabCamera": "Előnézet",
+  "ocrTabSettings": "Beállítások",
+  "ocrProfileName": "Profil neve",
+  "ocrManufacturer": "Gyártó (opcionális)",
+  "ocrModel": "Típus (opcionális)",
+  "ocrInstrumentHelper": "A pontok ezt a műszert és a kalibrációját kapják.",
+  "ocrRoiValue": "Érték",
+  "ocrRoiUnit": "Mértékegység",
+  "ocrUnitPlace": "Hol látszik a mértékegység",
+  "ocrUnitTogether": "Az értékkel együtt",
+  "ocrUnitSeparate": "Külön területen",
+  "ocrUnitAlternating": "Az értékkel váltakozva",
+  "ocrUnitManual": "Csak a szám, megadott mértékegységgel",
+  "ocrConfiguredUnit": "Beállított mértékegység",
+  "ocrConfiguredUnitHelper": "A mérés ebben az egységben kapja az értéket. Más felismert egységet csak ismert szorzóval vált át.",
+  "ocrAliasHelper": "Ha a felismerő egy egységet mindig másképp olvas (például µSv/h helyett pSv/h), itt rendelheted a helyes egységhez.",
+  "ocrAliasAdd": "Írásmód hozzáadása",
+  "ocrAliasText": "Felismert szöveg",
+  "ocrSectionRecognition": "Felismerés",
+  "ocrDisplayType": "Kijelző fajtája",
+  "ocrDisplayDotMatrix": "Pontmátrix",
+  "ocrDisplayOther": "Egyéb",
+  "ocrMethod": "Felismerés módja",
+  "ocrMethodHelper": "Szegmenses LCD- és LED-számokhoz a hétszegmenses, pontmátrixos vagy grafikus kijelzőhöz az általános való.",
+  "ocrMethodAuto": "Mindkettő, egyezéssel",
+  "ocrMethodGeneral": "Általános szövegfelismerés",
+  "ocrMethodSevenSegment": "Hétszegmenses",
+  "ocrDecimalSeparator": "Tizedesjel a kijelzőn",
+  "ocrDecimalAuto": "Automatikus",
+  "ocrDecimalDot": "Pont (1.23)",
+  "ocrDecimalComma": "Vessző (1,23)",
+  "ocrDecimalNone": "Nincs, egész számok",
+  "ocrDecimals": "Tizedesjegyek száma (opcionális)",
+  "ocrDecimalsHelper": "Csak akkor add meg, ha a műszer mindig ugyanannyi tizedesjegyet mutat. Védelem az elveszett tizedespont ellen.",
+  "ocrRangeMin": "Várt minimum",
+  "ocrRangeMax": "Várt maximum",
+  "ocrRangeInvalid": "A minimum legyen kisebb a maximumnál.",
+  "ocrMinConfidence": "Legkisebb megbízhatóság",
+  "ocrStableFrames": "Szükséges egyező leolvasások",
+  "ocrFrequency": "Felismerés gyakorisága",
+  "ocrFrequencyHelper": "Ha a kijelző másodpercenként frissül, a gyakoriság legyen nagyobb a szükséges egyező leolvasások számánál, különben az érték sosem lesz stabil.",
+  "ocrSectionImage": "Kép",
+  "ocrRotation": "Kép forgatása",
+  "ocrBrightness": "Fényerő",
+  "ocrContrast": "Kontraszt",
+  "ocrDenoise": "Zajszűrés",
+  "ocrAcquisitionMode": "Rögzítés módja",
+  "ocrAcquisitionHelper": "Az időköz az automatikus mérésnél állítható. Átlagolt mentésnél és távolság szerinti rögzítésnél mindig az időzítés számít.",
+  "ocrModeTime": "Időközönként",
+  "ocrModeChange": "Változáskor",
+  "ocrModeCombined": "Időközönként és változáskor",
+  "ocrChangeThreshold": "Legkisebb jelentős változás",
+  "ocrChangeHelper": "0: minden stabil értékváltozást rögzít.",
+  "ocrStatusStarting": "Kamera indul…",
+  "ocrStatusSearching": "Kijelző keresése",
+  "ocrStatusConfirming": "Ellenőrzés, tartsd mozdulatlanul",
+  "ocrStatusStable": "Stabil leolvasás",
+  "ocrStatusUncertain": "Bizonytalan leolvasás",
+  "ocrStatusUnknownUnit": "Ismeretlen mértékegység",
+  "ocrStatusInvalid": "Érvénytelen leolvasás",
+  "ocrStatusPaused": "Szüneteltetve",
+  "ocrStatusCameraError": "Kamerahiba",
+  "ocrStatusEngineError": "Szövegfelismerési hiba",
+  "ocrIssueNoNumber": "Nincs felismerhető szám a kijelölt területen.",
+  "ocrIssueMultiple": "Több szám látszik. Szűkítsd a területet egyetlen értékre.",
+  "ocrIssueAmbiguous": "Nem egyértelmű karakter a számban.",
+  "ocrIssueIncomplete": "A szám hiányos.",
+  "ocrIssueSeparator": "A tizedesjel nem egyértelmű. Állítsd be a profilban.",
+  "ocrIssueSeparatorMissing": "Valószínűleg hiányzik a tizedesjel. Ellenőrizd a kijelzőn.",
+  "ocrIssueOverRange": "A műszer méréstartományon kívüli értéket vagy hibát jelez.",
+  "ocrIssueUnitMissing": "Nem látszik mértékegység. Jelöld ki, vagy add meg kézzel.",
+  "ocrIssueUnitUnknown": "A mértékegység nem azonosítható vagy nem váltható át.",
+  "ocrIssueOutOfRange": "Az érték a várt tartományon kívül van. Ha helyes, erősítsd meg.",
+  "ocrIssueLowConfidence": "Alacsony megbízhatóság. Menj közelebb, vagy javíts a fényeken.",
+  "ocrIssueDisagree": "A két felismerő mást olvasott.",
+  "ocrNoValidReading": "nincs friss, stabil leolvasás a kijelzőről",
+  "ocrConfidenceValue": "Megbízhatóság: {percent}%",
+  "@ocrConfidenceValue": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "ocrRawText": "Felismert szöveg",
+  "ocrVerifyNotice": "A kamerával leolvasott értéket mindig ellenőrizd a műszer kijelzőjén, különösen sugárvédelmi és ABV-helyzetben.",
+  "ocrCorrect": "Javítás",
+  "ocrCorrectTitle": "Érték javítása vagy megerősítése",
+  "ocrCorrectInvalid": "Adj meg számot, és válassz mértékegységet.",
+  "ocrTorch": "Lámpa",
+  "ocrRetry": "Újra",
+  "ocrPause": "Szünet",
+  "ocrResume": "Folytatás",
+  "ocrAim": "Terület igazítása",
+  "ocrScanButton": "Leolvasás a kijelzőről",
+  "ocrScanTitle": "Kijelző leolvasása",
+  "ocrUseValue": "Érték átvétele",
+  "ocrNoteRead": "Kamerával leolvasva: „{text}”, megbízhatóság {confidence}",
+  "@ocrNoteRead": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      },
+      "confidence": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrNoteCorrected": "Kamerával leolvasva, kézzel megerősítve vagy javítva; felismert szöveg: „{text}”",
+  "@ocrNoteCorrected": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrNoteAveraged": "{count} kamerás leolvasás átlaga, legkisebb megbízhatóság {confidence}",
+  "@ocrNoteAveraged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "confidence": {
+        "type": "String"
+      }
+    }
+  },
+  "navPhoto": "Fotó",
+  "ocrStatusHeld": "Megvan, az érték rögzítve",
+  "ocrReset": "Visszaállítás alapbeállításra",
+  "ocrResetDone": "Alapbeállítások visszaállítva. Mentéskor lesz végleges.",
+  "ocrSaveAsNew": "Mentés új profilként",
+  "ocrProfileSaved": "Profil elmentve",
+  "ocrUnsavedTitle": "Mentsem a módosításokat?",
+  "ocrDiscard": "Elvetés",
+  "ocrHintSwitch": "Másik felismerés felajánlása",
+  "ocrHintSwitchHelper": "Ha nem jön össze érték. Minden profilra érvényes.",
+  "ocrTryOther": "Próbáld ezzel",
+  "ocrReadAgain": "Új leolvasás"
 }

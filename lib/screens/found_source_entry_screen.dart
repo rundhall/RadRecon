@@ -214,7 +214,16 @@ class _FoundSourceEntryScreenState extends State<FoundSourceEntryScreen> {
     final loc = AppLocalizations.of(context)!;
     final unitSymbol = ActivityUnitController.current.symbol;
     return Scaffold(
-      appBar: AppBar(title: Text(loc.foundSourceTitle)),
+      appBar: AppBar(
+        title: Text(loc.foundSourceTitle),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.save),
+            tooltip: loc.saveButton,
+            onPressed: _save,
+          ),
+        ],
+      ),
       body: Form(
         key: _formKey,
         child: ListView(

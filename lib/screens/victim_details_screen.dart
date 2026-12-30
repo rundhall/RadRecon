@@ -513,6 +513,7 @@ class _MarkerDialogState extends State<_MarkerDialog> {
           children: [
             DropdownButtonFormField<MarkerKind>(
               initialValue: _kind,
+              isExpanded: true,
               decoration: InputDecoration(labelText: loc.victimMarkerKindLabel),
               items: [
                 for (final k in MarkerKind.values)
@@ -539,6 +540,7 @@ class _MarkerDialogState extends State<_MarkerDialog> {
             const SizedBox(height: 4),
             DropdownButtonFormField<String?>(
               initialValue: _isotope,
+              isExpanded: true,
               decoration: InputDecoration(labelText: loc.victimMarkerIsotopeLabel),
               items: [
                 const DropdownMenuItem<String?>(value: null, child: Text('—')),

@@ -3,6 +3,7 @@ import Flutter
 import MediaPlayer
 import UIKit
 import UserNotifications
+import Vision
 
 /// Bluetooth és fejhallgató médiagombok (lejátszás, következő, előző) és a
 /// billentyűzetes távirányítók médiagombjai.
@@ -113,9 +114,80 @@ final class RemoteKeys {
   }
 }
 
+/// Általános szövegfelismerés az eszközön, az Apple Vision keretrendszerrel
+/// (internet nélkül). A Dart szürke képet küld, és soronként kap szöveget,
+/// megbízhatóságot és 0..1 közötti helyzetet; az Android oldal
+/// (OcrChannel.kt) ugyanezt a formát adja.
+final class OcrChannel {
+  private let channel: FlutterMethodChannel
+  private let queue = DispatchQueue(label: "radrecon.ocr", qos: .userInitiated)
+
+  init(messenger: FlutterBinaryMessenger) {
+    channel = FlutterMethodChannel(name: "radrecon/ocr", binaryMessenger: messenger)
+    channel.setMethodCallHandler { [weak self] call, result in
+      guard call.method == "recognize", let self = self else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      guard let args = call.arguments as? [String: Any],
+            let bytes = (args["bytes"] as? FlutterStandardTypedData)?.data,
+            let width = args["width"] as? Int,
+            let height = args["height"] as? Int,
+            let image = OcrChannel.grayImage(bytes, width, height) else {
+        result(FlutterError(code: "bad_image", message: "Invalid image", details: nil))
+        return
+      }
+      self.queue.async {
+        do {
+          let lines = try OcrChannel.recognize(image)
+          DispatchQueue.main.async { result(lines) }
+        } catch {
+          DispatchQueue.main.async {
+            result(FlutterError(
+              code: "ocr_failed", message: error.localizedDescription, details: nil))
+          }
+        }
+      }
+    }
+  }
+
+  private static func grayImage(_ data: Data, _ width: Int, _ height: Int) -> CGImage? {
+    guard width > 0, height > 0, data.count >= width * height,
+          let provider = CGDataProvider(data: data as CFData) else { return nil }
+    return CGImage(
+      width: width, height: height,
+      bitsPerComponent: 8, bitsPerPixel: 8, bytesPerRow: width,
+      space: CGColorSpaceCreateDeviceGray(),
+      bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.none.rawValue),
+      provider: provider, decode: nil, shouldInterpolate: false,
+      intent: .defaultIntent)
+  }
+
+  private static func recognize(_ image: CGImage) throws -> [[String: Any]] {
+    let request = VNRecognizeTextRequest()
+    request.recognitionLevel = .accurate
+    // A nyelvi javítás "kijavítaná" a számokat és az egységeket.
+    request.usesLanguageCorrection = false
+    request.recognitionLanguages = ["en-US"]
+    try VNImageRequestHandler(cgImage: image, options: [:]).perform([request])
+    return (request.results ?? []).compactMap { observation -> [String: Any]? in
+      guard let best = observation.topCandidates(1).first else { return nil }
+      let box = observation.boundingBox  // az origó a bal alsó sarok
+      return [
+        "text": best.string,
+        "confidence": Double(best.confidence),
+        "left": Double(box.minX),
+        "top": Double(1 - box.maxY),
+        "height": Double(box.height),
+      ]
+    }
+  }
+}
+
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
   private var remoteKeys: RemoteKeys?
+  private var ocr: OcrChannel?
 
   override func application(
     _ application: UIApplication,
@@ -129,5 +201,6 @@ final class RemoteKeys {
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     remoteKeys = RemoteKeys(messenger: engineBridge.applicationRegistrar.messenger())
+    ocr = OcrChannel(messenger: engineBridge.applicationRegistrar.messenger())
   }
 }

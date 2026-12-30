@@ -1,29 +1,29 @@
 {
   "android": {
-    "latest_build": 20,
+    "latest_build": 21,
     "min_build": 0,
-    "latest_version": "1.1.20",
+    "latest_version": "1.1.11",
     "download_url": "https://play.google.com/store/apps/details?id=com.rundhall.rad_recon",
     "release_notes": ""
   },
   "ios": {
-    "latest_build": 20,
+    "latest_build": 21,
     "min_build": 0,
-    "latest_version": "1.1.20",
+    "latest_version": "1.1.11",
     "download_url": "https://apps.apple.com/hu/app/radrecon/id6818943288",
     "release_notes": ""
   },
   "macos": {
-    "latest_build": 20,
+    "latest_build": 21,
     "min_build": 0,
-    "latest_version": "1.1.20",
+    "latest_version": "1.1.11",
     "download_url": "https://radrecon.hu/downloads/RadRecon.dmg",
     "release_notes": ""
   },
   "windows": {
-    "latest_build": 20,
+    "latest_build": 21,
     "min_build": 0,
-    "latest_version": "1.1.20",
+    "latest_version": "1.1.11",
     "download_url": "https://radrecon.hu/downloads/RadRecon-x86_64-Installer.exe",
     "release_notes": ""
   }

@@ -5254,4 +5254,395 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get displaysPurpose =>
       'Ugyanazon a LAN- vagy WiFi-hálózaton lévő LED-kijelzőkön vagy kijelzőként futó telefonokon figyelmeztető információt tehetsz ki a helyszínen lévőknek, automatikus adatlekérdezésnél pedig a mért érték jelenik meg rajtuk.';
+
+  @override
+  String get ocrProfiles => 'Kamerás profilok';
+
+  @override
+  String get ocrProfile => 'Profil';
+
+  @override
+  String get ocrProfileTitle => 'Kamerás profil';
+
+  @override
+  String get ocrProfilesEmpty =>
+      'Még nincs kamerás profil. Vegyél fel egyet a műszer kijelzőjéhez, és az app a kameraképről olvassa le az értéket.';
+
+  @override
+  String get ocrNewProfile => 'Új profil';
+
+  @override
+  String get ocrGeneric => 'Kamera (általános)';
+
+  @override
+  String get ocrDuplicate => 'Másolat készítése';
+
+  @override
+  String ocrCopyName(String name) {
+    return '$name (másolat)';
+  }
+
+  @override
+  String get ocrDeleteTitle => 'Profil törlése';
+
+  @override
+  String ocrDeleteBody(String name) {
+    return 'Törlöd ezt a profilt: $name? A vele rögzített mérések megmaradnak.';
+  }
+
+  @override
+  String get ocrSettingsTitle => 'Kamera beállítás';
+
+  @override
+  String get ocrUnitApp => 'Csak a szám, az app mértékegységével';
+
+  @override
+  String get ocrNumberOnlyHelper =>
+      'A kijelzőn látszó betűket kihagyja. Ha egyértelműen más mértékegységet lát, nem veszi át az értéket.';
+
+  @override
+  String get ocrIssueUnitDiffers =>
+      'A kijelzőn más mértékegység látszik, mint a beállított.';
+
+  @override
+  String get ocrTabCamera => 'Előnézet';
+
+  @override
+  String get ocrTabSettings => 'Beállítások';
+
+  @override
+  String get ocrProfileName => 'Profil neve';
+
+  @override
+  String get ocrManufacturer => 'Gyártó (opcionális)';
+
+  @override
+  String get ocrModel => 'Típus (opcionális)';
+
+  @override
+  String get ocrInstrumentHelper =>
+      'A pontok ezt a műszert és a kalibrációját kapják.';
+
+  @override
+  String get ocrRoiValue => 'Érték';
+
+  @override
+  String get ocrRoiUnit => 'Mértékegység';
+
+  @override
+  String get ocrUnitPlace => 'Hol látszik a mértékegység';
+
+  @override
+  String get ocrUnitTogether => 'Az értékkel együtt';
+
+  @override
+  String get ocrUnitSeparate => 'Külön területen';
+
+  @override
+  String get ocrUnitAlternating => 'Az értékkel váltakozva';
+
+  @override
+  String get ocrUnitManual => 'Csak a szám, megadott mértékegységgel';
+
+  @override
+  String get ocrConfiguredUnit => 'Beállított mértékegység';
+
+  @override
+  String get ocrConfiguredUnitHelper =>
+      'A mérés ebben az egységben kapja az értéket. Más felismert egységet csak ismert szorzóval vált át.';
+
+  @override
+  String get ocrAliasHelper =>
+      'Ha a felismerő egy egységet mindig másképp olvas (például µSv/h helyett pSv/h), itt rendelheted a helyes egységhez.';
+
+  @override
+  String get ocrAliasAdd => 'Írásmód hozzáadása';
+
+  @override
+  String get ocrAliasText => 'Felismert szöveg';
+
+  @override
+  String get ocrSectionRecognition => 'Felismerés';
+
+  @override
+  String get ocrDisplayType => 'Kijelző fajtája';
+
+  @override
+  String get ocrDisplayDotMatrix => 'Pontmátrix';
+
+  @override
+  String get ocrDisplayOther => 'Egyéb';
+
+  @override
+  String get ocrMethod => 'Felismerés módja';
+
+  @override
+  String get ocrMethodHelper =>
+      'Szegmenses LCD- és LED-számokhoz a hétszegmenses, pontmátrixos vagy grafikus kijelzőhöz az általános való.';
+
+  @override
+  String get ocrMethodAuto => 'Mindkettő, egyezéssel';
+
+  @override
+  String get ocrMethodGeneral => 'Általános szövegfelismerés';
+
+  @override
+  String get ocrMethodSevenSegment => 'Hétszegmenses';
+
+  @override
+  String get ocrDecimalSeparator => 'Tizedesjel a kijelzőn';
+
+  @override
+  String get ocrDecimalAuto => 'Automatikus';
+
+  @override
+  String get ocrDecimalDot => 'Pont (1.23)';
+
+  @override
+  String get ocrDecimalComma => 'Vessző (1,23)';
+
+  @override
+  String get ocrDecimalNone => 'Nincs, egész számok';
+
+  @override
+  String get ocrDecimals => 'Tizedesjegyek száma (opcionális)';
+
+  @override
+  String get ocrDecimalsHelper =>
+      'Csak akkor add meg, ha a műszer mindig ugyanannyi tizedesjegyet mutat. Védelem az elveszett tizedespont ellen.';
+
+  @override
+  String get ocrRangeMin => 'Várt minimum';
+
+  @override
+  String get ocrRangeMax => 'Várt maximum';
+
+  @override
+  String get ocrRangeInvalid => 'A minimum legyen kisebb a maximumnál.';
+
+  @override
+  String get ocrMinConfidence => 'Legkisebb megbízhatóság';
+
+  @override
+  String get ocrStableFrames => 'Szükséges egyező leolvasások';
+
+  @override
+  String get ocrFrequency => 'Felismerés gyakorisága';
+
+  @override
+  String get ocrFrequencyHelper =>
+      'Ha a kijelző másodpercenként frissül, a gyakoriság legyen nagyobb a szükséges egyező leolvasások számánál, különben az érték sosem lesz stabil.';
+
+  @override
+  String get ocrSectionImage => 'Kép';
+
+  @override
+  String get ocrRotation => 'Kép forgatása';
+
+  @override
+  String get ocrBrightness => 'Fényerő';
+
+  @override
+  String get ocrContrast => 'Kontraszt';
+
+  @override
+  String get ocrDenoise => 'Zajszűrés';
+
+  @override
+  String get ocrAcquisitionMode => 'Rögzítés módja';
+
+  @override
+  String get ocrAcquisitionHelper =>
+      'Az időköz az automatikus mérésnél állítható. Átlagolt mentésnél és távolság szerinti rögzítésnél mindig az időzítés számít.';
+
+  @override
+  String get ocrModeTime => 'Időközönként';
+
+  @override
+  String get ocrModeChange => 'Változáskor';
+
+  @override
+  String get ocrModeCombined => 'Időközönként és változáskor';
+
+  @override
+  String get ocrChangeThreshold => 'Legkisebb jelentős változás';
+
+  @override
+  String get ocrChangeHelper => '0: minden stabil értékváltozást rögzít.';
+
+  @override
+  String get ocrStatusStarting => 'Kamera indul…';
+
+  @override
+  String get ocrStatusSearching => 'Kijelző keresése';
+
+  @override
+  String get ocrStatusConfirming => 'Ellenőrzés, tartsd mozdulatlanul';
+
+  @override
+  String get ocrStatusStable => 'Stabil leolvasás';
+
+  @override
+  String get ocrStatusUncertain => 'Bizonytalan leolvasás';
+
+  @override
+  String get ocrStatusUnknownUnit => 'Ismeretlen mértékegység';
+
+  @override
+  String get ocrStatusInvalid => 'Érvénytelen leolvasás';
+
+  @override
+  String get ocrStatusPaused => 'Szüneteltetve';
+
+  @override
+  String get ocrStatusCameraError => 'Kamerahiba';
+
+  @override
+  String get ocrStatusEngineError => 'Szövegfelismerési hiba';
+
+  @override
+  String get ocrIssueNoNumber =>
+      'Nincs felismerhető szám a kijelölt területen.';
+
+  @override
+  String get ocrIssueMultiple =>
+      'Több szám látszik. Szűkítsd a területet egyetlen értékre.';
+
+  @override
+  String get ocrIssueAmbiguous => 'Nem egyértelmű karakter a számban.';
+
+  @override
+  String get ocrIssueIncomplete => 'A szám hiányos.';
+
+  @override
+  String get ocrIssueSeparator =>
+      'A tizedesjel nem egyértelmű. Állítsd be a profilban.';
+
+  @override
+  String get ocrIssueSeparatorMissing =>
+      'Valószínűleg hiányzik a tizedesjel. Ellenőrizd a kijelzőn.';
+
+  @override
+  String get ocrIssueOverRange =>
+      'A műszer méréstartományon kívüli értéket vagy hibát jelez.';
+
+  @override
+  String get ocrIssueUnitMissing =>
+      'Nem látszik mértékegység. Jelöld ki, vagy add meg kézzel.';
+
+  @override
+  String get ocrIssueUnitUnknown =>
+      'A mértékegység nem azonosítható vagy nem váltható át.';
+
+  @override
+  String get ocrIssueOutOfRange =>
+      'Az érték a várt tartományon kívül van. Ha helyes, erősítsd meg.';
+
+  @override
+  String get ocrIssueLowConfidence =>
+      'Alacsony megbízhatóság. Menj közelebb, vagy javíts a fényeken.';
+
+  @override
+  String get ocrIssueDisagree => 'A két felismerő mást olvasott.';
+
+  @override
+  String get ocrNoValidReading => 'nincs friss, stabil leolvasás a kijelzőről';
+
+  @override
+  String ocrConfidenceValue(int percent) {
+    return 'Megbízhatóság: $percent%';
+  }
+
+  @override
+  String get ocrRawText => 'Felismert szöveg';
+
+  @override
+  String get ocrVerifyNotice =>
+      'A kamerával leolvasott értéket mindig ellenőrizd a műszer kijelzőjén, különösen sugárvédelmi és ABV-helyzetben.';
+
+  @override
+  String get ocrCorrect => 'Javítás';
+
+  @override
+  String get ocrCorrectTitle => 'Érték javítása vagy megerősítése';
+
+  @override
+  String get ocrCorrectInvalid => 'Adj meg számot, és válassz mértékegységet.';
+
+  @override
+  String get ocrTorch => 'Lámpa';
+
+  @override
+  String get ocrRetry => 'Újra';
+
+  @override
+  String get ocrPause => 'Szünet';
+
+  @override
+  String get ocrResume => 'Folytatás';
+
+  @override
+  String get ocrAim => 'Terület igazítása';
+
+  @override
+  String get ocrScanButton => 'Leolvasás a kijelzőről';
+
+  @override
+  String get ocrScanTitle => 'Kijelző leolvasása';
+
+  @override
+  String get ocrUseValue => 'Érték átvétele';
+
+  @override
+  String ocrNoteRead(String text, String confidence) {
+    return 'Kamerával leolvasva: „$text”, megbízhatóság $confidence';
+  }
+
+  @override
+  String ocrNoteCorrected(String text) {
+    return 'Kamerával leolvasva, kézzel megerősítve vagy javítva; felismert szöveg: „$text”';
+  }
+
+  @override
+  String ocrNoteAveraged(int count, String confidence) {
+    return '$count kamerás leolvasás átlaga, legkisebb megbízhatóság $confidence';
+  }
+
+  @override
+  String get navPhoto => 'Fotó';
+
+  @override
+  String get ocrStatusHeld => 'Megvan, az érték rögzítve';
+
+  @override
+  String get ocrReset => 'Visszaállítás alapbeállításra';
+
+  @override
+  String get ocrResetDone =>
+      'Alapbeállítások visszaállítva. Mentéskor lesz végleges.';
+
+  @override
+  String get ocrSaveAsNew => 'Mentés új profilként';
+
+  @override
+  String get ocrProfileSaved => 'Profil elmentve';
+
+  @override
+  String get ocrUnsavedTitle => 'Mentsem a módosításokat?';
+
+  @override
+  String get ocrDiscard => 'Elvetés';
+
+  @override
+  String get ocrHintSwitch => 'Másik felismerés felajánlása';
+
+  @override
+  String get ocrHintSwitchHelper =>
+      'Ha nem jön össze érték. Minden profilra érvényes.';
+
+  @override
+  String get ocrTryOther => 'Próbáld ezzel';
+
+  @override
+  String get ocrReadAgain => 'Új leolvasás';
 }

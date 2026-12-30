@@ -245,6 +245,7 @@ class _RadiationSourceEntryScreenState
             DropdownButtonFormField<String>(
               initialValue:
                   _isCustomNuclide ? _customNuclideSentinel : _nuclideName,
+              isExpanded: true,
               decoration: InputDecoration(labelText: loc.nuclideLabel),
               items: [
                 ...kKnownIsotopes.map(

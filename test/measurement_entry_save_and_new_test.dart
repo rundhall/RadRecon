@@ -157,7 +157,7 @@ void main() {
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();
       await fillPoint('50', '4');
-      await tester.tap(find.byTooltip('Save'));
+      await tester.tap(find.byTooltip('Save').first);
       for (var i = 0; i < 100 && result == null; i++) {
         await Future<void>.delayed(const Duration(milliseconds: 10));
         await tester.pump();

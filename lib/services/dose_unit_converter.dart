@@ -4,6 +4,7 @@ import '../models/count_rate_unit.dart';
 import '../models/dose_rate_unit.dart';
 import '../models/measurement_point.dart';
 import '../models/measurement_type.dart';
+import 'display_units.dart';
 import 'dose_unit_controller.dart';
 
 /// Dózisteljesítmény-egységek átalakítása közös alapra (µSv/h), hogy a mért
@@ -45,6 +46,9 @@ double channelReadingInAppUnit(ModbusChannel channel, double raw) {
     // Beütésszám: a műszer egysége (pl. kcps) beütés/s-ra váltva (cps/ncps).
     final from = CountRateOption.fromSymbol(channel.unit);
     return from == null ? raw : raw * from.baseFactor;
+  }
+  if (channel.type == MeasurementType.surfaceContamination) {
+    return convertSurfaceUnit(channel.unit, kSurfaceCanonicalUnit, raw) ?? raw;
   }
   if (channel.type != MeasurementType.doseRate) return raw;
   final from = DoseRateUnit.fromSymbol(channel.unit) ??

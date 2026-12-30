@@ -26,6 +26,7 @@ The app is free to use, needs no account and keeps all data on your device. We a
 - Instrument library with calibration date and factor.
 - Direct readout from WiFi Modbus/TCP instruments into the entry form.
 - Automatic logging at a time or distance interval while you walk.
+- Camera readout (Android, iPhone): reads the value and unit from the display of any instrument, offline. See [`docs/ocr_input.md`](docs/ocr_input.md).
 
 **Doses and people**
 - Dose collection per person: integrated automatically from a Modbus detector during automatic logging, or entered manually, and adjustable when a survey is closed.

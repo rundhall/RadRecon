@@ -1245,7 +1245,9 @@ class _SurveyMapScreenState extends State<SurveyMapScreen> {
               ListTile(
                 title: Text('${p.type.label(context)} · ${_dateFormat.format(p.timestamp)}'),
                 subtitle: p.value == null
-                    ? null
+                    ? p.gases.isEmpty
+                        ? null
+                        : Text(gasSummaryText(loc, p.gases))
                     : Text(loc.valueLabel(
                         formatSmartNumber(displayValueOf(p).value!),
                         displayValueOf(p).unit)),
@@ -1280,6 +1282,7 @@ class _SurveyMapScreenState extends State<SurveyMapScreen> {
               if (p.value != null)
                 Text(loc.valueLabel(
                     formatSmartNumber(displayValueOf(p).value!), displayValueOf(p).unit)),
+              if (p.gases.isNotEmpty) Text(gasSummaryText(loc, p.gases)),
               if (p.distanceFromSourceMeters != null)
                 Text('${loc.distanceFromSourceShortLabel}: '
                     '${formatDistanceMeters(p.distanceFromSourceMeters!)}'),

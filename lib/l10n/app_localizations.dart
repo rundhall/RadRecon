@@ -9588,6 +9588,720 @@ abstract class AppLocalizations {
   /// In hu, this message translates to:
   /// **'Ugyanazon a LAN- vagy WiFi-hálózaton lévő LED-kijelzőkön vagy kijelzőként futó telefonokon figyelmeztető információt tehetsz ki a helyszínen lévőknek, automatikus adatlekérdezésnél pedig a mért érték jelenik meg rajtuk.'**
   String get displaysPurpose;
+
+  /// No description provided for @ocrProfiles.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kamerás profilok'**
+  String get ocrProfiles;
+
+  /// No description provided for @ocrProfile.
+  ///
+  /// In hu, this message translates to:
+  /// **'Profil'**
+  String get ocrProfile;
+
+  /// No description provided for @ocrProfileTitle.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kamerás profil'**
+  String get ocrProfileTitle;
+
+  /// No description provided for @ocrProfilesEmpty.
+  ///
+  /// In hu, this message translates to:
+  /// **'Még nincs kamerás profil. Vegyél fel egyet a műszer kijelzőjéhez, és az app a kameraképről olvassa le az értéket.'**
+  String get ocrProfilesEmpty;
+
+  /// No description provided for @ocrNewProfile.
+  ///
+  /// In hu, this message translates to:
+  /// **'Új profil'**
+  String get ocrNewProfile;
+
+  /// No description provided for @ocrGeneric.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kamera (általános)'**
+  String get ocrGeneric;
+
+  /// No description provided for @ocrDuplicate.
+  ///
+  /// In hu, this message translates to:
+  /// **'Másolat készítése'**
+  String get ocrDuplicate;
+
+  /// No description provided for @ocrCopyName.
+  ///
+  /// In hu, this message translates to:
+  /// **'{name} (másolat)'**
+  String ocrCopyName(String name);
+
+  /// No description provided for @ocrDeleteTitle.
+  ///
+  /// In hu, this message translates to:
+  /// **'Profil törlése'**
+  String get ocrDeleteTitle;
+
+  /// No description provided for @ocrDeleteBody.
+  ///
+  /// In hu, this message translates to:
+  /// **'Törlöd ezt a profilt: {name}? A vele rögzített mérések megmaradnak.'**
+  String ocrDeleteBody(String name);
+
+  /// No description provided for @ocrSettingsTitle.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kamera beállítás'**
+  String get ocrSettingsTitle;
+
+  /// No description provided for @ocrUnitApp.
+  ///
+  /// In hu, this message translates to:
+  /// **'Csak a szám, az app mértékegységével'**
+  String get ocrUnitApp;
+
+  /// No description provided for @ocrNumberOnlyHelper.
+  ///
+  /// In hu, this message translates to:
+  /// **'A kijelzőn látszó betűket kihagyja. Ha egyértelműen más mértékegységet lát, nem veszi át az értéket.'**
+  String get ocrNumberOnlyHelper;
+
+  /// No description provided for @ocrIssueUnitDiffers.
+  ///
+  /// In hu, this message translates to:
+  /// **'A kijelzőn más mértékegység látszik, mint a beállított.'**
+  String get ocrIssueUnitDiffers;
+
+  /// No description provided for @ocrTabCamera.
+  ///
+  /// In hu, this message translates to:
+  /// **'Előnézet'**
+  String get ocrTabCamera;
+
+  /// No description provided for @ocrTabSettings.
+  ///
+  /// In hu, this message translates to:
+  /// **'Beállítások'**
+  String get ocrTabSettings;
+
+  /// No description provided for @ocrProfileName.
+  ///
+  /// In hu, this message translates to:
+  /// **'Profil neve'**
+  String get ocrProfileName;
+
+  /// No description provided for @ocrManufacturer.
+  ///
+  /// In hu, this message translates to:
+  /// **'Gyártó (opcionális)'**
+  String get ocrManufacturer;
+
+  /// No description provided for @ocrModel.
+  ///
+  /// In hu, this message translates to:
+  /// **'Típus (opcionális)'**
+  String get ocrModel;
+
+  /// No description provided for @ocrInstrumentHelper.
+  ///
+  /// In hu, this message translates to:
+  /// **'A pontok ezt a műszert és a kalibrációját kapják.'**
+  String get ocrInstrumentHelper;
+
+  /// No description provided for @ocrRoiValue.
+  ///
+  /// In hu, this message translates to:
+  /// **'Érték'**
+  String get ocrRoiValue;
+
+  /// No description provided for @ocrRoiUnit.
+  ///
+  /// In hu, this message translates to:
+  /// **'Mértékegység'**
+  String get ocrRoiUnit;
+
+  /// No description provided for @ocrUnitPlace.
+  ///
+  /// In hu, this message translates to:
+  /// **'Hol látszik a mértékegység'**
+  String get ocrUnitPlace;
+
+  /// No description provided for @ocrUnitTogether.
+  ///
+  /// In hu, this message translates to:
+  /// **'Az értékkel együtt'**
+  String get ocrUnitTogether;
+
+  /// No description provided for @ocrUnitSeparate.
+  ///
+  /// In hu, this message translates to:
+  /// **'Külön területen'**
+  String get ocrUnitSeparate;
+
+  /// No description provided for @ocrUnitAlternating.
+  ///
+  /// In hu, this message translates to:
+  /// **'Az értékkel váltakozva'**
+  String get ocrUnitAlternating;
+
+  /// No description provided for @ocrUnitManual.
+  ///
+  /// In hu, this message translates to:
+  /// **'Csak a szám, megadott mértékegységgel'**
+  String get ocrUnitManual;
+
+  /// No description provided for @ocrConfiguredUnit.
+  ///
+  /// In hu, this message translates to:
+  /// **'Beállított mértékegység'**
+  String get ocrConfiguredUnit;
+
+  /// No description provided for @ocrConfiguredUnitHelper.
+  ///
+  /// In hu, this message translates to:
+  /// **'A mérés ebben az egységben kapja az értéket. Más felismert egységet csak ismert szorzóval vált át.'**
+  String get ocrConfiguredUnitHelper;
+
+  /// No description provided for @ocrAliasHelper.
+  ///
+  /// In hu, this message translates to:
+  /// **'Ha a felismerő egy egységet mindig másképp olvas (például µSv/h helyett pSv/h), itt rendelheted a helyes egységhez.'**
+  String get ocrAliasHelper;
+
+  /// No description provided for @ocrAliasAdd.
+  ///
+  /// In hu, this message translates to:
+  /// **'Írásmód hozzáadása'**
+  String get ocrAliasAdd;
+
+  /// No description provided for @ocrAliasText.
+  ///
+  /// In hu, this message translates to:
+  /// **'Felismert szöveg'**
+  String get ocrAliasText;
+
+  /// No description provided for @ocrSectionRecognition.
+  ///
+  /// In hu, this message translates to:
+  /// **'Felismerés'**
+  String get ocrSectionRecognition;
+
+  /// No description provided for @ocrDisplayType.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kijelző fajtája'**
+  String get ocrDisplayType;
+
+  /// No description provided for @ocrDisplayDotMatrix.
+  ///
+  /// In hu, this message translates to:
+  /// **'Pontmátrix'**
+  String get ocrDisplayDotMatrix;
+
+  /// No description provided for @ocrDisplayOther.
+  ///
+  /// In hu, this message translates to:
+  /// **'Egyéb'**
+  String get ocrDisplayOther;
+
+  /// No description provided for @ocrMethod.
+  ///
+  /// In hu, this message translates to:
+  /// **'Felismerés módja'**
+  String get ocrMethod;
+
+  /// No description provided for @ocrMethodHelper.
+  ///
+  /// In hu, this message translates to:
+  /// **'Szegmenses LCD- és LED-számokhoz a hétszegmenses, pontmátrixos vagy grafikus kijelzőhöz az általános való.'**
+  String get ocrMethodHelper;
+
+  /// No description provided for @ocrMethodAuto.
+  ///
+  /// In hu, this message translates to:
+  /// **'Mindkettő, egyezéssel'**
+  String get ocrMethodAuto;
+
+  /// No description provided for @ocrMethodGeneral.
+  ///
+  /// In hu, this message translates to:
+  /// **'Általános szövegfelismerés'**
+  String get ocrMethodGeneral;
+
+  /// No description provided for @ocrMethodSevenSegment.
+  ///
+  /// In hu, this message translates to:
+  /// **'Hétszegmenses'**
+  String get ocrMethodSevenSegment;
+
+  /// No description provided for @ocrDecimalSeparator.
+  ///
+  /// In hu, this message translates to:
+  /// **'Tizedesjel a kijelzőn'**
+  String get ocrDecimalSeparator;
+
+  /// No description provided for @ocrDecimalAuto.
+  ///
+  /// In hu, this message translates to:
+  /// **'Automatikus'**
+  String get ocrDecimalAuto;
+
+  /// No description provided for @ocrDecimalDot.
+  ///
+  /// In hu, this message translates to:
+  /// **'Pont (1.23)'**
+  String get ocrDecimalDot;
+
+  /// No description provided for @ocrDecimalComma.
+  ///
+  /// In hu, this message translates to:
+  /// **'Vessző (1,23)'**
+  String get ocrDecimalComma;
+
+  /// No description provided for @ocrDecimalNone.
+  ///
+  /// In hu, this message translates to:
+  /// **'Nincs, egész számok'**
+  String get ocrDecimalNone;
+
+  /// No description provided for @ocrDecimals.
+  ///
+  /// In hu, this message translates to:
+  /// **'Tizedesjegyek száma (opcionális)'**
+  String get ocrDecimals;
+
+  /// No description provided for @ocrDecimalsHelper.
+  ///
+  /// In hu, this message translates to:
+  /// **'Csak akkor add meg, ha a műszer mindig ugyanannyi tizedesjegyet mutat. Védelem az elveszett tizedespont ellen.'**
+  String get ocrDecimalsHelper;
+
+  /// No description provided for @ocrRangeMin.
+  ///
+  /// In hu, this message translates to:
+  /// **'Várt minimum'**
+  String get ocrRangeMin;
+
+  /// No description provided for @ocrRangeMax.
+  ///
+  /// In hu, this message translates to:
+  /// **'Várt maximum'**
+  String get ocrRangeMax;
+
+  /// No description provided for @ocrRangeInvalid.
+  ///
+  /// In hu, this message translates to:
+  /// **'A minimum legyen kisebb a maximumnál.'**
+  String get ocrRangeInvalid;
+
+  /// No description provided for @ocrMinConfidence.
+  ///
+  /// In hu, this message translates to:
+  /// **'Legkisebb megbízhatóság'**
+  String get ocrMinConfidence;
+
+  /// No description provided for @ocrStableFrames.
+  ///
+  /// In hu, this message translates to:
+  /// **'Szükséges egyező leolvasások'**
+  String get ocrStableFrames;
+
+  /// No description provided for @ocrFrequency.
+  ///
+  /// In hu, this message translates to:
+  /// **'Felismerés gyakorisága'**
+  String get ocrFrequency;
+
+  /// No description provided for @ocrFrequencyHelper.
+  ///
+  /// In hu, this message translates to:
+  /// **'Ha a kijelző másodpercenként frissül, a gyakoriság legyen nagyobb a szükséges egyező leolvasások számánál, különben az érték sosem lesz stabil.'**
+  String get ocrFrequencyHelper;
+
+  /// No description provided for @ocrSectionImage.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kép'**
+  String get ocrSectionImage;
+
+  /// No description provided for @ocrRotation.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kép forgatása'**
+  String get ocrRotation;
+
+  /// No description provided for @ocrBrightness.
+  ///
+  /// In hu, this message translates to:
+  /// **'Fényerő'**
+  String get ocrBrightness;
+
+  /// No description provided for @ocrContrast.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kontraszt'**
+  String get ocrContrast;
+
+  /// No description provided for @ocrDenoise.
+  ///
+  /// In hu, this message translates to:
+  /// **'Zajszűrés'**
+  String get ocrDenoise;
+
+  /// No description provided for @ocrAcquisitionMode.
+  ///
+  /// In hu, this message translates to:
+  /// **'Rögzítés módja'**
+  String get ocrAcquisitionMode;
+
+  /// No description provided for @ocrAcquisitionHelper.
+  ///
+  /// In hu, this message translates to:
+  /// **'Az időköz az automatikus mérésnél állítható. Átlagolt mentésnél és távolság szerinti rögzítésnél mindig az időzítés számít.'**
+  String get ocrAcquisitionHelper;
+
+  /// No description provided for @ocrModeTime.
+  ///
+  /// In hu, this message translates to:
+  /// **'Időközönként'**
+  String get ocrModeTime;
+
+  /// No description provided for @ocrModeChange.
+  ///
+  /// In hu, this message translates to:
+  /// **'Változáskor'**
+  String get ocrModeChange;
+
+  /// No description provided for @ocrModeCombined.
+  ///
+  /// In hu, this message translates to:
+  /// **'Időközönként és változáskor'**
+  String get ocrModeCombined;
+
+  /// No description provided for @ocrChangeThreshold.
+  ///
+  /// In hu, this message translates to:
+  /// **'Legkisebb jelentős változás'**
+  String get ocrChangeThreshold;
+
+  /// No description provided for @ocrChangeHelper.
+  ///
+  /// In hu, this message translates to:
+  /// **'0: minden stabil értékváltozást rögzít.'**
+  String get ocrChangeHelper;
+
+  /// No description provided for @ocrStatusStarting.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kamera indul…'**
+  String get ocrStatusStarting;
+
+  /// No description provided for @ocrStatusSearching.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kijelző keresése'**
+  String get ocrStatusSearching;
+
+  /// No description provided for @ocrStatusConfirming.
+  ///
+  /// In hu, this message translates to:
+  /// **'Ellenőrzés, tartsd mozdulatlanul'**
+  String get ocrStatusConfirming;
+
+  /// No description provided for @ocrStatusStable.
+  ///
+  /// In hu, this message translates to:
+  /// **'Stabil leolvasás'**
+  String get ocrStatusStable;
+
+  /// No description provided for @ocrStatusUncertain.
+  ///
+  /// In hu, this message translates to:
+  /// **'Bizonytalan leolvasás'**
+  String get ocrStatusUncertain;
+
+  /// No description provided for @ocrStatusUnknownUnit.
+  ///
+  /// In hu, this message translates to:
+  /// **'Ismeretlen mértékegység'**
+  String get ocrStatusUnknownUnit;
+
+  /// No description provided for @ocrStatusInvalid.
+  ///
+  /// In hu, this message translates to:
+  /// **'Érvénytelen leolvasás'**
+  String get ocrStatusInvalid;
+
+  /// No description provided for @ocrStatusPaused.
+  ///
+  /// In hu, this message translates to:
+  /// **'Szüneteltetve'**
+  String get ocrStatusPaused;
+
+  /// No description provided for @ocrStatusCameraError.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kamerahiba'**
+  String get ocrStatusCameraError;
+
+  /// No description provided for @ocrStatusEngineError.
+  ///
+  /// In hu, this message translates to:
+  /// **'Szövegfelismerési hiba'**
+  String get ocrStatusEngineError;
+
+  /// No description provided for @ocrIssueNoNumber.
+  ///
+  /// In hu, this message translates to:
+  /// **'Nincs felismerhető szám a kijelölt területen.'**
+  String get ocrIssueNoNumber;
+
+  /// No description provided for @ocrIssueMultiple.
+  ///
+  /// In hu, this message translates to:
+  /// **'Több szám látszik. Szűkítsd a területet egyetlen értékre.'**
+  String get ocrIssueMultiple;
+
+  /// No description provided for @ocrIssueAmbiguous.
+  ///
+  /// In hu, this message translates to:
+  /// **'Nem egyértelmű karakter a számban.'**
+  String get ocrIssueAmbiguous;
+
+  /// No description provided for @ocrIssueIncomplete.
+  ///
+  /// In hu, this message translates to:
+  /// **'A szám hiányos.'**
+  String get ocrIssueIncomplete;
+
+  /// No description provided for @ocrIssueSeparator.
+  ///
+  /// In hu, this message translates to:
+  /// **'A tizedesjel nem egyértelmű. Állítsd be a profilban.'**
+  String get ocrIssueSeparator;
+
+  /// No description provided for @ocrIssueSeparatorMissing.
+  ///
+  /// In hu, this message translates to:
+  /// **'Valószínűleg hiányzik a tizedesjel. Ellenőrizd a kijelzőn.'**
+  String get ocrIssueSeparatorMissing;
+
+  /// No description provided for @ocrIssueOverRange.
+  ///
+  /// In hu, this message translates to:
+  /// **'A műszer méréstartományon kívüli értéket vagy hibát jelez.'**
+  String get ocrIssueOverRange;
+
+  /// No description provided for @ocrIssueUnitMissing.
+  ///
+  /// In hu, this message translates to:
+  /// **'Nem látszik mértékegység. Jelöld ki, vagy add meg kézzel.'**
+  String get ocrIssueUnitMissing;
+
+  /// No description provided for @ocrIssueUnitUnknown.
+  ///
+  /// In hu, this message translates to:
+  /// **'A mértékegység nem azonosítható vagy nem váltható át.'**
+  String get ocrIssueUnitUnknown;
+
+  /// No description provided for @ocrIssueOutOfRange.
+  ///
+  /// In hu, this message translates to:
+  /// **'Az érték a várt tartományon kívül van. Ha helyes, erősítsd meg.'**
+  String get ocrIssueOutOfRange;
+
+  /// No description provided for @ocrIssueLowConfidence.
+  ///
+  /// In hu, this message translates to:
+  /// **'Alacsony megbízhatóság. Menj közelebb, vagy javíts a fényeken.'**
+  String get ocrIssueLowConfidence;
+
+  /// No description provided for @ocrIssueDisagree.
+  ///
+  /// In hu, this message translates to:
+  /// **'A két felismerő mást olvasott.'**
+  String get ocrIssueDisagree;
+
+  /// No description provided for @ocrNoValidReading.
+  ///
+  /// In hu, this message translates to:
+  /// **'nincs friss, stabil leolvasás a kijelzőről'**
+  String get ocrNoValidReading;
+
+  /// No description provided for @ocrConfidenceValue.
+  ///
+  /// In hu, this message translates to:
+  /// **'Megbízhatóság: {percent}%'**
+  String ocrConfidenceValue(int percent);
+
+  /// No description provided for @ocrRawText.
+  ///
+  /// In hu, this message translates to:
+  /// **'Felismert szöveg'**
+  String get ocrRawText;
+
+  /// No description provided for @ocrVerifyNotice.
+  ///
+  /// In hu, this message translates to:
+  /// **'A kamerával leolvasott értéket mindig ellenőrizd a műszer kijelzőjén, különösen sugárvédelmi és ABV-helyzetben.'**
+  String get ocrVerifyNotice;
+
+  /// No description provided for @ocrCorrect.
+  ///
+  /// In hu, this message translates to:
+  /// **'Javítás'**
+  String get ocrCorrect;
+
+  /// No description provided for @ocrCorrectTitle.
+  ///
+  /// In hu, this message translates to:
+  /// **'Érték javítása vagy megerősítése'**
+  String get ocrCorrectTitle;
+
+  /// No description provided for @ocrCorrectInvalid.
+  ///
+  /// In hu, this message translates to:
+  /// **'Adj meg számot, és válassz mértékegységet.'**
+  String get ocrCorrectInvalid;
+
+  /// No description provided for @ocrTorch.
+  ///
+  /// In hu, this message translates to:
+  /// **'Lámpa'**
+  String get ocrTorch;
+
+  /// No description provided for @ocrRetry.
+  ///
+  /// In hu, this message translates to:
+  /// **'Újra'**
+  String get ocrRetry;
+
+  /// No description provided for @ocrPause.
+  ///
+  /// In hu, this message translates to:
+  /// **'Szünet'**
+  String get ocrPause;
+
+  /// No description provided for @ocrResume.
+  ///
+  /// In hu, this message translates to:
+  /// **'Folytatás'**
+  String get ocrResume;
+
+  /// No description provided for @ocrAim.
+  ///
+  /// In hu, this message translates to:
+  /// **'Terület igazítása'**
+  String get ocrAim;
+
+  /// No description provided for @ocrScanButton.
+  ///
+  /// In hu, this message translates to:
+  /// **'Leolvasás a kijelzőről'**
+  String get ocrScanButton;
+
+  /// No description provided for @ocrScanTitle.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kijelző leolvasása'**
+  String get ocrScanTitle;
+
+  /// No description provided for @ocrUseValue.
+  ///
+  /// In hu, this message translates to:
+  /// **'Érték átvétele'**
+  String get ocrUseValue;
+
+  /// No description provided for @ocrNoteRead.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kamerával leolvasva: „{text}”, megbízhatóság {confidence}'**
+  String ocrNoteRead(String text, String confidence);
+
+  /// No description provided for @ocrNoteCorrected.
+  ///
+  /// In hu, this message translates to:
+  /// **'Kamerával leolvasva, kézzel megerősítve vagy javítva; felismert szöveg: „{text}”'**
+  String ocrNoteCorrected(String text);
+
+  /// No description provided for @ocrNoteAveraged.
+  ///
+  /// In hu, this message translates to:
+  /// **'{count} kamerás leolvasás átlaga, legkisebb megbízhatóság {confidence}'**
+  String ocrNoteAveraged(int count, String confidence);
+
+  /// No description provided for @navPhoto.
+  ///
+  /// In hu, this message translates to:
+  /// **'Fotó'**
+  String get navPhoto;
+
+  /// No description provided for @ocrStatusHeld.
+  ///
+  /// In hu, this message translates to:
+  /// **'Megvan, az érték rögzítve'**
+  String get ocrStatusHeld;
+
+  /// No description provided for @ocrReset.
+  ///
+  /// In hu, this message translates to:
+  /// **'Visszaállítás alapbeállításra'**
+  String get ocrReset;
+
+  /// No description provided for @ocrResetDone.
+  ///
+  /// In hu, this message translates to:
+  /// **'Alapbeállítások visszaállítva. Mentéskor lesz végleges.'**
+  String get ocrResetDone;
+
+  /// No description provided for @ocrSaveAsNew.
+  ///
+  /// In hu, this message translates to:
+  /// **'Mentés új profilként'**
+  String get ocrSaveAsNew;
+
+  /// No description provided for @ocrProfileSaved.
+  ///
+  /// In hu, this message translates to:
+  /// **'Profil elmentve'**
+  String get ocrProfileSaved;
+
+  /// No description provided for @ocrUnsavedTitle.
+  ///
+  /// In hu, this message translates to:
+  /// **'Mentsem a módosításokat?'**
+  String get ocrUnsavedTitle;
+
+  /// No description provided for @ocrDiscard.
+  ///
+  /// In hu, this message translates to:
+  /// **'Elvetés'**
+  String get ocrDiscard;
+
+  /// No description provided for @ocrHintSwitch.
+  ///
+  /// In hu, this message translates to:
+  /// **'Másik felismerés felajánlása'**
+  String get ocrHintSwitch;
+
+  /// No description provided for @ocrHintSwitchHelper.
+  ///
+  /// In hu, this message translates to:
+  /// **'Ha nem jön össze érték. Minden profilra érvényes.'**
+  String get ocrHintSwitchHelper;
+
+  /// No description provided for @ocrTryOther.
+  ///
+  /// In hu, this message translates to:
+  /// **'Próbáld ezzel'**
+  String get ocrTryOther;
+
+  /// No description provided for @ocrReadAgain.
+  ///
+  /// In hu, this message translates to:
+  /// **'Új leolvasás'**
+  String get ocrReadAgain;
 }
 
 class _AppLocalizationsDelegate

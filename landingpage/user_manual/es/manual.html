@@ -35,7 +35,7 @@
       <div class="container">
 
 <h1>Manual de usuario de RadRecon</h1>
-<p>Última actualización: 27/12/2026</p>
+<p>Última actualización: 30/12/2026</p>
 <p>La app está disponible en húngaro, inglés, alemán, español, francés e italiano. En este manual, los nombres de los botones y de las opciones de menú aparecen en negrita tal como se ven en la versión española de la app.</p>
 
 <h2>Contenido</h2>
@@ -69,6 +69,7 @@
 <li><strong>Idioma:</strong> húngaro, inglés, alemán, español, francés, italiano o el idioma del teléfono.</li>
 <li><strong>Apariencia:</strong> tema claro, oscuro o del sistema.</li>
 <li><strong>Umbrales de alerta:</strong> un nivel de aviso y uno de alarma por tipo de medición. Por encima del nivel de aviso, la pantalla del registro automático y las pantallas externas se ponen amarillas, por encima del nivel de alarma rojas, y cuando un valor registrado alcanza el nivel de alarma, la app avisa con un sonido y una ventana emergente. El nivel de aviso debe ser inferior al de alarma. Deja un campo vacío para no usar ese nivel.</li>
+<li><strong>Ajustes de la cámara:</strong> ajustes para leer una pantalla con la cámara (Android y iPhone), ver la sección 3. En la pestaña <strong>Vista previa</strong> los compruebas con la imagen en directo. Arriba puedes cambiar entre el modo genérico y los perfiles guardados, y borrar el perfil elegido con la papelera.</li>
 <li><strong>Notificaciones de vencimiento:</strong> desactivadas por defecto. Una vez activadas, la app te recuerda a las 8:00 los próximos vencimientos de fuentes (vida útil, revisión) y de personas (reconocimiento médico, formación). Elige con qué antelación: el mismo día, 1 día, 2 días o 1 semana antes. Las notificaciones deben estar permitidas en los ajustes del teléfono.</li>
 <li><strong>Cambiar de empresa:</strong> abre el selector de empresa, ver la sección 7.</li>
 <li><strong>Guardar la base de datos en un archivo / Cargar la base de datos desde un archivo:</strong> guarda todos los datos (inspecciones, puntos, instrumentos, fuentes, personas, zonas marcadas en el mapa, fotos y archivos adjuntos) en un único archivo de copia de seguridad, o carga uno, por ejemplo en un teléfono nuevo. La carga sobrescribe todos los datos del dispositivo.</li>
@@ -93,7 +94,7 @@
 <li><strong>Tipo de medición siguiente / anterior</strong></li>
 <li><strong>Iniciar / terminar promedio Modbus:</strong> terminar acepta las muestras recogidas hasta ese momento.</li>
 <li><strong>Posición de la fuente sí/no</strong></li>
-<li><strong>Iniciar / detener el registro automático:</strong> desde la lista de inspecciones abre la pantalla de registro automático y lo inicia. Se necesita un instrumento Modbus.</li>
+<li><strong>Iniciar / detener el registro automático:</strong> desde la lista de inspecciones abre la pantalla de registro automático y lo inicia. Se necesita un instrumento Modbus o un canal de cámara seleccionado en el último registro.</li>
 </ul>
 <p>Un comando correcto produce una breve vibración. Si un comando no se puede ejecutar en ese momento, por ejemplo una consulta Modbus sin instrumento conectado, no pasa nada.</p>
 <h3>Documentos y permisos de la empresa</h3>
@@ -116,6 +117,17 @@
 
 
 <p>Un instrumento puede proporcionar varias magnitudes. En la sección <strong>Magnitudes medidas y registros</strong> define, para cada tipo de medición (por ejemplo tasa de dosis y tasa de cuenta), un registro y una unidad; solo se admite un registro por tipo. La lectura manual, el promediado y el registro automático usan el registro del tipo seleccionado.</p>
+<h3 id="camera-profiles">Perfiles de cámara</h3>
+<p>En Android y iPhone la app puede leer con la cámara el valor de la pantalla de cualquier instrumento, sin conexión de red. Un perfil de cámara describe cómo leer una pantalla. Abre los perfiles con <strong>Perfiles de cámara</strong> en los ajustes, con el icono de cámara en la parte superior de la lista de instrumentos o, durante la lectura, con el menú ⋮ junto al selector de perfil. Añade uno con <strong>Nuevo perfil</strong>, o con <strong>Guardar como nuevo perfil</strong> del menú ⋮ a partir de una lectura ya ajustada. Un perfil guardado se puede editar, copiar y eliminar; las mediciones anteriores se conservan.</p>
+<ul>
+<li><strong>Pestaña Vista previa:</strong> arrastra en cualquier punto de la imagen para llevar el marco amarillo al número; ajusta su tamaño por una esquina o con dos dedos. Si la unidad aparece en otro sitio, elige <strong>En un área separada</strong> y coloca encima el marco azul. Bajo la imagen ves lo que reconoce la app. El marco debe ceñirse a un solo número.</li>
+<li><strong>Magnitud y unidad:</strong> tasa de dosis, contaminación superficial, tasa de recuento, gas o meteorología. De forma predeterminada, la app lee solo el número e ignora las letras de la pantalla. La unidad es la configurada en la app en <strong>Ajustes de la cámara</strong>, o la fijada en el perfil; debe coincidir con la pantalla del instrumento. Si la pantalla muestra claramente otra unidad, el valor no se acepta. También puedes hacer que la unidad se lea de la pantalla.</li>
+<li><strong>Instrumento:</strong> si vinculas el perfil a un instrumento, los puntos reciben ese instrumento y sus datos de calibración.</li>
+<li><strong>Método de reconocimiento:</strong> <strong>Siete segmentos</strong> para dígitos LCD y LED segmentados; en otro caso, <strong>Reconocimiento de texto general</strong>. Siete segmentos es la opción predeterminada.</li>
+<li><strong>Separador decimal en la pantalla</strong> y <strong>Número de decimales:</strong> indícalos si puedes. Protegen contra un separador decimal perdido, que cambiaría el valor por un factor de diez o más.</li>
+<li><strong>Lecturas coincidentes necesarias:</strong> un valor se acepta solo tras este número de lecturas idénticas seguidas (3 por defecto). Un cambio de unidad exige el doble.</li>
+<li><strong>Restaurar valores predeterminados:</strong> restablece el área marcada y los ajustes de lectura; se conservan el nombre, el instrumento, la magnitud y la unidad del perfil. Se aplica al guardar.</li>
+</ul>
 <h2 id="m4">4. Fuentes radiactivas</h2>
 <p>Las fuentes se guardan en un registro que se abre desde la pantalla principal, se introducen una sola vez y se asocian a los puntos de medida cuando hace falta. Una fuente tiene:</p>
 <ul>
@@ -184,16 +196,21 @@
 <li><strong>Tipo de medida:</strong> tasa de dosis, contaminación superficial, tasa de recuento (cps), tasa de recuento de neutrones (cps), muestreo, meteorología, <strong>sustancia química</strong> o <strong>material biológico</strong>. Los puntos de meteorología, química y biología no tienen valor medido, y para ellos no se muestra la sección de fuentes radiactivas.</li>
 <li><strong>Nombre del lugar, Valor medido y Unidad.</strong> Cada tipo tiene una unidad por defecto.</li>
 <li><strong>Distancia a la fuente</strong> y <strong>Nucleído</strong>, a partir de los cuales la app da una estimación rápida de la actividad a partir del valor medido.</li>
-<li><strong>Instrumento:</strong> elige uno de tu lista o añade uno nuevo con el botón de más. Para un instrumento Modbus, usa <strong>Consulta Modbus</strong> para leer el valor directamente.</li>
+<li><strong>Instrumento:</strong> elige uno de tu lista o añade uno nuevo con el botón de más. Para un instrumento Modbus, usa <strong>Consulta Modbus</strong> para leer el valor directamente. También puedes leer el valor de la pantalla con la cámara, ver más abajo.</li>
 <li><strong>Posición:</strong> latitud y longitud, con <strong>GPS en vivo</strong> para tomar la posición actual u <strong>En el mapa</strong> para elegirla en el mapa.</li>
 <li><strong>Esta es la posición de la fuente (valor máximo):</strong> marca el punto de mayor lectura.</li>
 <li><strong>Aquí se tomó una muestra física:</strong> introduce el ID del contenedor, la cantidad y el método de muestreo.</li>
-<li><strong>Notas</strong> y una <strong>foto</strong> hecha con la cámara o elegida de la galería.</li>
+<li><strong>Notas</strong> y una <strong>foto</strong> hecha con la cámara o elegida de la galería. Para ello pulsa <strong>Foto</strong> en la barra inferior.</li>
 </ul>
 <p>Si el valor alcanza o supera el umbral de su tipo, la app muestra la alerta. Todo cambio posterior en un punto se anota en su historial, de modo que el valor original sigue siendo trazable.</p>
 <h3>Unidades, error y promedio</h3>
 <p>Junto al valor medido, una lista permite elegir otra unidad; el número se convierte automáticamente. Bajo el valor, el campo <strong>Error (±)</strong> contiene la incertidumbre de la medición en la misma unidad. Introdúcela a mano cuando escribas el valor manualmente. El protocolo muestra el valor como «valor ± error» y el CSV tiene columnas propias.</p>
 <p>Con un instrumento Modbus, pulsa <strong>Medición promediada</strong> en lugar de una consulta única. Elige la duración (de 10 s a 5 min); la App lee el instrumento cada segundo y muestra la media acumulada con su error. <strong>Listo</strong> acepta las muestras reunidas hasta ese momento, Cancel las descarta. El valor es la media, el error es el error estándar de la media (1σ, desviación estándar dividida por √n); el número de muestras y la duración se guardan con el punto y se imprimen en el protocolo. Para el error hacen falta al menos 2 muestras válidas. El error es estadístico: no incluye la incertidumbre de calibración del instrumento y es demasiado pequeño si el propio instrumento suaviza su lectura.</p>
+<h3 id="camera-reading">Leer una pantalla con la cámara</h3>
+<p>Pulsa <strong>OCR</strong> en la barra inferior del punto de medida (Android y iPhone). Elige un perfil, o <strong>Cámara (genérica)</strong> sin perfil, y apunta el marco al número. Con el primer valor estable la lectura se detiene, el teléfono vibra y el valor se mantiene aunque muevas la cámara. <strong>Leer de nuevo</strong> la reinicia. Para aceptar el valor, pulsa <strong>Usar este valor</strong>; el valor pasa al formulario, donde aún puedes cambiarlo. El botón está en gris en los tipos de medición que no se pueden leer de una pantalla.</p>
+<p>Si durante unos segundos no se obtiene un valor, aparece <strong>Probar con</strong>. Cambia entre el reconocimiento de siete segmentos y el general. Si funciona y aceptas el valor, la app empezará con él la próxima vez. El botón indica a qué método cambia y se puede desactivar en los ajustes de la cámara. La fila bajo la imagen muestra siempre qué método funciona y a cuál sustituyó; tócala para cambiar en cualquier momento.</p>
+<p>Si la lectura es incierta, la app muestra el motivo y no ofrece el valor. Acércate, evita los reflejos o pulsa <strong>Corregir</strong> para introducir o confirmar tú mismo el valor. La app nunca sustituye caracteres dudosos ni un separador decimal que falta. El texto reconocido y la confianza se guardan con el punto y aparecen en las notas del acta y del CSV.</p>
+<p><strong>Comprueba siempre el valor en la pantalla del instrumento</strong>, sobre todo en protección radiológica y operaciones NRBQ.</p>
 <h3>Identificación del nucleído y blindaje</h3>
 <p>La sección <strong>Identificación del nucleído</strong> registra si el nucleído está identificado (de la lista u otro), es desconocido o es una mezcla de fuentes. La estimación de la actividad a partir del valor medido solo aparece cuando hay exactamente un nucleído identificado y se ha introducido la distancia a la fuente. Muestra la actividad (sin blindaje).</p>
 <p>Si la fuente está tras un blindaje, pulsa <strong>Añadir capa</strong> y elige el material (plomo, acero, hormigón, wolframio, aluminio o agua) y el espesor. Se pueden añadir varias capas. La App estima entonces también la actividad de la fuente blindada. La estimación usa espesores de semirreducción orientativos e ignora la radiación dispersa, por lo que tiende a sobrestimar la actividad.</p>
@@ -234,7 +251,7 @@
 <h2 id="m12">12. Herramientas</h2>
 <p>La barra inferior de la lista de puntos de una inspección contiene <strong>Mapa</strong>, <strong>Registro auto</strong> (registro automático), <strong>Personas</strong> e <strong>Informe</strong>. Las demás herramientas están en el menú de la inspección (tres puntos).</p>
 <ul>
-<li><strong>Registro automático:</strong> registra puntos desde uno o varios instrumentos Modbus/TCP por intervalo de tiempo (mínimo 1 segundo) o de distancia (mínimo 1 metro). La barra inferior contiene <strong>Iniciar</strong> y <strong>Detener</strong>, el modo de pantalla completa <strong>Instrumento</strong>, <strong>Pantallas</strong> e <strong>Instrumentos</strong>. Muestra los puntos registrados, el último valor y las lecturas fallidas. La app recuerda los ajustes del último registro iniciado (modo, intervalo o distancia, promedio, canales elegidos) y la próxima vez se abre con ellos. En el modo por tiempo se pueden guardar promedios, ver más abajo. El registro solo funciona mientras esta pantalla está abierta; si el teléfono se bloquea o cambias de app, se pausa y hay que reiniciarlo.</li>
+<li><strong>Registro automático:</strong> registra puntos desde uno o varios instrumentos Modbus/TCP por intervalo de tiempo (mínimo 1 segundo) o de distancia (mínimo 1 metro). Los valores también pueden venir de la cámara, ver más abajo. La barra inferior contiene <strong>Iniciar</strong> y <strong>Detener</strong>, el modo de pantalla completa <strong>Instrumento</strong>, <strong>Pantallas</strong> e <strong>Instrumentos</strong>. Muestra los puntos registrados, el último valor y las lecturas fallidas. La app recuerda los ajustes del último registro iniciado (modo, intervalo o distancia, promedio, canales elegidos) y la próxima vez se abre con ellos. En el modo por tiempo se pueden guardar promedios, ver más abajo. El registro solo funciona mientras esta pantalla está abierta; si el teléfono se bloquea o cambias de app, se pausa y hay que reiniciarlo.</li>
 <li><strong>Medición de distancia:</strong> distancia y rumbo desde tu posición actual o desde un punto de partida elegido hasta un punto de destino. Con <strong>Seguimiento en vivo</strong>, los valores se actualizan mientras caminas en la dirección de la flecha.</li>
 <li><strong>Calculadora de isótopos:</strong> convierte actividad (MBq) en tasa de dosis (µSv/h) a una distancia, o una tasa de dosis medida en actividad. Nucleidos incorporados: Co-60, Cs-137, Ir-192, Ra-226, I-131, Na-22 y Am-241.</li>
 <li><strong>Calculadora de desintegración:</strong> funciona en dos modos, <strong>Actividad tras el tiempo t</strong> y <strong>Tiempo hasta la actividad objetivo</strong>. Usa el periodo de semidesintegración de un nucleido (de la lista, o uno propio). Si introduces una distancia, muestra además la tasa de dosis a esa distancia. El cálculo es decaimiento exponencial puro: no incluye los nucleidos hijos ni otras radiaciones.</li>
@@ -258,6 +275,9 @@
 </ul>
 <p>El punto guarda la media, la incertidumbre (1σ, en el campo de error), el número de lecturas y el tiempo de promedio. La posición es la del inicio del promedio. La incertidumbre es una evaluación de tipo A según la GUM (JCGM 100): la desviación típica de las lecturas dividida por la raíz cuadrada del número de muestras. Los medidores de tasa de dosis suavizan el valor mostrado, por lo que las lecturas sucesivas no son independientes. Por eso la app usa un número de muestras equivalente, estimado a partir de la correlación entre lecturas vecinas, para que la incertidumbre no salga menor de lo que es. Si el instrumento devuelve el mismo valor durante mucho tiempo, no se puede calcular la incertidumbre. La incertidumbre de la calibración no está incluida.</p>
 <p>Durante el promedio, la pantalla te recuerda que no te muevas y muestra el tiempo transcurrido, el número de lecturas y la incertidumbre actual. Si la posición se desplaza más que la imprecisión del GPS, al menos 10 metros, se anota en la lista de eventos y en la nota del punto. Al detener, también se guarda el promedio de la ventana sin terminar si tiene al menos 5 lecturas. Las alarmas, la vibración y las pantallas externas siguen actualizándose con cada lectura durante el promedio. El registro por distancia no tiene promedio.</p>
+<h3 id="camera-logging">Registro desde una pantalla con la cámara</h3>
+<p>En el registro automático la cámara aparece entre los canales como <strong>Cámara (genérica)</strong> y con tus perfiles guardados. Solo puede funcionar un canal de cámara a la vez, también junto con instrumentos Modbus. Durante el registro ves la imagen en directo y el estado, y puedes usar <strong>Pausar</strong>, <strong>Ajustar el área</strong> y <strong>Corregir</strong>. El promedio, la dosis, las alarmas y las pantallas funcionan como con un instrumento Modbus.</p>
+<p>El perfil define cuándo se registra un punto: <strong>A intervalos</strong>, <strong>Al cambiar</strong> o <strong>A intervalos y al cambiar</strong>, con un cambio significativo mínimo ajustable. El guardado promediado y el registro por distancia siguen su propio ritmo. Sin una lectura estable reciente no se guarda ningún punto y cuenta como lectura fallida. Fija bien el teléfono; la cámara solo funciona mientras la app está en primer plano.</p>
 <h3 id="external-displays">Pantallas externas</h3>
 <p>El valor del canal mostrado en el registro automático se puede enviar a las pantallas LED de Timer Sidekick y Match Sidekick, o a otro teléfono con RadRecon en modo pantalla. Abre <strong>Pantallas externas</strong> en los Ajustes, o <strong>Pantallas</strong> en la barra inferior del registro automático. La barra inferior de Pantallas externas contiene <strong>Buscar</strong>, <strong>Dirección IP</strong>, <strong>Pantalla teléfono</strong> y <strong>Mostrar</strong>.</p>
 <ul>
@@ -293,6 +313,7 @@
 <li><strong>Sin notificaciones de vencimiento:</strong> actívalas en los ajustes y permite las notificaciones de RadRecon en los ajustes del teléfono.</li>
 <li><strong>Mala precisión del GPS:</strong> usa <strong>GPS promediado</strong> en la pantalla del punto estando quieto, véase la sección 9.</li>
 <li><strong>La pantalla no muestra nada o no responde:</strong> el teléfono y la pantalla deben estar en la misma wifi. Desbloquea una pantalla protegida con su contraseña. Si Timer Sidekick o Match Sidekick está abierto en el mismo teléfono, ciérralo, porque usan el mismo puerto de red. Las pantallas LED necesitan el firmware 1.1.20 o posterior.</li>
+<li><strong>La lectura con la cámara no se estabiliza:</strong> mantén quieto el teléfono, acércate y evita los reflejos. Si el número cambia más rápido de lo que se reúnen las lecturas idénticas, aumenta la frecuencia de reconocimiento o reduce el número de lecturas en el perfil. Si la unidad siempre se lee mal, asigna el texto reconocido a la unidad correcta en el perfil.</li>
 </ul>
 <p>Si el problema continúa, escribe a <a href="mailto:info@radrecon.hu">info@radrecon.hu</a>.</p>
 

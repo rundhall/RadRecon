@@ -35,7 +35,7 @@
       <div class="container">
 
 <h1>RadRecon User Manual</h1>
-<p>Last updated: 27.12.2026</p>
+<p>Last updated: 30.12.2026</p>
 
 <h2>Contents</h2>
 <ol>
@@ -68,6 +68,7 @@
 <li><strong>Language:</strong> Hungarian, English, German, Spanish, French or Italian, or the phone language.</li>
 <li><strong>Appearance:</strong> light, dark or system theme.</li>
 <li><strong>Alert thresholds:</strong> a warning and an alarm level for each measurement type. Above the warning level the automatic logging display and the external displays turn yellow, above the alarm level red, and when a recorded value reaches the alarm level, the App warns you with a sound and a pop-up. The warning level must be lower than the alarm level. Leave a field empty to not use that level.</li>
+<li><strong>Camera settings:</strong> settings for reading a display with the camera (Android and iPhone), see section 3. Check them on the live image in the <strong>Preview</strong> tab. At the top you can switch between the generic mode and the saved profiles, and delete the selected profile with the bin icon.</li>
 <li><strong>Expiry notifications:</strong> off by default. When switched on, the App reminds you at 8:00 about upcoming expiry dates of sources (service life, inspection) and persons (medical exam, training). Choose how far ahead: on the day, 1 day, 2 days or 1 week before. Notifications must be allowed in the phone settings.</li>
 <li><strong>Switch company:</strong> opens the company switcher, see section 7.</li>
 <li><strong>Save database to file / Load database from file:</strong> saves all data (surveys, points, instruments, sources, persons, marked map areas, photos and attached files) to one backup file, or loads such a file, for example on a new phone. Loading overwrites all data currently on the device.</li>
@@ -91,7 +92,7 @@
 <li><strong>Next / previous measurement type</strong></li>
 <li><strong>Start / finish Modbus averaging:</strong> finishing accepts the samples collected so far.</li>
 <li><strong>Source position on/off</strong></li>
-<li><strong>Start / stop automatic logging:</strong> from the survey list it opens the automatic logging screen and starts logging. This needs a Modbus instrument.</li>
+<li><strong>Start / stop automatic logging:</strong> from the survey list it opens the automatic logging screen and starts logging. This needs a Modbus instrument or a camera channel selected in the last logging.</li>
 </ul>
 <p>A successful command gives a short vibration. If a command cannot run at that moment, for example a Modbus query without a connected instrument, nothing happens.</p>
 <h3>Company documents and permits</h3>
@@ -114,6 +115,17 @@
 
 
 <p>One instrument can provide several quantities. In the <strong>Measured quantities and registers</strong> section you set one register and unit for each measurement type (for example dose rate and count rate); each type can have only one register. Manual reading, averaging and automatic logging use the register of the selected type.</p>
+<h3 id="camera-profiles">Camera profiles</h3>
+<p>On Android and iPhone the App can read the value from the display of any instrument with the camera, without a network connection. A camera profile describes how to read one display. Open the profiles from <strong>Camera profiles</strong> in Settings, with the camera icon at the top of the instruments list, or from the ⋮ menu next to the profile selector while reading. Add one with <strong>New profile</strong>, or with <strong>Save as new profile</strong> in the ⋮ menu from a reading you have already set up. Saved profiles can be edited, copied and deleted; past measurements are kept.</p>
+<ul>
+<li><strong>Preview tab:</strong> drag anywhere on the image to move the yellow frame over the number; resize it at any corner or with two fingers. If the unit is shown elsewhere, set <strong>In a separate area</strong> and drag the blue frame over it. Below the image you see what the App recognizes. Keep the frame tight around a single number.</li>
+<li><strong>Quantity and unit:</strong> dose rate, surface contamination, count rate, gas or meteorology. By default the App reads only the number and ignores letters on the display. The unit is the one set in the App under <strong>Camera settings</strong>, or the one you set in a profile, so it must match the instrument display. If the display clearly shows a different unit, the value is not accepted. You can also have the unit read from the display.</li>
+<li><strong>Instrument:</strong> if you link the profile to an instrument, the points get that instrument and its calibration data.</li>
+<li><strong>Recognition method:</strong> choose <strong>Seven-segment</strong> for segmented LCD and LED digits, otherwise <strong>General text recognition</strong>. Seven-segment is the default.</li>
+<li><strong>Decimal separator on the display</strong> and <strong>Number of decimals:</strong> set them if you can. They protect against a lost decimal point, which would change the value by a factor of ten or more.</li>
+<li><strong>Matching readings required:</strong> a value is accepted only after this many identical readings in a row (3 by default). A unit change needs twice as many.</li>
+<li><strong>Restore defaults:</strong> resets the marked area and the reading settings; the name, instrument, quantity and unit of the profile are kept. It takes effect when you save.</li>
+</ul>
 <h2 id="m4">4. Radiation sources</h2>
 <p>The sources are kept in a registry, opened from the main screen, entered once and attached to measurement points when needed. A source has:</p>
 <ul>
@@ -182,16 +194,21 @@
 <li><strong>Measurement type:</strong> dose rate, surface contamination, count rate (cps), neutron count rate (cps), sampling, meteorology, <strong>chemical substance</strong> or <strong>biological material</strong>. Meteorology, chemical and biological points have no measured value, and the radioactive sources section is not shown for them.</li>
 <li><strong>Location name, measured value and unit.</strong> Each type has a default unit.</li>
 <li><strong>Distance from source</strong> and <strong>nuclide</strong>, which give a quick estimate of the activity from the measured value.</li>
-<li><strong>Instrument:</strong> select one from your list, or add a new one with the plus button. For a Modbus instrument use the <strong>Modbus query</strong> button to read the value directly.</li>
+<li><strong>Instrument:</strong> select one from your list, or add a new one with the plus button. For a Modbus instrument use the <strong>Modbus query</strong> button to read the value directly. You can also read the value from the display with the camera, see below.</li>
 <li><strong>Position:</strong> latitude and longitude, with <strong>Live GPS</strong> to take the current position or <strong>On the map</strong> to pick it on the map.</li>
 <li><strong>This is the source position (max value):</strong> marks the point of the highest reading.</li>
 <li><strong>A physical sample was taken here:</strong> enter container ID, amount and sampling method.</li>
-<li><strong>Notes</strong> and a <strong>photo</strong> taken with the camera or chosen from the gallery.</li>
+<li><strong>Notes</strong> and a <strong>photo</strong> taken with the camera or chosen from the gallery. Press <strong>Photo</strong> in the bottom bar.</li>
 </ul>
 <p>If the value reaches or exceeds the threshold for its type, the App shows the alert. Every later change to a point is written to its change history, so the original value remains traceable.</p>
 <h3>Units, error and averaging</h3>
 <p>Next to the measured value a list lets you choose another unit; the number is converted automatically. Under the value, the <strong>Error (±)</strong> field holds the uncertainty of the reading in the same unit. Type it by hand when you enter the value manually. The protocol shows the value as “value ± error”, and the CSV has separate columns for it.</p>
 <p>With a Modbus instrument, press <strong>Averaging measurement</strong> instead of a single query. Choose the duration (10 s to 5 min); the App reads the instrument every second and shows the running mean with its error. <strong>Done</strong> accepts the samples collected so far, Cancel discards them. The value is the mean, the error is the standard error of the mean (1σ, the standard deviation divided by √n), and the number of samples and the duration are saved with the point and printed in the protocol. At least 2 valid samples are needed for the error. The error is statistical: it does not contain the calibration uncertainty of the instrument, and it is too small if the instrument itself smooths its readings.</p>
+<h3 id="camera-reading">Reading a display with the camera</h3>
+<p>Press <strong>OCR</strong> in the bottom bar of the measurement point (Android and iPhone). Choose a profile, or <strong>Camera (generic)</strong> without one, and aim the frame at the number. At the first stable value the reading stops, the phone vibrates and the value is kept even if you move the camera. <strong>Read again</strong> restarts it. To accept the value, press <strong>Use this value</strong>; the value goes into the form, where you can still change it. The button is gray for measurement types that cannot be read from a display.</p>
+<p>If no value is found for a few seconds, <strong>Try with</strong> appears. It switches between seven-segment and general recognition. If it works and you accept the value, the App starts with it next time. The button names the method it switches to and can be turned off in Camera settings. The row below the image always shows which method is running and what it replaced; tap it to switch at any time.</p>
+<p>If the reading is uncertain, the App shows the reason and does not offer the value. Move closer, avoid reflections, or press <strong>Correct</strong> to enter or confirm the value yourself. The App never replaces unclear characters or a missing decimal point. The recognized text and the confidence are stored with the point and appear in the notes of the protocol and the CSV.</p>
+<p><strong>Always check the value against the display of the instrument</strong>, especially in radiation protection and CBRN operations.</p>
 <h3>Nuclide identification and shielding</h3>
 <p>The <strong>Nuclide identification</strong> section records whether the nuclide is identified (from the list or other), unknown, or a mixture of sources. The activity estimate from the measured value appears only when exactly one nuclide is identified and the distance from the source is entered. It shows the activity (unshielded).</p>
 <p>If the source is behind shielding, press <strong>Add layer</strong> and choose the material (lead, steel, concrete, tungsten, aluminium or water) and the thickness. Several layers can be added. The App then also estimates the activity of the shielded source. The estimate uses indicative half-value layers and ignores scattered radiation, so it tends to overestimate the activity.</p>
@@ -232,7 +249,7 @@
 <h2 id="m12">12. Tools</h2>
 <p>The bottom bar of the survey’s point list holds the <strong>Map</strong>, <strong>Auto log</strong> (automatic logging), the <strong>Persons</strong> and the <strong>Report</strong>. The other tools are in the survey menu (three dots).</p>
 <ul>
-<li><strong>Automatic logging:</strong> records points from one or more Modbus/TCP instruments by time interval (at least 1 second) or distance interval (at least 1 metre). The bottom bar holds <strong>Start</strong> and <strong>Stop</strong>, the full-screen <strong>Instrument</strong> mode, <strong>Displays</strong> and <strong>Instruments</strong>. It shows the points recorded, the last value and failed readings. The app remembers the settings of the last logging you started (mode, interval or distance, averaging, selected channels) and opens with them next time. With time-based logging you can save averages, see below. Logging works only while this screen is open; if the phone locks or you switch apps, it pauses and you have to restart it.</li>
+<li><strong>Automatic logging:</strong> records points from one or more Modbus/TCP instruments by time interval (at least 1 second) or distance interval (at least 1 metre). Readings can also come from the camera, see below. The bottom bar holds <strong>Start</strong> and <strong>Stop</strong>, the full-screen <strong>Instrument</strong> mode, <strong>Displays</strong> and <strong>Instruments</strong>. It shows the points recorded, the last value and failed readings. The app remembers the settings of the last logging you started (mode, interval or distance, averaging, selected channels) and opens with them next time. With time-based logging you can save averages, see below. Logging works only while this screen is open; if the phone locks or you switch apps, it pauses and you have to restart it.</li>
 <li><strong>Distance measurement:</strong> distance and bearing from your current position or a chosen starting point to a target point. With <strong>Live tracking</strong> the values update as you walk, in the direction of the arrow.</li>
 <li><strong>Isotope calculator:</strong> converts activity (MBq) to dose rate (µSv/h) at a distance, or a measured dose rate back to activity. Built-in nuclides: Co-60, Cs-137, Ir-192, Ra-226, I-131, Na-22 and Am-241.</li>
 <li><strong>Decay calculator:</strong> works in two modes, <strong>Activity after time t</strong> and <strong>Time to target activity</strong>. It uses the half-life of a nuclide (from the list, or a custom half-life). With a distance entered, it also shows the dose rate at that distance. The calculation is pure exponential decay: daughter nuclides and other radiation are not included.</li>
@@ -256,6 +273,9 @@
 </ul>
 <p>The point holds the mean, the uncertainty (1σ, in the error field), the number of readings and the averaging time. The position is the one at the start of the averaging. The uncertainty is a Type A evaluation as in the GUM (JCGM 100): the standard deviation of the readings divided by the square root of the number of samples. Dose rate meters smooth the displayed value, so consecutive readings are not independent. The app therefore uses an equivalent number of samples estimated from the correlation of neighbouring readings, so the uncertainty does not come out smaller than it is. If the instrument returns the same value for a long time, no uncertainty can be calculated. The calibration uncertainty is not included.</p>
 <p>While averaging, the screen tells you to keep still and shows the elapsed time, the number of readings and the current uncertainty. If the position moves by more than the GPS inaccuracy, at least 10 metres, this goes into the event list and the note of the point. When you stop, the average of the unfinished window is saved too if it has at least 5 readings. Alarms, vibration and external displays keep updating with every reading while averaging. Distance-based logging has no averaging.</p>
+<h3 id="camera-logging">Logging from a display with the camera</h3>
+<p>In automatic logging the camera appears among the channels as <strong>Camera (generic)</strong> and as your saved profiles. One camera channel can run at a time, also together with Modbus instruments. During logging you see the live image and the status, and you can use <strong>Pause</strong>, <strong>Adjust area</strong> and <strong>Correct</strong>. Averaging, dose, alarms and displays work as with a Modbus instrument.</p>
+<p>The profile sets when a point is recorded: <strong>At intervals</strong>, <strong>On change</strong>, or <strong>At intervals and on change</strong>, with a smallest significant change. Averaged saving and distance logging follow their own timing. If there is no recent stable reading, no point is saved and it counts as a failed reading. Mount the phone firmly; the camera works only while the App is in the foreground.</p>
 <h3 id="external-displays">External displays</h3>
 <p>The value of the channel shown in automatic logging can be sent to the LED displays of Timer Sidekick and Match Sidekick, or to another phone running RadRecon as a display. Open <strong>External displays</strong> in the Settings, or <strong>Displays</strong> in the bottom bar of automatic logging. The bottom bar of External displays holds <strong>Search</strong>, <strong>IP address</strong>, <strong>Phone display</strong> and <strong>Display</strong>.</p>
 <ul>
@@ -291,6 +311,7 @@
 <li><strong>No expiry notifications:</strong> switch them on in the settings and allow notifications for RadRecon in the phone settings.</li>
 <li><strong>Poor GPS accuracy:</strong> use <strong>Averaged GPS</strong> in the point screen while standing still, see section 9.</li>
 <li><strong>The display shows nothing or does not respond:</strong> the phone and the display must be on the same WiFi. Unlock a password protected display with its password. If Timer Sidekick or Match Sidekick runs on the same phone, close it, as they use the same network port. LED displays need firmware 1.1.20 or later.</li>
+<li><strong>The camera reading does not become stable:</strong> hold the phone still, move closer and avoid reflections. If the number changes faster than the required identical readings can be collected, raise the recognition frequency or lower the number of matching readings in the profile. If the unit is always read wrong, assign the recognized text to the right unit in the profile.</li>
 </ul>
 <p>If a problem remains, write to <a href="mailto:info@radrecon.hu">info@radrecon.hu</a>.</p>
 

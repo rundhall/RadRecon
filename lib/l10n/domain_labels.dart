@@ -290,3 +290,13 @@ extension VictimSexText on VictimSex {
         VictimSex.unknown => loc.victimSexUnknown,
       };
 }
+
+/// A mért vegyi anyagok és koncentrációjuk egy sorban, a listákhoz.
+String gasSummaryText(AppLocalizations loc, List<GasReading> gases) =>
+    gases.isEmpty
+        ? '—'
+        : [
+            for (final g in gases)
+              '${localizedGasName(loc, g.name)}: '
+                  '${formatSmartNumber(g.concentration)} ${g.unit.symbol}',
+          ].join(', ');

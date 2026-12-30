@@ -5293,4 +5293,397 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get displaysPurpose =>
       'Affichez des avertissements pour les personnes sur place sur des afficheurs LED ou des téléphones en mode afficheur du même réseau LAN ou Wi-Fi ; pendant l’acquisition automatique, ils montrent la valeur mesurée.';
+
+  @override
+  String get ocrProfiles => 'Profils caméra';
+
+  @override
+  String get ocrProfile => 'Profil';
+
+  @override
+  String get ocrProfileTitle => 'Profil caméra';
+
+  @override
+  String get ocrProfilesEmpty =>
+      'Aucun profil caméra. Ajoutez-en un pour l’afficheur d’un appareil : l’application lira la valeur sur l’image de la caméra.';
+
+  @override
+  String get ocrNewProfile => 'Nouveau profil';
+
+  @override
+  String get ocrGeneric => 'Caméra (générique)';
+
+  @override
+  String get ocrDuplicate => 'Dupliquer';
+
+  @override
+  String ocrCopyName(String name) {
+    return '$name (copie)';
+  }
+
+  @override
+  String get ocrDeleteTitle => 'Supprimer le profil';
+
+  @override
+  String ocrDeleteBody(String name) {
+    return 'Supprimer ce profil : $name ? Les mesures enregistrées avec lui sont conservées.';
+  }
+
+  @override
+  String get ocrSettingsTitle => 'Réglages de la caméra';
+
+  @override
+  String get ocrUnitApp => 'Nombre seul, avec l’unité de l’application';
+
+  @override
+  String get ocrNumberOnlyHelper =>
+      'Les lettres de l’afficheur sont ignorées. Si une autre unité est clairement visible, la valeur n’est pas acceptée.';
+
+  @override
+  String get ocrIssueUnitDiffers =>
+      'L’afficheur montre une autre unité que celle configurée.';
+
+  @override
+  String get ocrTabCamera => 'Aperçu';
+
+  @override
+  String get ocrTabSettings => 'Réglages';
+
+  @override
+  String get ocrProfileName => 'Nom du profil';
+
+  @override
+  String get ocrManufacturer => 'Fabricant (facultatif)';
+
+  @override
+  String get ocrModel => 'Modèle (facultatif)';
+
+  @override
+  String get ocrInstrumentHelper =>
+      'Les points sont enregistrés avec cet appareil et son étalonnage.';
+
+  @override
+  String get ocrRoiValue => 'Valeur';
+
+  @override
+  String get ocrRoiUnit => 'Unité';
+
+  @override
+  String get ocrUnitPlace => 'Emplacement de l’unité';
+
+  @override
+  String get ocrUnitTogether => 'Avec la valeur';
+
+  @override
+  String get ocrUnitSeparate => 'Dans une zone séparée';
+
+  @override
+  String get ocrUnitAlternating => 'En alternance avec la valeur';
+
+  @override
+  String get ocrUnitManual => 'Nombre seul, avec une unité définie';
+
+  @override
+  String get ocrConfiguredUnit => 'Unité configurée';
+
+  @override
+  String get ocrConfiguredUnitHelper =>
+      'La mesure reçoit les valeurs dans cette unité. Une autre unité reconnue n’est convertie que par un facteur connu.';
+
+  @override
+  String get ocrAliasHelper =>
+      'Si une unité est toujours lue autrement (par ex. pSv/h au lieu de µSv/h), associez-la ici à la bonne unité.';
+
+  @override
+  String get ocrAliasAdd => 'Ajouter une graphie';
+
+  @override
+  String get ocrAliasText => 'Texte reconnu';
+
+  @override
+  String get ocrSectionRecognition => 'Reconnaissance';
+
+  @override
+  String get ocrDisplayType => 'Type d’afficheur';
+
+  @override
+  String get ocrDisplayDotMatrix => 'Matrice de points';
+
+  @override
+  String get ocrDisplayOther => 'Autre';
+
+  @override
+  String get ocrMethod => 'Méthode de reconnaissance';
+
+  @override
+  String get ocrMethodHelper =>
+      'Sept segments pour les chiffres LCD et LED à segments, générale pour les afficheurs à matrice de points ou graphiques.';
+
+  @override
+  String get ocrMethodAuto => 'Les deux, avec accord';
+
+  @override
+  String get ocrMethodGeneral => 'Reconnaissance de texte générale';
+
+  @override
+  String get ocrMethodSevenSegment => 'Sept segments';
+
+  @override
+  String get ocrDecimalSeparator => 'Séparateur décimal de l’afficheur';
+
+  @override
+  String get ocrDecimalAuto => 'Automatique';
+
+  @override
+  String get ocrDecimalDot => 'Point (1.23)';
+
+  @override
+  String get ocrDecimalComma => 'Virgule (1,23)';
+
+  @override
+  String get ocrDecimalNone => 'Aucun, nombres entiers';
+
+  @override
+  String get ocrDecimals => 'Nombre de décimales (facultatif)';
+
+  @override
+  String get ocrDecimalsHelper =>
+      'À renseigner seulement si l’appareil affiche toujours le même nombre de décimales. Protège contre un point décimal perdu.';
+
+  @override
+  String get ocrRangeMin => 'Minimum attendu';
+
+  @override
+  String get ocrRangeMax => 'Maximum attendu';
+
+  @override
+  String get ocrRangeInvalid => 'Le minimum doit être inférieur au maximum.';
+
+  @override
+  String get ocrMinConfidence => 'Confiance minimale';
+
+  @override
+  String get ocrStableFrames => 'Lectures identiques requises';
+
+  @override
+  String get ocrFrequency => 'Fréquence de reconnaissance';
+
+  @override
+  String get ocrFrequencyHelper =>
+      'Si l’afficheur change chaque seconde, la fréquence doit dépasser le nombre de lectures identiques, sinon la valeur ne se stabilise jamais.';
+
+  @override
+  String get ocrSectionImage => 'Image';
+
+  @override
+  String get ocrRotation => 'Rotation de l’image';
+
+  @override
+  String get ocrBrightness => 'Luminosité';
+
+  @override
+  String get ocrContrast => 'Contraste';
+
+  @override
+  String get ocrDenoise => 'Réduction du bruit';
+
+  @override
+  String get ocrAcquisitionMode => 'Mode d’enregistrement';
+
+  @override
+  String get ocrAcquisitionHelper =>
+      'L’intervalle se règle dans l’enregistrement automatique. L’enregistrement moyenné ou par distance suit toujours son propre rythme.';
+
+  @override
+  String get ocrModeTime => 'À intervalles';
+
+  @override
+  String get ocrModeChange => 'Au changement';
+
+  @override
+  String get ocrModeCombined => 'À intervalles et au changement';
+
+  @override
+  String get ocrChangeThreshold => 'Plus petit changement significatif';
+
+  @override
+  String get ocrChangeHelper => '0 enregistre chaque changement stable.';
+
+  @override
+  String get ocrStatusStarting => 'Démarrage de la caméra…';
+
+  @override
+  String get ocrStatusSearching => 'Recherche de l’afficheur';
+
+  @override
+  String get ocrStatusConfirming => 'Vérification, ne bougez pas';
+
+  @override
+  String get ocrStatusStable => 'Lecture stable';
+
+  @override
+  String get ocrStatusUncertain => 'Lecture incertaine';
+
+  @override
+  String get ocrStatusUnknownUnit => 'Unité inconnue';
+
+  @override
+  String get ocrStatusInvalid => 'Lecture non valide';
+
+  @override
+  String get ocrStatusPaused => 'En pause';
+
+  @override
+  String get ocrStatusCameraError => 'Erreur de caméra';
+
+  @override
+  String get ocrStatusEngineError => 'Erreur de reconnaissance de texte';
+
+  @override
+  String get ocrIssueNoNumber => 'Aucun nombre lisible dans la zone marquée.';
+
+  @override
+  String get ocrIssueMultiple =>
+      'Plusieurs nombres visibles. Réduisez la zone à une seule valeur.';
+
+  @override
+  String get ocrIssueAmbiguous => 'Caractère ambigu dans le nombre.';
+
+  @override
+  String get ocrIssueIncomplete => 'Le nombre est incomplet.';
+
+  @override
+  String get ocrIssueSeparator =>
+      'Le séparateur décimal est ambigu. Définissez-le dans le profil.';
+
+  @override
+  String get ocrIssueSeparatorMissing =>
+      'Le séparateur décimal manque probablement. Vérifiez l’afficheur.';
+
+  @override
+  String get ocrIssueOverRange =>
+      'L’appareil indique un dépassement ou une erreur.';
+
+  @override
+  String get ocrIssueUnitMissing =>
+      'Aucune unité visible. Marquez-la ou définissez-la manuellement.';
+
+  @override
+  String get ocrIssueUnitUnknown =>
+      'L’unité ne peut être identifiée ou convertie.';
+
+  @override
+  String get ocrIssueOutOfRange =>
+      'La valeur est hors de la plage attendue. Confirmez-la si elle est correcte.';
+
+  @override
+  String get ocrIssueLowConfidence =>
+      'Confiance faible. Rapprochez-vous ou améliorez l’éclairage.';
+
+  @override
+  String get ocrIssueDisagree =>
+      'Les deux méthodes lisent des valeurs différentes.';
+
+  @override
+  String get ocrNoValidReading =>
+      'aucune lecture stable récente de l’afficheur';
+
+  @override
+  String ocrConfidenceValue(int percent) {
+    return 'Confiance : $percent %';
+  }
+
+  @override
+  String get ocrRawText => 'Texte reconnu';
+
+  @override
+  String get ocrVerifyNotice =>
+      'Vérifiez toujours les lectures de la caméra sur l’afficheur de l’appareil, surtout en radioprotection et en opérations NRBC.';
+
+  @override
+  String get ocrCorrect => 'Corriger';
+
+  @override
+  String get ocrCorrectTitle => 'Corriger ou confirmer la valeur';
+
+  @override
+  String get ocrCorrectInvalid =>
+      'Saisissez un nombre et choisissez une unité.';
+
+  @override
+  String get ocrTorch => 'Lampe';
+
+  @override
+  String get ocrRetry => 'Réessayer';
+
+  @override
+  String get ocrPause => 'Pause';
+
+  @override
+  String get ocrResume => 'Reprendre';
+
+  @override
+  String get ocrAim => 'Ajuster la zone';
+
+  @override
+  String get ocrScanButton => 'Lire sur l’afficheur';
+
+  @override
+  String get ocrScanTitle => 'Lire l’afficheur';
+
+  @override
+  String get ocrUseValue => 'Utiliser cette valeur';
+
+  @override
+  String ocrNoteRead(String text, String confidence) {
+    return 'Lu par caméra : « $text », confiance $confidence';
+  }
+
+  @override
+  String ocrNoteCorrected(String text) {
+    return 'Lu par caméra, confirmé ou corrigé à la main ; texte reconnu : « $text »';
+  }
+
+  @override
+  String ocrNoteAveraged(int count, String confidence) {
+    return 'Moyenne de $count lectures caméra, confiance minimale $confidence';
+  }
+
+  @override
+  String get navPhoto => 'Photo';
+
+  @override
+  String get ocrStatusHeld => 'Terminé, valeur retenue';
+
+  @override
+  String get ocrReset => 'Rétablir les réglages par défaut';
+
+  @override
+  String get ocrResetDone =>
+      'Réglages par défaut rétablis. Enregistrez pour les conserver.';
+
+  @override
+  String get ocrSaveAsNew => 'Enregistrer comme nouveau profil';
+
+  @override
+  String get ocrProfileSaved => 'Profil enregistré';
+
+  @override
+  String get ocrUnsavedTitle => 'Enregistrer les modifications ?';
+
+  @override
+  String get ocrDiscard => 'Ignorer';
+
+  @override
+  String get ocrHintSwitch => 'Proposer l’autre reconnaissance';
+
+  @override
+  String get ocrHintSwitchHelper =>
+      'Quand aucune valeur n’est trouvée. S’applique à tous les profils.';
+
+  @override
+  String get ocrTryOther => 'Essayer avec';
+
+  @override
+  String get ocrReadAgain => 'Relire';
 }

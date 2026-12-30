@@ -18,6 +18,7 @@ import '../models/modbus_reading.dart';
 import '../models/calibration_labels.dart';
 import '../models/instrument_calibration.dart';
 import '../models/measurement_point.dart';
+import '../models/ocr_reading.dart';
 import '../models/measurement_type.dart';
 import '../models/nuclide_id.dart';
 import '../models/point_source_link.dart';
@@ -291,6 +292,7 @@ class PointExchangeService {
           .map((pt) => {
                 'location_label': pt.locationLabel,
                 'group_key': pt.groupKey,
+                'ocr_json': pt.ocrJson,
                 'latitude': pt.latitude,
                 'longitude': pt.longitude,
                 'gps_accuracy_meters': pt.gpsAccuracyMeters,
@@ -465,7 +467,10 @@ class PointExchangeService {
             : dec(distanceUnit.fromMeters(pt.gpsAccuracyMeters!).toStringAsFixed(1)),
         pt.timestamp.toIso8601String(),
         pt.isSample ? csvHeaders.yes : csvHeaders.no,
-        _csvField(pt.notes ?? ''),
+        _csvField([
+          ?pt.notes,
+          ?OcrTrace.decode(pt.ocrJson)?.summary,
+        ].join(' · ')),
         _csvField(dec(estimatedActivity ?? '')),
         _csvField(attached.isEmpty
             ? ''
@@ -982,6 +987,7 @@ class PointExchangeService {
         surveySessionId: targetSurveySessionId,
         locationLabel: entry['location_label'] as String?,
         groupKey: entry['group_key'] as String?,
+        ocrJson: entry['ocr_json'] as String?,
         latitude: (entry['latitude'] as num).toDouble(),
         longitude: (entry['longitude'] as num).toDouble(),
         gpsAccuracyMeters: (entry['gps_accuracy_meters'] as num?)?.toDouble(),

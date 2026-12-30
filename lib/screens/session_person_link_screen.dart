@@ -508,6 +508,14 @@ class _SessionPersonLinkScreenState extends State<SessionPersonLinkScreen> {
     }
   }
 
+  Future<void> _openDosimeters() async {
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) =>
+          SessionDosimetersScreen(surveySessionId: widget.surveySessionId),
+    ));
+    if (mounted) _reload();
+  }
+
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
@@ -515,10 +523,21 @@ class _SessionPersonLinkScreenState extends State<SessionPersonLinkScreen> {
       appBar: AppBar(
         title: Text(loc.sessionPersonsTitle),
         actions: [
+          // Egy menü, hogy a címből több látszódjon.
           PopupMenuButton<String>(
-            tooltip: loc.personListFieldsTitle,
-            onSelected: (_) => _showFieldsDialog(),
+            onSelected: (action) =>
+                action == 'fields' ? _showFieldsDialog() : _openDosimeters(),
             itemBuilder: (context) => [
+              PopupMenuItem(
+                value: 'dosimeters',
+                child: Row(
+                  children: [
+                    const Icon(Icons.sensors),
+                    const SizedBox(width: 8),
+                    Text(loc.dosimetersButton),
+                  ],
+                ),
+              ),
               PopupMenuItem(
                 value: 'fields',
                 child: Row(
@@ -530,18 +549,6 @@ class _SessionPersonLinkScreenState extends State<SessionPersonLinkScreen> {
                 ),
               ),
             ],
-          ),
-          IconButton(
-            tooltip: loc.dosimetersButton,
-            icon: const Icon(Icons.sensors),
-            onPressed: () async {
-              await Navigator.of(context).push(MaterialPageRoute(
-                builder: (_) => SessionDosimetersScreen(
-                  surveySessionId: widget.surveySessionId,
-                ),
-              ));
-              _reload();
-            },
           ),
         ],
       ),

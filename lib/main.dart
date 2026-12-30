@@ -1,4 +1,5 @@
 import 'services/settings_service.dart';
+import 'services/last_gases.dart';
 import 'services/last_measurement_type.dart';
 import 'services/spectrum_service.dart';
 import 'services/basis_unit_controller.dart';
@@ -9,6 +10,7 @@ import 'screens/survey_session_screen.dart';
 import 'services/app_reset.dart';
 import 'services/dose_unit_controller.dart';
 import 'services/display_units.dart';
+import 'services/ocr/ocr_hint.dart';
 import 'services/expiry_notification_service.dart';
 import 'services/hardware_buttons.dart';
 import 'services/locale_controller.dart';
@@ -93,8 +95,10 @@ void main() async {
   try {
     await DoseUnitController.load().timeout(const Duration(seconds: 5));
     await DisplayUnits.load();
+    await OcrHint.load();
     await BasisUnitController.load();
     await LastMeasurementTypeController.load();
+    await LastGasesController.load();
     await AutoLogChartController.load();
     await BackgroundModeController.load();
     await SettingsService().migrateLegacyCountRateThreshold();

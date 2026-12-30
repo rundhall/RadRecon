@@ -16,6 +16,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import '../database/database_helper.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/modbus_quantity_labels.dart';
+import '../l10n/ocr_labels.dart';
 import '../models/concentration_unit.dart';
 import '../models/decimal_separator.dart';
 import '../models/distance_unit.dart';
@@ -27,11 +28,16 @@ import '../models/measurement_point.dart';
 import '../models/measurement_type.dart';
 import '../models/meteorology.dart';
 import '../models/modbus_reading.dart';
+import '../models/ocr_profile.dart';
+import '../models/ocr_reading.dart';
 import '../services/dose_integrator.dart';
 import '../services/dose_unit_controller.dart';
 import '../services/dose_unit_converter.dart';
 import '../services/hardware_buttons.dart';
+import '../services/measurement_input.dart';
 import '../services/modbus_reader_service.dart';
+import '../services/ocr/ocr_camera_session.dart';
+import '../services/ocr/ocr_generic_profile.dart';
 import '../services/network_hold.dart';
 import '../services/number_input.dart';
 import '../services/display/measurement_display_service.dart';
@@ -40,12 +46,16 @@ import '../services/value_averager.dart';
 import '../widgets/dose_widgets.dart';
 import '../widgets/quantity_field.dart';
 import '../widgets/instrument_display.dart';
+import '../widgets/ocr_camera_panel.dart';
 import '../widgets/time_series_chart.dart';
 import '../services/auto_log_chart_controller.dart';
 import '../services/background_mode.dart';
 import 'instrument_list_screen.dart';
 import 'external_display_screen.dart';
 import 'map_point_picker_screen.dart';
+import 'ocr_aim_screen.dart';
+import 'ocr_profile_edit_screen.dart';
+import 'ocr_profile_list_screen.dart';
 import 'package:intl/intl.dart';
 import '../widgets/bottom_action_bar.dart';
 
@@ -68,12 +78,14 @@ String _formatReading(BuildContext context, double v) {
   return NumberFormat(pattern, locale).format(v);
 }
 
-/// Egy kiválasztható csatorna: melyik műszer, melyik regiszter.
+/// Egy kiválasztható csatorna: melyik műszer, melyik regiszter. Kamerás
+/// leolvasásnál az [ocr] profil írja le a kijelzőt.
 class _Source {
-  _Source(this.instrument, this.channel);
+  _Source(this.instrument, this.channel, {this.ocr});
 
   final Instrument instrument;
   final ModbusChannel channel;
+  OcrProfile? ocr;
   bool selected = false;
 }
 
@@ -113,7 +125,12 @@ class _ActiveSource {
   _ActiveSource(this.source, this.session);
 
   final _Source source;
-  final ModbusLiveSession session;
+  final MeasurementInputSession session;
+}
+
+/// A kamera nem indult el (nincs engedély vagy nincs kamera).
+class _CameraStartException implements Exception {
+  const _CameraStartException();
 }
 
 bool _isRadiation(MeasurementType t) =>
@@ -214,7 +231,11 @@ class _AutoLogScreenState extends State<AutoLogScreen>
     const fallback = _InstrumentPosition(AutoLogPositionSource.phone);
     final id = i.id;
     if (id == null) return fallback;
-    return _positions[id] ?? fallback;
+    final p = _positions[id] ?? fallback;
+    // Kamerás leolvasáshoz a műszer nem ad Modbus-GPS-t: a telefoné számít.
+    return p.source == AutoLogPositionSource.modbus && !i.isModbusGpsEnabled
+        ? fallback
+        : p;
   }
 
   /// Legalább egy kijelölt műszer a telefon GPS-ét használja.
@@ -287,7 +308,7 @@ class _AutoLogScreenState extends State<AutoLogScreen>
   /// A csatorna neve a kijelzőn és a legördülőben: műszer · csatorna.
   String _chartChannelLabel(
       BuildContext context, AppLocalizations loc, _Source s) =>
-      '${s.instrument.name} · ${modbusChannelLabel(loc, s.channel, s.channel.type.label(context))}';
+      '${s.ocr?.name ?? s.instrument.name} · ${modbusChannelLabel(loc, s.channel, s.channel.type.label(context))}';
 
   int _capturedCount = 0;
   int _errorCount = 0;
@@ -318,12 +339,14 @@ class _AutoLogScreenState extends State<AutoLogScreen>
   int _avgMax = 600;
   DateTime? _avgStart;
   final Map<_Source, List<double>> _avgValues = {};
+  final Map<_Source, List<OcrReading>> _avgOcr = {};
   final Map<int?, _Fix> _avgStartFix = {};
   final Map<int?, double> _avgMoved = {};
 
   void _resetAverage() {
     _avgStart = null;
     _avgValues.clear();
+    _avgOcr.clear();
     _avgStartFix.clear();
     _avgMoved.clear();
   }
@@ -340,6 +363,8 @@ class _AutoLogScreenState extends State<AutoLogScreen>
       final c = a.source.channel;
       if (!_isRadiation(c.type)) continue;
       _avgValues.putIfAbsent(a.source, () => []).add(channelReadingInAppUnit(c, r.value!));
+      final ocr = r.ocr;
+      if (ocr != null) _avgOcr.putIfAbsent(a.source, () => []).add(ocr);
       final inst = a.source.instrument;
       final fix = fixFor(inst);
       if (fix == null) continue;
@@ -412,6 +437,7 @@ class _AutoLogScreenState extends State<AutoLogScreen>
         unit: unit,
         instrumentId: inst.id,
         notes: moved == null ? null : loc.autoLogAvgMovedNote(moved.round()),
+        ocrJson: _ocrJson(src, _avgOcr[src] ?? const []),
         timestamp: now,
         createdAt: now,
         updatedAt: now,
@@ -459,7 +485,12 @@ class _AutoLogScreenState extends State<AutoLogScreen>
   static const _lastKey = 'auto_log_last_v1';
 
   /// A csatorna azonosítója a mentéshez: műszer és regiszter.
-  static String _sourceKey(_Source s) => '${s.instrument.id}:${s.channel.address}';
+  static String _sourceKey(_Source s) {
+    final ocr = s.ocr;
+    return ocr == null
+        ? '${s.instrument.id}:${s.channel.address}'
+        : 'ocr:${ocr.id ?? 'generic'}';
+  }
 
   Future<void> _saveLast(List<_Source> selected, int interval, double distanceM) async {
     try {
@@ -577,7 +608,7 @@ class _AutoLogScreenState extends State<AutoLogScreen>
 
   /// Olvasási eredmény műszerenként: az első hiba és a helyreállás esemény.
   void _trackRead(AppLocalizations loc, Instrument inst, ModbusReadResult r) {
-    final key = inst.name;
+    final key = '${inst.name}|${inst.isModbusConnected}';
     final streak = _failStreaks[key] ?? 0;
     if (r.success && r.value != null) {
       if (streak > 0) _event(_EventKind.recovered, loc.autoLogEventRecovered(inst.name, streak));
@@ -657,7 +688,9 @@ class _AutoLogScreenState extends State<AutoLogScreen>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     HardwareButtons.register(_buttonHandler);
-    _loadInstruments();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _loadInstruments();
+    });
     _loadLevels();
   }
 
@@ -675,8 +708,55 @@ class _AutoLogScreenState extends State<AutoLogScreen>
     await _loadInstruments(allowAutoStart: false);
   }
 
-  Future<void> _loadInstruments({bool allowAutoStart = true}) async {
+  /// A kamerás csatornák: az általános mód és az elmentett profilok. A
+  /// műszertárhoz kötött profil pontjai a műszert is megkapják.
+  Future<List<_Source>> _loadOcrSources(
+      List<Instrument> instruments, String genericName) async {
+    if (!isOcrSupported) return const [];
+    final profiles = [
+      await OcrGenericProfile.load(genericName),
+      ...await DatabaseHelper.instance.getOcrProfiles(),
+    ];
+    return [
+      for (final p in profiles)
+        _Source(
+          instruments.where((i) => i.id == p.instrumentId).firstOrNull?.copyWith(
+                    isModbusConnected: false,
+                    isModbusGpsEnabled: false,
+                  ) ??
+              Instrument(name: p.name),
+          p.channel,
+          ocr: p,
+        ),
+    ];
+  }
+
+  /// Kamerás profil szerkesztése, vagy null esetén a profilok listája. Utána a
+  /// csatornák újratöltődnek, a kijelölés megmarad.
+  Future<void> _editOcr(OcrProfile? profile) async {
+    await Navigator.of(context).push<Object?>(
+      MaterialPageRoute(
+        builder: (_) => profile == null
+            ? const OcrProfileListScreen()
+            : OcrProfileEditScreen(
+                profile: profile, generic: profile.id == null),
+      ),
+    );
+    if (!mounted) return;
+    final keep = {for (final s in _selectedSources) _sourceKey(s)};
+    setState(() {
+      _chartSrc = null;
+      _threshold = null;
+      _series.clear();
+    });
+    await _loadInstruments(allowAutoStart: false, keep: keep);
+  }
+
+  Future<void> _loadInstruments(
+      {bool allowAutoStart = true, Set<String>? keep}) async {
+    final genericName = AppLocalizations.of(context)!.ocrGeneric;
     final all = await DatabaseHelper.instance.getInstruments();
+    final ocrSources = await _loadOcrSources(all, genericName);
     final last = allowAutoStart ? await _readLast() : null;
     if (!mounted) return;
     _positions.clear();
@@ -699,9 +779,19 @@ class _AutoLogScreenState extends State<AutoLogScreen>
         for (final i in all)
           if (i.isModbusConnected)
             for (final c in i.effectiveModbusChannels) _Source(i, c),
+        ...ocrSources,
       ];
+      if (keep != null) {
+        for (final s in _sources) {
+          s.selected = keep.contains(_sourceKey(s));
+        }
+        return;
+      }
       final restored = last != null && _applyLast(last);
-      if (!restored && _sources.isNotEmpty) _sources.first.selected = true;
+      // A kamerát magától nem választja ki.
+      if (!restored) {
+        _sources.where((s) => s.ocr == null).firstOrNull?.selected = true;
+      }
     });
     if (allowAutoStart && widget.autoStart && !_isRunning && !_starting) {
       unawaited(_start());
@@ -805,11 +895,20 @@ class _AutoLogScreenState extends State<AutoLogScreen>
     setState(() => _starting = true);
     // Androidon a wifi ne aludjon el, és internet nélküli wifinél is azon
     // menjen a forgalom.
-    final hold = await NetworkHold.hold(true);
+    final hold = selected.any((s) => s.ocr == null)
+        ? await NetworkHold.hold(true)
+        : null;
     if (!mounted) return;
     final opened = <_ActiveSource>[];
     try {
       for (final s in selected) {
+        final ocr = s.ocr;
+        if (ocr != null) {
+          final camera = OcrCameraSession(ocr, loc);
+          opened.add(_ActiveSource(s, camera));
+          if (!await camera.start()) throw const _CameraStartException();
+          continue;
+        }
         final session =
             await ModbusLiveSession.connect(s.instrument, s.channel, loc);
         opened.add(_ActiveSource(s, session));
@@ -819,13 +918,30 @@ class _AutoLogScreenState extends State<AutoLogScreen>
         await a.session.close();
       }
       unawaited(NetworkHold.hold(false));
-      _showError(loc.modbusConnectErrorMessage('$e'));
-      _event(_EventKind.error, loc.modbusConnectErrorMessage('$e'));
+      final message = e is _CameraStartException
+          ? loc.cameraUnavailableError
+          : loc.modbusConnectErrorMessage('$e');
+      _showError(message);
+      _event(_EventKind.error, message);
       if (mounted) setState(() => _starting = false);
+      return;
+    }
+    if (!mounted) {
+      // A képernyőt közben elhagyták: a kamera ne maradjon nyitva.
+      for (final a in opened) {
+        await a.session.close();
+      }
+      unawaited(NetworkHold.hold(false));
       return;
     }
 
     _active = opened;
+    for (final a in opened) {
+      final session = a.session;
+      if (session is OcrCameraSession) {
+        _ocrSub = session.changes.listen((r) => _onOcrPush(a, r));
+      }
+    }
     final doseSources = _doseSources;
     _doseSrc = doseSources.contains(_doseChoice)
         ? _doseChoice
@@ -912,6 +1028,48 @@ class _AutoLogScreenState extends State<AutoLogScreen>
     }
   }
 
+  /// A futó kamerás leolvasás, ha van.
+  (_ActiveSource, OcrCameraSession)? get _camera {
+    for (final a in _active) {
+      final s = a.session;
+      if (s is OcrCameraSession) return (a, s);
+    }
+    return null;
+  }
+
+  StreamSubscription<MeasurementReadResult>? _ocrSub;
+  final List<(_ActiveSource, MeasurementReadResult)> _ocrQueue = [];
+
+  /// Idő alapú, nem átlagolt mérésnél dönt a profil rögzítési módja. Átlaghoz
+  /// egyenletes minták kellenek, távolság módban pedig a megtett út számít.
+  OcrAcquisitionMode _ocrModeOf(_Source s) =>
+      _averaging || _mode != _TriggerMode.time
+          ? OcrAcquisitionMode.time
+          : s.ocr?.acquisitionMode ?? OcrAcquisitionMode.time;
+
+  /// A kamera soron kívüli értéke: jelentős változás vagy kézi javítás.
+  void _onOcrPush(_ActiveSource a, MeasurementReadResult r) {
+    if (!_isRunning) return;
+    final manual = r.ocr?.corrected ?? false;
+    if (!manual && _ocrModeOf(a.source) == OcrAcquisitionMode.time) return;
+    if (_busy) {
+      // Futó rögzítés alatt sorba áll, hogy a változás ne vesszen el.
+      _ocrQueue.add((a, r));
+      return;
+    }
+    unawaited(_captureTick(_currentPosition, pushed: (a, r)));
+  }
+
+  void _drainOcrQueue() {
+    if (_ocrQueue.isEmpty || !_isRunning) return;
+    final next = _ocrQueue.removeAt(0);
+    unawaited(_captureTick(_currentPosition, pushed: next));
+  }
+
+  /// Az eredeti OCR-adatok a ponthoz; Modbus-csatornánál null.
+  String? _ocrJson(_Source s, List<OcrReading> readings) =>
+      readings.isEmpty ? null : OcrTrace.of(s.ocr?.name ?? '', readings).encode();
+
   Future<void> _seedPhonePosition() async {
     try {
       final last = await Geolocator.getLastKnownPosition();
@@ -930,7 +1088,9 @@ class _AutoLogScreenState extends State<AutoLogScreen>
   Future<void> _doseTick() async {
     final doseActives = [
       for (final a in _active)
-        if (a.source.channel.type == MeasurementType.doseRate) a,
+        if (a.source.channel.type == MeasurementType.doseRate &&
+            !a.session.isPaused)
+          a,
     ];
     if (_busy || !_isRunning || doseActives.isEmpty) return;
     _busy = true;
@@ -956,6 +1116,7 @@ class _AutoLogScreenState extends State<AutoLogScreen>
       }
     } finally {
       _busy = false;
+      _drainOcrQueue();
     }
   }
 
@@ -1002,8 +1163,10 @@ class _AutoLogScreenState extends State<AutoLogScreen>
     String unit = '',
     Meteorology? meteorology,
     List<GasReading> gases = const [],
+    String? ocrJson,
   }) =>
       MeasurementPoint(
+        ocrJson: ocrJson,
         surveySessionId: widget.surveySessionId,
         latitude: latitude,
         longitude: longitude,
@@ -1066,17 +1229,29 @@ class _AutoLogScreenState extends State<AutoLogScreen>
   }
 
   /// Egy rögzítési kör: a csatornák olvasása, majd pontok írása
-  /// műszerenként a beállított pozícióval.
-  Future<void> _captureTick(Position? phonePosition, {double? minDistance}) async {
+  /// műszerenként a beállított pozícióval. [pushed]: a kamera soron kívüli
+  /// értéke; ilyenkor csak ez rögzül, a többi csatorna nem olvasódik.
+  Future<void> _captureTick(
+    Position? phonePosition, {
+    double? minDistance,
+    (_ActiveSource, MeasurementReadResult)? pushed,
+  }) async {
     if (_busy || !_isRunning) return;
     _busy = true;
     try {
       final loc = AppLocalizations.of(context)!;
       // Minden kijelölt csatorna egy időpontban, párhuzamosan olvasódik.
-      final actives = List<_ActiveSource>.of(_active);
-      final results = await Future.wait([
-        for (final a in actives) a.session.read(withGps: _isGpsCarrier(a)),
-      ]);
+      final actives = pushed != null
+          ? [pushed.$1]
+          : [
+              for (final a in _active)
+                if (!a.session.isPaused) a,
+            ];
+      final results = pushed != null
+          ? [pushed.$2]
+          : await Future.wait([
+              for (final a in actives) a.session.read(withGps: _isGpsCarrier(a)),
+            ]);
       final readings = <(_ActiveSource, ModbusReadResult)>[];
       // Műszerenként az első sikeres GPS-olvasás.
       final gpsByInstrument = <int, (double, double)>{};
@@ -1120,7 +1295,7 @@ class _AutoLogScreenState extends State<AutoLogScreen>
 
       // Távolság módban a mozgást adó műszer GPS-e dönti el, rögzítünk-e.
       final trigger = _triggerInstrument;
-      if (_mode == _TriggerMode.distance && trigger != null) {
+      if (_mode == _TriggerMode.distance && trigger != null && pushed == null) {
         final moved = gpsByInstrument[trigger.id];
         if (moved == null) {
           if (mounted) setState(() {});
@@ -1168,6 +1343,15 @@ class _AutoLogScreenState extends State<AutoLogScreen>
       final now = DateTime.now();
       final points = <MeasurementPoint>[];
 
+      // Változás alapú kamerás csatornából az időzítő nem ír pontot, csak a
+      // diagramot és a dózist frissíti.
+      final recorded = [
+        for (final e in readings)
+          if (pushed != null ||
+              _ocrModeOf(e.$1.source) != OcrAcquisitionMode.change)
+            e,
+      ];
+
       // Átlagolt mentés: az ablak végéig csak gyűjt; a végén sugárzási
       // csatornánként egy átlag-pont, a többi (meteorológia, gáz) a legutóbbi
       // leolvasásból.
@@ -1181,7 +1365,7 @@ class _AutoLogScreenState extends State<AutoLogScreen>
         averaged = await _flushAverage(loc, fixFor);
       } else {
         // Sugárzási csatornánként egy pont.
-        for (final (a, r) in readings) {
+        for (final (a, r) in recorded) {
           final c = a.source.channel;
           if (!_isRadiation(c.type)) continue;
           final fix = fixFor(a.source.instrument);
@@ -1198,6 +1382,7 @@ class _AutoLogScreenState extends State<AutoLogScreen>
             accuracy: fix.accuracy,
             now: now,
             instrumentId: a.source.instrument.id,
+            ocrJson: _ocrJson(a.source, [?r.ocr]),
           ));
         }
       }
@@ -1205,7 +1390,14 @@ class _AutoLogScreenState extends State<AutoLogScreen>
       // Meteorológia és gáz: műszerenként egy-egy összevont pont.
       final metaGroups = <int?, List<(_ActiveSource, ModbusReadResult)>>{};
       final gasGroups = <int?, List<(_ActiveSource, ModbusReadResult)>>{};
-      for (final e in readings) {
+      String? groupOcrJson(List<(_ActiveSource, ModbusReadResult)> items) {
+        final src = items.map((e) => e.$1.source).where((s) => s.ocr != null).firstOrNull;
+        return src == null
+            ? null
+            : _ocrJson(src, [for (final (_, r) in items) ?r.ocr]);
+      }
+
+      for (final e in recorded) {
         final t = e.$1.source.channel.type;
         final id = e.$1.source.instrument.id;
         if (t == MeasurementType.meteorology) {
@@ -1226,6 +1418,7 @@ class _AutoLogScreenState extends State<AutoLogScreen>
         points.add(_point(
           type: MeasurementType.meteorology,
           meteorology: meteo,
+          ocrJson: groupOcrJson(entry.value),
           latitude: fix.latitude,
           longitude: fix.longitude,
           accuracy: fix.accuracy,
@@ -1245,6 +1438,7 @@ class _AutoLogScreenState extends State<AutoLogScreen>
         points.add(_point(
           type: MeasurementType.gasMeasurement,
           gases: gases,
+          ocrJson: groupOcrJson(entry.value),
           latitude: fix.latitude,
           longitude: fix.longitude,
           accuracy: fix.accuracy,
@@ -1265,6 +1459,7 @@ class _AutoLogScreenState extends State<AutoLogScreen>
       if (mounted) setState(() {});
     } finally {
       _busy = false;
+      _drainOcrQueue();
     }
   }
 
@@ -1470,6 +1665,10 @@ class _AutoLogScreenState extends State<AutoLogScreen>
     }
     await _positionSub?.cancel();
     _positionSub = null;
+    await _ocrSub?.cancel();
+    _ocrSub = null;
+    _ocrQueue.clear();
+    _flushOcrProfile();
     await _closeSessions();
     unawaited(NetworkHold.hold(false));
     // A kijelzőkön ne maradjon régi érték.
@@ -1535,6 +1734,8 @@ class _AutoLogScreenState extends State<AutoLogScreen>
     }
     _tick.dispose();
     _positionSub?.cancel();
+    _ocrSub?.cancel();
+    _flushOcrProfile();
     for (final a in _active) {
       unawaited(a.session.close());
     }
@@ -1651,6 +1852,93 @@ class _AutoLogScreenState extends State<AutoLogScreen>
     );
   }
 
+  Timer? _ocrSaveTimer;
+  OcrProfile? _ocrUnsaved;
+
+  /// Futás közben igazított terület: a húzás végén mentődik.
+  void _ocrProfileChanged(_Source source, OcrProfile p) {
+    source.ocr = p;
+    _ocrUnsaved = p;
+    _ocrSaveTimer?.cancel();
+    _ocrSaveTimer = Timer(const Duration(milliseconds: 600), _flushOcrProfile);
+  }
+
+  void _flushOcrProfile() {
+    _ocrSaveTimer?.cancel();
+    _ocrSaveTimer = null;
+    final p = _ocrUnsaved;
+    _ocrUnsaved = null;
+    if (p == null) return;
+    unawaited(p.id == null
+        ? OcrGenericProfile.save(p)
+        : DatabaseHelper.instance.saveOcrProfile(p));
+  }
+
+  /// Futó kamerás leolvasás: élő kép, állapot, szünet, igazítás, javítás.
+  Widget _buildCameraCard(
+      AppLocalizations loc, _ActiveSource active, OcrCameraSession session) {
+    final source = active.source;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(_chartChannelLabel(context, loc, source),
+                style: Theme.of(context).textTheme.titleSmall),
+            Text(
+              '${loc.ocrAcquisitionMode}: ${ocrAcquisitionLabel(loc, _ocrModeOf(source))}',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const SizedBox(height: 8),
+            SizedBox(
+              height: 260,
+              width: double.infinity,
+              child: OcrCameraView(session: session),
+            ),
+            const SizedBox(height: 8),
+            OcrStatusCard(
+              session: session,
+              onCorrect: () => unawaited(correctAndSubmit(context, session)),
+            ),
+            Row(
+              children: [
+                Expanded(
+                  child: ListenableBuilder(
+                    listenable: session,
+                    builder: (context, _) => OutlinedButton.icon(
+                      onPressed: () => session.setPaused(!session.isPaused),
+                      icon: Icon(
+                          session.isPaused ? Icons.play_arrow : Icons.pause),
+                      label: Text(
+                          session.isPaused ? loc.ocrResume : loc.ocrPause),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => OcrAimScreen(
+                          session: session,
+                          onProfileChanged: (p) =>
+                              _ocrProfileChanged(source, p),
+                        ),
+                      ),
+                    ),
+                    icon: const Icon(Icons.crop_free),
+                    label: Text(loc.ocrAim),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _buildDoseSourcePicker(AppLocalizations loc) {
     final sources = _doseSources;
     final current =
@@ -1717,6 +2005,10 @@ class _AutoLogScreenState extends State<AutoLogScreen>
         children: [
           Text(i.name, style: const TextStyle(fontWeight: FontWeight.w600)),
           const SizedBox(height: 4),
+          // Műszerhez nem kötött kamerás profil: nincs hova menteni mást.
+          if (i.id == null)
+            Text(loc.autoLogPositionPhone, style: theme.textTheme.bodySmall)
+          else
           DropdownButtonFormField<AutoLogPositionSource>(
             key: ValueKey('pos-${i.id}-${p.source.name}'),
             initialValue: p.source,
@@ -1845,8 +2137,32 @@ class _AutoLogScreenState extends State<AutoLogScreen>
     final selected = _selectedSources;
     final hasDose =
         selected.any((s) => s.channel.type == MeasurementType.doseRate);
+    final camera = _isRunning ? _camera : null;
     return Scaffold(
-      appBar: AppBar(title: Text(loc.autoLogMenuItem)),
+      appBar: AppBar(
+        title: Text(loc.autoLogMenuItem),
+        // Szövegbevitelnél a billentyűzet az alsó sávot eltakarja.
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.fullscreen),
+            tooltip: loc.navFullScreen,
+            onPressed: _chartSrc == null ? null : _openFullScreen,
+          ),
+          if (_isRunning)
+            IconButton(
+              icon: const Icon(Icons.stop_circle),
+              color: LevelColors.alarm,
+              tooltip: loc.stopButton,
+              onPressed: _stop,
+            )
+          else
+            IconButton(
+              icon: const Icon(Icons.play_circle),
+              tooltip: loc.startButton,
+              onPressed: _starting || selected.isEmpty ? null : _start,
+            ),
+        ],
+      ),
       // A mérés indítása és leállítása mindig kéznél van, görgetés nélkül.
       bottomNavigationBar: BottomActionBar(actions: [
         if (_isRunning)
@@ -1897,6 +2213,10 @@ class _AutoLogScreenState extends State<AutoLogScreen>
             ),
           ),
           const SizedBox(height: 16),
+          if (camera != null) ...[
+            _buildCameraCard(loc, camera.$1, camera.$2),
+            const SizedBox(height: 16),
+          ],
           if (_sources.isEmpty)
             Card(
               child: Padding(
@@ -1922,11 +2242,39 @@ class _AutoLogScreenState extends State<AutoLogScreen>
                 value: s.selected,
                 onChanged: _isRunning
                     ? null
-                    : (v) => setState(() => s.selected = v ?? false),
-                title: Text(s.instrument.name),
+                    : (v) => setState(() {
+                          // Egy kamera van: egyszerre egy kijelzőt olvashat.
+                          if (v == true && s.ocr != null) {
+                            for (final o in _sources) {
+                              if (o.ocr != null) o.selected = false;
+                            }
+                          }
+                          s.selected = v ?? false;
+                        }),
+                title: Text(s.ocr?.name ?? s.instrument.name),
                 subtitle: Text(
                   '${modbusChannelLabel(loc, s.channel, s.channel.type.label(context))}'
-                  ' (${s.channel.unit})',
+                  ' (${s.channel.unit})'
+                  '${s.ocr == null ? '' : ' · ${ocrAcquisitionLabel(loc, s.ocr!.acquisitionMode)}'}',
+                ),
+                secondary: s.ocr == null
+                    ? null
+                    : IconButton(
+                        icon: const Icon(Icons.photo_camera_outlined),
+                        tooltip: loc.ocrTabSettings,
+                        onPressed: _isRunning || _starting
+                            ? null
+                            : () => _editOcr(s.ocr),
+                      ),
+              ),
+            if (isOcrSupported)
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  onPressed:
+                      _isRunning || _starting ? null : () => _editOcr(null),
+                  icon: const Icon(Icons.photo_camera_outlined),
+                  label: Text(loc.ocrProfiles),
                 ),
               ),
             if (!hasDose)
@@ -1982,6 +2330,23 @@ class _AutoLogScreenState extends State<AutoLogScreen>
                     onUnitChanged: (u) => setState(() => _distanceUnit = u),
                   ),
                 ),
+              ),
+            const SizedBox(height: 16),
+            if (_isRunning)
+              FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  backgroundColor: LevelColors.alarm,
+                  foregroundColor: Colors.white,
+                ),
+                onPressed: _stop,
+                icon: const Icon(Icons.stop_circle),
+                label: Text(loc.stopButton),
+              )
+            else
+              FilledButton.icon(
+                onPressed: _starting || selected.isEmpty ? null : _start,
+                icon: const Icon(Icons.play_circle),
+                label: Text(_starting ? loc.connectingLabel : loc.startButton),
               ),
             const SizedBox(height: 24),
             if (_chartSrc != null)

@@ -176,7 +176,7 @@ class _ProtocolFieldsScreenState extends State<ProtocolFieldsScreen> {
         title: Text(loc.protocolFieldsTitle),
         actions: [
           IconButton(
-            icon: const Icon(Icons.check),
+            icon: const Icon(Icons.save),
             tooltip: loc.saveButton,
             onPressed: (_loading || _saving) ? null : _save,
           ),
@@ -219,6 +219,11 @@ class _ProtocolFieldsScreenState extends State<ProtocolFieldsScreen> {
                   ),
                   icon: const Icon(Icons.add),
                   label: Text(loc.addCustomFieldButton),
+                ),
+                const SizedBox(height: 24),
+                FilledButton(
+                  onPressed: _saving ? null : _save,
+                  child: Text(loc.saveButton),
                 ),
               ],
             ),

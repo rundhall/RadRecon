@@ -230,7 +230,28 @@ class _WarningSignScreenState extends State<WarningSignScreen> {
     final presets = _presets ??
         [loc.signPreset1, loc.signPreset2, loc.signPreset3, loc.signPreset4, loc.signPreset5];
     return Scaffold(
-      appBar: AppBar(title: Text(loc.signTitle)),
+      appBar: AppBar(
+        title: Text(loc.signTitle),
+        // Szövegbevitelnél a billentyűzet az alsó sávot eltakarja.
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.fullscreen),
+            tooltip: loc.signPreviewTooltip,
+            onPressed: _loaded ? () => _openPreview(preview) : null,
+          ),
+          if (_service.signActive)
+            IconButton(
+              icon: const Icon(Icons.stop_circle_outlined),
+              tooltip: loc.signStop,
+              onPressed: _stop,
+            ),
+          IconButton(
+            icon: const Icon(Icons.campaign),
+            tooltip: loc.signShow,
+            onPressed: _loaded ? _show : null,
+          ),
+        ],
+      ),
       bottomNavigationBar: BottomActionBar(actions: [
         BottomAction(
           icon: Icons.fullscreen,
@@ -490,6 +511,32 @@ class _WarningSignScreenState extends State<WarningSignScreen> {
                   ),
                 const SizedBox(height: 12),
                 Text(loc.signFirmwareHint, style: theme.textTheme.bodySmall),
+                const SizedBox(height: 16),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: () => _openPreview(preview),
+                        icon: const Icon(Icons.fullscreen),
+                        label: Text(loc.signPreview),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: _service.signActive ? _stop : null,
+                        icon: const Icon(Icons.stop_circle_outlined),
+                        label: Text(loc.signStop),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                FilledButton.icon(
+                  onPressed: _show,
+                  icon: const Icon(Icons.campaign),
+                  label: Text(loc.signShow),
+                ),
               ],
             ),
     );

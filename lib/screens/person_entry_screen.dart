@@ -311,6 +311,7 @@ class _PersonEntryScreenState extends State<PersonEntryScreen> {
             const SizedBox(height: 8),
             DropdownButtonFormField<VictimSex?>(
               initialValue: _sex,
+              isExpanded: true,
               decoration: InputDecoration(labelText: loc.victimSexLabel),
               items: [
                 const DropdownMenuItem<VictimSex?>(

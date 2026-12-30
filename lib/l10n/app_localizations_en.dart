@@ -5240,4 +5240,393 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get displaysPurpose =>
       'Put warning information for people on site on LED displays or phones running as displays on the same LAN or Wi-Fi network; during automatic data logging they show the measured value.';
+
+  @override
+  String get ocrProfiles => 'Camera profiles';
+
+  @override
+  String get ocrProfile => 'Profile';
+
+  @override
+  String get ocrProfileTitle => 'Camera profile';
+
+  @override
+  String get ocrProfilesEmpty =>
+      'No camera profile yet. Add one for an instrument display and the app reads the value from the camera image.';
+
+  @override
+  String get ocrNewProfile => 'New profile';
+
+  @override
+  String get ocrGeneric => 'Camera (generic)';
+
+  @override
+  String get ocrDuplicate => 'Duplicate';
+
+  @override
+  String ocrCopyName(String name) {
+    return '$name (copy)';
+  }
+
+  @override
+  String get ocrDeleteTitle => 'Delete profile';
+
+  @override
+  String ocrDeleteBody(String name) {
+    return 'Delete this profile: $name? Measurements recorded with it are kept.';
+  }
+
+  @override
+  String get ocrSettingsTitle => 'Camera settings';
+
+  @override
+  String get ocrUnitApp => 'Number only, with the app’s unit';
+
+  @override
+  String get ocrNumberOnlyHelper =>
+      'Letters on the display are ignored. If a clearly different unit is visible, the value is not accepted.';
+
+  @override
+  String get ocrIssueUnitDiffers =>
+      'The display shows a different unit from the configured one.';
+
+  @override
+  String get ocrTabCamera => 'Preview';
+
+  @override
+  String get ocrTabSettings => 'Settings';
+
+  @override
+  String get ocrProfileName => 'Profile name';
+
+  @override
+  String get ocrManufacturer => 'Manufacturer (optional)';
+
+  @override
+  String get ocrModel => 'Model (optional)';
+
+  @override
+  String get ocrInstrumentHelper =>
+      'Points are saved with this instrument and its calibration.';
+
+  @override
+  String get ocrRoiValue => 'Value';
+
+  @override
+  String get ocrRoiUnit => 'Unit';
+
+  @override
+  String get ocrUnitPlace => 'Where the unit is shown';
+
+  @override
+  String get ocrUnitTogether => 'Together with the value';
+
+  @override
+  String get ocrUnitSeparate => 'In a separate area';
+
+  @override
+  String get ocrUnitAlternating => 'Alternating with the value';
+
+  @override
+  String get ocrUnitManual => 'Number only, with a set unit';
+
+  @override
+  String get ocrConfiguredUnit => 'Configured unit';
+
+  @override
+  String get ocrConfiguredUnitHelper =>
+      'The measurement receives values in this unit. Another recognized unit is converted only by a known factor.';
+
+  @override
+  String get ocrAliasHelper =>
+      'If a unit is always read differently (for example pSv/h instead of µSv/h), assign it to the right unit here.';
+
+  @override
+  String get ocrAliasAdd => 'Add spelling';
+
+  @override
+  String get ocrAliasText => 'Recognized text';
+
+  @override
+  String get ocrSectionRecognition => 'Recognition';
+
+  @override
+  String get ocrDisplayType => 'Display type';
+
+  @override
+  String get ocrDisplayDotMatrix => 'Dot matrix';
+
+  @override
+  String get ocrDisplayOther => 'Other';
+
+  @override
+  String get ocrMethod => 'Recognition method';
+
+  @override
+  String get ocrMethodHelper =>
+      'Use seven-segment for segmented LCD and LED digits, and general for dot matrix or graphic displays.';
+
+  @override
+  String get ocrMethodAuto => 'Both, must agree';
+
+  @override
+  String get ocrMethodGeneral => 'General text recognition';
+
+  @override
+  String get ocrMethodSevenSegment => 'Seven-segment';
+
+  @override
+  String get ocrDecimalSeparator => 'Decimal separator on the display';
+
+  @override
+  String get ocrDecimalAuto => 'Automatic';
+
+  @override
+  String get ocrDecimalDot => 'Point (1.23)';
+
+  @override
+  String get ocrDecimalComma => 'Comma (1,23)';
+
+  @override
+  String get ocrDecimalNone => 'None, whole numbers';
+
+  @override
+  String get ocrDecimals => 'Number of decimals (optional)';
+
+  @override
+  String get ocrDecimalsHelper =>
+      'Set it only if the instrument always shows the same number of decimals. It protects against a lost decimal point.';
+
+  @override
+  String get ocrRangeMin => 'Expected minimum';
+
+  @override
+  String get ocrRangeMax => 'Expected maximum';
+
+  @override
+  String get ocrRangeInvalid => 'The minimum must be below the maximum.';
+
+  @override
+  String get ocrMinConfidence => 'Minimum confidence';
+
+  @override
+  String get ocrStableFrames => 'Matching readings required';
+
+  @override
+  String get ocrFrequency => 'Recognition frequency';
+
+  @override
+  String get ocrFrequencyHelper =>
+      'If the display updates every second, keep the frequency above the number of matching readings, otherwise the value never becomes stable.';
+
+  @override
+  String get ocrSectionImage => 'Image';
+
+  @override
+  String get ocrRotation => 'Image rotation';
+
+  @override
+  String get ocrBrightness => 'Brightness';
+
+  @override
+  String get ocrContrast => 'Contrast';
+
+  @override
+  String get ocrDenoise => 'Noise reduction';
+
+  @override
+  String get ocrAcquisitionMode => 'Recording mode';
+
+  @override
+  String get ocrAcquisitionHelper =>
+      'The interval is set in automatic logging. Averaged saving and distance logging always follow their own timing.';
+
+  @override
+  String get ocrModeTime => 'At intervals';
+
+  @override
+  String get ocrModeChange => 'On change';
+
+  @override
+  String get ocrModeCombined => 'At intervals and on change';
+
+  @override
+  String get ocrChangeThreshold => 'Smallest significant change';
+
+  @override
+  String get ocrChangeHelper => '0 records every stable change.';
+
+  @override
+  String get ocrStatusStarting => 'Starting camera…';
+
+  @override
+  String get ocrStatusSearching => 'Looking for the display';
+
+  @override
+  String get ocrStatusConfirming => 'Checking, hold still';
+
+  @override
+  String get ocrStatusStable => 'Stable reading';
+
+  @override
+  String get ocrStatusUncertain => 'Uncertain reading';
+
+  @override
+  String get ocrStatusUnknownUnit => 'Unknown unit';
+
+  @override
+  String get ocrStatusInvalid => 'Invalid reading';
+
+  @override
+  String get ocrStatusPaused => 'Paused';
+
+  @override
+  String get ocrStatusCameraError => 'Camera error';
+
+  @override
+  String get ocrStatusEngineError => 'Text recognition error';
+
+  @override
+  String get ocrIssueNoNumber => 'No readable number in the marked area.';
+
+  @override
+  String get ocrIssueMultiple =>
+      'Several numbers are visible. Narrow the area to a single value.';
+
+  @override
+  String get ocrIssueAmbiguous => 'Ambiguous character in the number.';
+
+  @override
+  String get ocrIssueIncomplete => 'The number is incomplete.';
+
+  @override
+  String get ocrIssueSeparator =>
+      'The decimal separator is ambiguous. Set it in the profile.';
+
+  @override
+  String get ocrIssueSeparatorMissing =>
+      'The decimal separator is probably missing. Check the display.';
+
+  @override
+  String get ocrIssueOverRange =>
+      'The instrument shows over-range or an error.';
+
+  @override
+  String get ocrIssueUnitMissing =>
+      'No unit is visible. Mark it or set it manually.';
+
+  @override
+  String get ocrIssueUnitUnknown =>
+      'The unit cannot be identified or converted.';
+
+  @override
+  String get ocrIssueOutOfRange =>
+      'The value is outside the expected range. Confirm it if it is correct.';
+
+  @override
+  String get ocrIssueLowConfidence =>
+      'Low confidence. Move closer or improve the lighting.';
+
+  @override
+  String get ocrIssueDisagree => 'The two methods read different values.';
+
+  @override
+  String get ocrNoValidReading => 'no recent stable reading from the display';
+
+  @override
+  String ocrConfidenceValue(int percent) {
+    return 'Confidence: $percent%';
+  }
+
+  @override
+  String get ocrRawText => 'Recognized text';
+
+  @override
+  String get ocrVerifyNotice =>
+      'Always verify camera readings against the instrument display, especially in radiation protection and CBRN operations.';
+
+  @override
+  String get ocrCorrect => 'Correct';
+
+  @override
+  String get ocrCorrectTitle => 'Correct or confirm the value';
+
+  @override
+  String get ocrCorrectInvalid => 'Enter a number and choose a unit.';
+
+  @override
+  String get ocrTorch => 'Flashlight';
+
+  @override
+  String get ocrRetry => 'Retry';
+
+  @override
+  String get ocrPause => 'Pause';
+
+  @override
+  String get ocrResume => 'Resume';
+
+  @override
+  String get ocrAim => 'Adjust area';
+
+  @override
+  String get ocrScanButton => 'Read from display';
+
+  @override
+  String get ocrScanTitle => 'Read display';
+
+  @override
+  String get ocrUseValue => 'Use this value';
+
+  @override
+  String ocrNoteRead(String text, String confidence) {
+    return 'Read by camera: \"$text\", confidence $confidence';
+  }
+
+  @override
+  String ocrNoteCorrected(String text) {
+    return 'Read by camera, confirmed or corrected by hand; recognized text: \"$text\"';
+  }
+
+  @override
+  String ocrNoteAveraged(int count, String confidence) {
+    return 'Mean of $count camera readings, lowest confidence $confidence';
+  }
+
+  @override
+  String get navPhoto => 'Photo';
+
+  @override
+  String get ocrStatusHeld => 'Done, value held';
+
+  @override
+  String get ocrReset => 'Restore defaults';
+
+  @override
+  String get ocrResetDone => 'Defaults restored. Save to keep them.';
+
+  @override
+  String get ocrSaveAsNew => 'Save as new profile';
+
+  @override
+  String get ocrProfileSaved => 'Profile saved';
+
+  @override
+  String get ocrUnsavedTitle => 'Save changes?';
+
+  @override
+  String get ocrDiscard => 'Discard';
+
+  @override
+  String get ocrHintSwitch => 'Offer the other recognition method';
+
+  @override
+  String get ocrHintSwitchHelper =>
+      'When no value is found. Applies to all profiles.';
+
+  @override
+  String get ocrTryOther => 'Try with';
+
+  @override
+  String get ocrReadAgain => 'Read again';
 }

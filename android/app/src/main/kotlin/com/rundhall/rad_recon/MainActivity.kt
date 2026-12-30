@@ -18,6 +18,7 @@ import io.flutter.plugin.common.MethodChannel
  */
 class MainActivity : FlutterActivity() {
     private var channel: MethodChannel? = null
+    private var ocr: OcrChannel? = null
     private val handled = mutableSetOf<String>()
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -34,6 +35,7 @@ class MainActivity : FlutterActivity() {
             }
         }
         channel = c
+        ocr = OcrChannel(flutterEngine.dartExecutor.binaryMessenger)
 
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, NETWORK_CHANNEL)
             .setMethodCallHandler { call, result ->
@@ -91,6 +93,8 @@ class MainActivity : FlutterActivity() {
 
     override fun onDestroy() {
         holdNetwork(false)
+        ocr?.close()
+        ocr = null
         super.onDestroy()
     }
 

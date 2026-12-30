@@ -33,7 +33,9 @@ import '../models/person_condition.dart';
 import '../models/session_dosimeter.dart';
 import '../models/session_person_link.dart';
 import '../models/map_area.dart';
+import '../l10n/ocr_labels.dart';
 import '../models/measurement_point.dart';
+import '../models/ocr_reading.dart';
 import '../models/measurement_type.dart';
 import '../models/nuclide_id.dart';
 import '../models/point_source_link.dart';
@@ -1297,7 +1299,10 @@ class ProtocolExportService {
       'gps': _gpsWithAccuracy(_pointPositionText(point, plan), point),
       'timestamp': _dateFormat.format(point.timestamp),
       'notes': _withPhotoNote(
-        _withSpectrumFileNote(_notesWithNuclides(point), point),
+        _withOcrNote(
+          _withSpectrumFileNote(_notesWithNuclides(point), point),
+          point,
+        ),
         point,
       ),
     };
@@ -1310,6 +1315,14 @@ class ProtocolExportService {
     final unit = DistanceUnitController.current;
     final value = _dec(unit.fromMeters(accuracy).toStringAsFixed(1));
     return '$position (±$value ${unit.symbol})';
+  }
+
+  /// Kamerával leolvasott pontnál a megjegyzés jelzi a leolvasás módját.
+  String _withOcrNote(String notes, MeasurementPoint point) {
+    final trace = OcrTrace.decode(point.ocrJson);
+    if (trace == null) return notes;
+    final line = ocrTraceNote(_l, trace);
+    return notes.isEmpty || notes == '—' ? line : '$notes\n$line';
   }
 
   /// A fénykép fájlneve a megjegyzés végére kerül (külön oszlop helyett).

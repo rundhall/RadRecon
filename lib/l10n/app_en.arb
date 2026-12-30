@@ -4092,5 +4092,172 @@
   "signPreview": "Preview",
   "signPreviewTooltip": "Show the sign full screen on this phone before sending it",
   "signPreviewHint": "This is how it will look on the displays. Tap to close.",
-  "displaysPurpose": "Put warning information for people on site on LED displays or phones running as displays on the same LAN or Wi-Fi network; during automatic data logging they show the measured value."
+  "displaysPurpose": "Put warning information for people on site on LED displays or phones running as displays on the same LAN or Wi-Fi network; during automatic data logging they show the measured value.",
+  "ocrProfiles": "Camera profiles",
+  "ocrProfile": "Profile",
+  "ocrProfileTitle": "Camera profile",
+  "ocrProfilesEmpty": "No camera profile yet. Add one for an instrument display and the app reads the value from the camera image.",
+  "ocrNewProfile": "New profile",
+  "ocrGeneric": "Camera (generic)",
+  "ocrDuplicate": "Duplicate",
+  "ocrCopyName": "{name} (copy)",
+  "@ocrCopyName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrDeleteTitle": "Delete profile",
+  "ocrDeleteBody": "Delete this profile: {name}? Measurements recorded with it are kept.",
+  "@ocrDeleteBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrSettingsTitle": "Camera settings",
+  "ocrUnitApp": "Number only, with the app’s unit",
+  "ocrNumberOnlyHelper": "Letters on the display are ignored. If a clearly different unit is visible, the value is not accepted.",
+  "ocrIssueUnitDiffers": "The display shows a different unit from the configured one.",
+  "ocrTabCamera": "Preview",
+  "ocrTabSettings": "Settings",
+  "ocrProfileName": "Profile name",
+  "ocrManufacturer": "Manufacturer (optional)",
+  "ocrModel": "Model (optional)",
+  "ocrInstrumentHelper": "Points are saved with this instrument and its calibration.",
+  "ocrRoiValue": "Value",
+  "ocrRoiUnit": "Unit",
+  "ocrUnitPlace": "Where the unit is shown",
+  "ocrUnitTogether": "Together with the value",
+  "ocrUnitSeparate": "In a separate area",
+  "ocrUnitAlternating": "Alternating with the value",
+  "ocrUnitManual": "Number only, with a set unit",
+  "ocrConfiguredUnit": "Configured unit",
+  "ocrConfiguredUnitHelper": "The measurement receives values in this unit. Another recognized unit is converted only by a known factor.",
+  "ocrAliasHelper": "If a unit is always read differently (for example pSv/h instead of µSv/h), assign it to the right unit here.",
+  "ocrAliasAdd": "Add spelling",
+  "ocrAliasText": "Recognized text",
+  "ocrSectionRecognition": "Recognition",
+  "ocrDisplayType": "Display type",
+  "ocrDisplayDotMatrix": "Dot matrix",
+  "ocrDisplayOther": "Other",
+  "ocrMethod": "Recognition method",
+  "ocrMethodHelper": "Use seven-segment for segmented LCD and LED digits, and general for dot matrix or graphic displays.",
+  "ocrMethodAuto": "Both, must agree",
+  "ocrMethodGeneral": "General text recognition",
+  "ocrMethodSevenSegment": "Seven-segment",
+  "ocrDecimalSeparator": "Decimal separator on the display",
+  "ocrDecimalAuto": "Automatic",
+  "ocrDecimalDot": "Point (1.23)",
+  "ocrDecimalComma": "Comma (1,23)",
+  "ocrDecimalNone": "None, whole numbers",
+  "ocrDecimals": "Number of decimals (optional)",
+  "ocrDecimalsHelper": "Set it only if the instrument always shows the same number of decimals. It protects against a lost decimal point.",
+  "ocrRangeMin": "Expected minimum",
+  "ocrRangeMax": "Expected maximum",
+  "ocrRangeInvalid": "The minimum must be below the maximum.",
+  "ocrMinConfidence": "Minimum confidence",
+  "ocrStableFrames": "Matching readings required",
+  "ocrFrequency": "Recognition frequency",
+  "ocrFrequencyHelper": "If the display updates every second, keep the frequency above the number of matching readings, otherwise the value never becomes stable.",
+  "ocrSectionImage": "Image",
+  "ocrRotation": "Image rotation",
+  "ocrBrightness": "Brightness",
+  "ocrContrast": "Contrast",
+  "ocrDenoise": "Noise reduction",
+  "ocrAcquisitionMode": "Recording mode",
+  "ocrAcquisitionHelper": "The interval is set in automatic logging. Averaged saving and distance logging always follow their own timing.",
+  "ocrModeTime": "At intervals",
+  "ocrModeChange": "On change",
+  "ocrModeCombined": "At intervals and on change",
+  "ocrChangeThreshold": "Smallest significant change",
+  "ocrChangeHelper": "0 records every stable change.",
+  "ocrStatusStarting": "Starting camera…",
+  "ocrStatusSearching": "Looking for the display",
+  "ocrStatusConfirming": "Checking, hold still",
+  "ocrStatusStable": "Stable reading",
+  "ocrStatusUncertain": "Uncertain reading",
+  "ocrStatusUnknownUnit": "Unknown unit",
+  "ocrStatusInvalid": "Invalid reading",
+  "ocrStatusPaused": "Paused",
+  "ocrStatusCameraError": "Camera error",
+  "ocrStatusEngineError": "Text recognition error",
+  "ocrIssueNoNumber": "No readable number in the marked area.",
+  "ocrIssueMultiple": "Several numbers are visible. Narrow the area to a single value.",
+  "ocrIssueAmbiguous": "Ambiguous character in the number.",
+  "ocrIssueIncomplete": "The number is incomplete.",
+  "ocrIssueSeparator": "The decimal separator is ambiguous. Set it in the profile.",
+  "ocrIssueSeparatorMissing": "The decimal separator is probably missing. Check the display.",
+  "ocrIssueOverRange": "The instrument shows over-range or an error.",
+  "ocrIssueUnitMissing": "No unit is visible. Mark it or set it manually.",
+  "ocrIssueUnitUnknown": "The unit cannot be identified or converted.",
+  "ocrIssueOutOfRange": "The value is outside the expected range. Confirm it if it is correct.",
+  "ocrIssueLowConfidence": "Low confidence. Move closer or improve the lighting.",
+  "ocrIssueDisagree": "The two methods read different values.",
+  "ocrNoValidReading": "no recent stable reading from the display",
+  "ocrConfidenceValue": "Confidence: {percent}%",
+  "@ocrConfidenceValue": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "ocrRawText": "Recognized text",
+  "ocrVerifyNotice": "Always verify camera readings against the instrument display, especially in radiation protection and CBRN operations.",
+  "ocrCorrect": "Correct",
+  "ocrCorrectTitle": "Correct or confirm the value",
+  "ocrCorrectInvalid": "Enter a number and choose a unit.",
+  "ocrTorch": "Flashlight",
+  "ocrRetry": "Retry",
+  "ocrPause": "Pause",
+  "ocrResume": "Resume",
+  "ocrAim": "Adjust area",
+  "ocrScanButton": "Read from display",
+  "ocrScanTitle": "Read display",
+  "ocrUseValue": "Use this value",
+  "ocrNoteRead": "Read by camera: \"{text}\", confidence {confidence}",
+  "@ocrNoteRead": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      },
+      "confidence": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrNoteCorrected": "Read by camera, confirmed or corrected by hand; recognized text: \"{text}\"",
+  "@ocrNoteCorrected": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "ocrNoteAveraged": "Mean of {count} camera readings, lowest confidence {confidence}",
+  "@ocrNoteAveraged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "confidence": {
+        "type": "String"
+      }
+    }
+  },
+  "navPhoto": "Photo",
+  "ocrStatusHeld": "Done, value held",
+  "ocrReset": "Restore defaults",
+  "ocrResetDone": "Defaults restored. Save to keep them.",
+  "ocrSaveAsNew": "Save as new profile",
+  "ocrProfileSaved": "Profile saved",
+  "ocrUnsavedTitle": "Save changes?",
+  "ocrDiscard": "Discard",
+  "ocrHintSwitch": "Offer the other recognition method",
+  "ocrHintSwitchHelper": "When no value is found. Applies to all profiles.",
+  "ocrTryOther": "Try with",
+  "ocrReadAgain": "Read again"
 }

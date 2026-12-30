@@ -90,6 +90,9 @@ class MeasurementPoint {
   /// közös, véletlen azonosítója. Nem helyi id, ezért pontcsérénél is megmarad.
   final String? groupKey;
 
+  /// Kamerával leolvasott pontnál az eredeti OCR-adatok (lásd `OcrTrace`).
+  final String? ocrJson;
+
   const MeasurementPoint({
     this.id,
     required this.surveySessionId,
@@ -136,6 +139,7 @@ class MeasurementPoint {
     required this.createdAt,
     required this.updatedAt,
     this.groupKey,
+    this.ocrJson,
   });
 
   MeasurementPoint copyWith({
@@ -185,6 +189,7 @@ class MeasurementPoint {
     DateTime? createdAt,
     DateTime? updatedAt,
     String? groupKey,
+    String? ocrJson,
   }) {
     return MeasurementPoint(
       id: id ?? this.id,
@@ -235,6 +240,7 @@ class MeasurementPoint {
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       groupKey: groupKey ?? this.groupKey,
+      ocrJson: ocrJson ?? this.ocrJson,
     );
   }
 
@@ -300,6 +306,7 @@ class MeasurementPoint {
       'created_at': createdAt.toIso8601String(),
       'updated_at': updatedAt.toIso8601String(),
       'group_key': groupKey,
+      'ocr_json': ocrJson,
     };
   }
 
@@ -351,6 +358,7 @@ class MeasurementPoint {
       createdAt: DateTime.parse(map['created_at'] as String),
       updatedAt: DateTime.parse(map['updated_at'] as String),
       groupKey: map['group_key'] as String?,
+      ocrJson: map['ocr_json'] as String?,
     );
   }
 

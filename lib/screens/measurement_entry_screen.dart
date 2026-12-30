@@ -5,6 +5,7 @@ import '../models/plan_calibration.dart';
 import '../models/radiation_kind.dart';
 import '../models/dose_quantity.dart';
 import '../models/count_rate_unit.dart';
+import '../services/last_gases.dart';
 import '../services/last_measurement_type.dart';
 import '../services/basis_unit_controller.dart';
 import 'dart:convert';
@@ -67,7 +68,11 @@ import '../widgets/disclaimer_info_icon.dart';
 import '../widgets/nuclide_id_section.dart';
 import '../widgets/quantity_field.dart';
 import 'instrument_entry_screen.dart';
+import '../l10n/ocr_labels.dart';
+import '../models/ocr_reading.dart';
+import '../services/ocr/ocr_camera_session.dart';
 import 'map_point_picker_screen.dart';
+import 'ocr_scan_screen.dart';
 import 'point_source_link_screen.dart';
 import '../widgets/bottom_action_bar.dart';
 
@@ -221,6 +226,9 @@ class _MeasurementEntryFormState extends State<_MeasurementEntryForm> {
   List<Instrument> _instruments = [];
   bool _isQueryingModbus = false;
 
+  /// Kamerával leolvasott értéknél az eredeti OCR-adatok.
+  String? _ocrJson;
+
   // Mérési hiba (±) és átlagolt Modbus-mérés.
   final _errorCtrl = TextEditingController();
   /// Az utoljára kézzel beírt hibaérték (lásd QuantityField).
@@ -287,6 +295,7 @@ class _MeasurementEntryFormState extends State<_MeasurementEntryForm> {
         });
       });
     }
+    _addLastGases();
   }
 
   Future<void> _loadSessionState() async {
@@ -367,7 +376,33 @@ class _MeasurementEntryFormState extends State<_MeasurementEntryForm> {
     }
   }
 
+  /// Egy vegyi anyag szerkeszthető sora, koncentráció nélkül.
+  _GasEdit _gasEditOf(GasReading g) {
+    final known = gasSpecies.any((s) => s.name == g.name);
+    final e = _GasEdit(
+      species: known ? g.name : otherGasName,
+      unit: g.unit,
+      state: g.state,
+    );
+    if (!known) {
+      e.nameCtrl.text = g.name;
+      e.formulaCtrl.text = g.formula;
+    }
+    return e;
+  }
+
+  /// Új vegyi pont az utoljára mentett anyagokkal indul; a koncentráció üres.
+  void _addLastGases() {
+    if (_editingPoint != null ||
+        _type != MeasurementType.gasMeasurement ||
+        _gases.isNotEmpty) {
+      return;
+    }
+    _gases.addAll(LastGasesController.current.map(_gasEditOf));
+  }
+
   void _prefillFromExisting(MeasurementPoint p) {
+    _ocrJson = p.ocrJson;
     _type = p.type;
     _locationLabelCtrl.text = p.locationLabel ?? '';
     final isSurface = p.type == MeasurementType.surfaceContamination;
@@ -454,18 +489,7 @@ class _MeasurementEntryFormState extends State<_MeasurementEntryForm> {
       _metOtherCtrl.text = mv.other ?? '';
     }
     for (final g in p.gases) {
-      final known = gasSpecies.any((s) => s.name == g.name);
-      final e = _GasEdit(
-        species: known ? g.name : otherGasName,
-        unit: g.unit,
-        state: g.state,
-      );
-      if (!known) {
-        e.nameCtrl.text = g.name;
-        e.formulaCtrl.text = g.formula;
-      }
-      e.concCtrl.text = _fmt(g.concentration, 4);
-      _gases.add(e);
+      _gases.add(_gasEditOf(g)..concCtrl.text = _fmt(g.concentration, 4));
     }
     for (final b in p.bioAgents) {
       final e = _BioEdit(kind: b.kind);
@@ -1072,6 +1096,7 @@ class _MeasurementEntryFormState extends State<_MeasurementEntryForm> {
       const SizedBox(height: 12),
       DropdownButtonFormField<SpectrumKind>(
         initialValue: _spectrumKind,
+        isExpanded: true,
         decoration: InputDecoration(labelText: loc.spectrumKindLabel),
         items: [
           for (final k in SpectrumKind.values)
@@ -1388,6 +1413,7 @@ class _MeasurementEntryFormState extends State<_MeasurementEntryForm> {
       if (!mounted) return;
       if (result.success) {
         setState(() {
+          _ocrJson = null;
           // A regiszter határozza meg, mit mér és milyen egységben adja vissza:
           // a mérés típusát erre állítjuk, az értéket pedig az alapegységre váltjuk.
           _type = channel.type;
@@ -1417,6 +1443,83 @@ class _MeasurementEntryFormState extends State<_MeasurementEntryForm> {
     } finally {
       if (mounted) setState(() => _isQueryingModbus = false);
     }
+  }
+
+  /// Érték leolvasása a műszer kijelzőjéről a kamerával. Az eredmény ugyanúgy
+  /// kerül az űrlapra, mint a Modbus-lekérdezésé, és itt még módosítható.
+  Future<void> _scanDisplay() async {
+    // Több gáznál az első kitöltetlen sor, a katalógusból.
+    final known = _type != MeasurementType.gasMeasurement
+        ? const <_GasEdit>[]
+        : [
+            for (final g in _gases)
+              if (gasSpecies.any((s) => s.name == g.species)) g,
+          ];
+    final gas =
+        known.where((g) => g.concCtrl.text.trim().isEmpty).firstOrNull ??
+            known.firstOrNull;
+    final result = await Navigator.of(context).push<OcrScanResult>(
+      MaterialPageRoute(
+        builder: (_) => OcrScanScreen(
+          instrumentId: _instrumentId,
+          type: _type,
+          quantity: gas?.species,
+          unit: _type == MeasurementType.gasMeasurement
+              ? gas?.unit.symbol
+              : _displayUnitFor(_type),
+        ),
+      ),
+    );
+    final value = result?.reading.value;
+    if (result == null || value == null || !mounted) return;
+    final channel = result.profile.channel;
+    final ocr = result.reading.ocr;
+    setState(() {
+      _type = channel.type;
+      _isSample = false;
+      final instrumentId = result.profile.instrumentId;
+      if (_instruments.any((i) => i.id == instrumentId)) {
+        _instrumentId = instrumentId;
+      }
+      _ocrJson = ocr == null
+          ? null
+          : OcrTrace.of(result.profile.name, [ocr]).encode();
+      if (_type == MeasurementType.meteorology) {
+        _applyMeteoReading(channel, value);
+        return;
+      }
+      if (_type == MeasurementType.gasMeasurement) {
+        _applyGasReading(channel, value);
+        return;
+      }
+      if (_type == MeasurementType.countRate) {
+        _radiation = radiationForChannel(channel);
+      }
+      if (_doseQuantity == DoseQuantity.kerma) {
+        // A leolvasott egység Sv vagy R alapú, nem légkerma.
+        _doseQuantity = DoseQuantity.h10;
+      }
+      _unitCtrl.text = _displayUnitFor(_type);
+      _valueCtrl.text = QuantityField.formatNumber(
+        _shownValue(_type, channelReadingInAppUnit(channel, value)),
+      );
+      _errorCtrl.clear();
+      _avgSamples = null;
+      _avgSeconds = null;
+    });
+  }
+
+  /// Kamerával leolvasott értéknél az eredeti szöveg és a figyelmeztetés.
+  Widget _buildOcrNote(AppLocalizations loc) {
+    final trace = OcrTrace.decode(_ocrJson);
+    if (trace == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Text(
+        '${ocrTraceNote(loc, trace)}\n${loc.ocrVerifyNotice}',
+        style: Theme.of(context).textTheme.bodySmall,
+      ),
+    );
   }
 
   /// Meteorológia vagy gázmérés: a műszer ilyen típusú csatornáit mind
@@ -1567,6 +1670,7 @@ class _MeasurementEntryFormState extends State<_MeasurementEntryForm> {
     setState(() {
       _isAveraging = false;
       if (stats == null) return;
+      _ocrJson = null;
       _type = channel.type;
       if (_type == MeasurementType.countRate) {
         _radiation = radiationForChannel(channel);
@@ -1771,6 +1875,7 @@ class _MeasurementEntryFormState extends State<_MeasurementEntryForm> {
     setState(() {
       _type = next;
       _unitCtrl.text = _displayUnitFor(next);
+      _addLastGases();
       _isSample = next == MeasurementType.sample;
     });
     LastMeasurementTypeController.remember(next);
@@ -2299,6 +2404,7 @@ class _MeasurementEntryFormState extends State<_MeasurementEntryForm> {
       id: id,
       surveySessionId: widget.surveySessionId,
       groupKey: _editingPoint?.groupKey ?? widget.templatePoint?.groupKey,
+      ocrJson: _type.hasValue || _isSideDataType ? _ocrJson : null,
       locationLabel: _locationLabelCtrl.text.trim().isEmpty
           ? null
           : _locationLabelCtrl.text.trim(),
@@ -2506,6 +2612,7 @@ class _MeasurementEntryFormState extends State<_MeasurementEntryForm> {
 
     if (_editingPoint == null) {
       await _insertNewPoint(point);
+      unawaited(LastGasesController.remember(point.gases));
     } else {
       await DatabaseHelper.instance.updateMeasurementPoint(
         _editingPoint!,
@@ -2627,6 +2734,14 @@ class _MeasurementEntryFormState extends State<_MeasurementEntryForm> {
         title: Text(
           widget.existingPoint == null ? loc.newPointTitle : loc.editPointTitle,
         ),
+        actions: [
+          // Szövegbevitelnél a billentyűzet az alsó sávot eltakarja.
+          IconButton(
+            icon: const Icon(Icons.save),
+            tooltip: loc.saveButton,
+            onPressed: _isSaving ? null : _save,
+          ),
+        ],
       ),
       // Mentés mindig kéznél, a hosszú űrlap végéig görgetés nélkül.
       bottomNavigationBar: BottomActionBar(actions: [
@@ -2642,6 +2757,22 @@ class _MeasurementEntryFormState extends State<_MeasurementEntryForm> {
             label: loc.navSaveAndNew,
             tooltip: loc.btnCommandSaveAndNew,
             onTap: _isSaving ? null : _saveAndNewPoint,
+          ),
+        // Pipás ikon jelzi, hogy a ponthoz már van fotó.
+        BottomAction(
+          icon: _photoPath == null ? Icons.camera_alt : Icons.check_circle,
+          label: loc.navPhoto,
+          tooltip:
+              _photoPath == null ? loc.takePhotoLabel : loc.retakePhotoLabel,
+          onTap: _isSaving ? null : _pickPhoto,
+        ),
+        // Nem mérhető típusnál szürke, hogy a gombok helye ne változzon.
+        if (isOcrSupported)
+          BottomAction(
+            icon: Icons.document_scanner,
+            label: 'OCR',
+            tooltip: loc.ocrScanButton,
+            onTap: _canScan ? _scanDisplay : null,
           ),
         if (_editingPoint != null && _sessionOpen)
           BottomAction(
@@ -2660,6 +2791,7 @@ class _MeasurementEntryFormState extends State<_MeasurementEntryForm> {
             const SizedBox(height: 16),
             DropdownButtonFormField<MeasurementType>(
               initialValue: _type,
+              isExpanded: true,
               decoration: InputDecoration(labelText: loc.measurementTypeLabel),
               items: MeasurementType.values
                   .map(
@@ -2675,6 +2807,7 @@ class _MeasurementEntryFormState extends State<_MeasurementEntryForm> {
                   _type = t;
                   _unitCtrl.text = _displayUnitFor(t);
                   _isSample = t == MeasurementType.sample;
+                  _addLastGases();
                 });
                 LastMeasurementTypeController.remember(t);
               },
@@ -2832,6 +2965,7 @@ class _MeasurementEntryFormState extends State<_MeasurementEntryForm> {
               const SizedBox(height: 12),
               DropdownButtonFormField<SampleUnit?>(
                 initialValue: _sampleUnit,
+                isExpanded: true,
                 decoration: InputDecoration(labelText: loc.sampleUnitLabel),
                 items: [
                   const DropdownMenuItem<SampleUnit?>(
@@ -2957,6 +3091,7 @@ class _MeasurementEntryFormState extends State<_MeasurementEntryForm> {
                           _instruments.any((i) => i.id == _instrumentId)
                           ? _instrumentId
                           : null,
+                      isExpanded: true,
                       decoration: InputDecoration(
                         labelText: loc.instrumentLabel,
                       ),
@@ -3002,6 +3137,7 @@ class _MeasurementEntryFormState extends State<_MeasurementEntryForm> {
                   _buildAveragingControls(loc),
                 ],
               ],
+              _buildOcrNote(loc),
             ],
             const SizedBox(height: 12),
             TextFormField(
@@ -3010,7 +3146,9 @@ class _MeasurementEntryFormState extends State<_MeasurementEntryForm> {
               maxLines: 3,
             ),
             const SizedBox(height: 16),
-            _buildPhotoPicker(loc),
+            _buildPhotoPreview(),
+            const SizedBox(height: 16),
+            _buildFormEndButtons(loc),
             const SizedBox(height: 24),
           ],
         ),
@@ -3327,28 +3465,64 @@ class _MeasurementEntryFormState extends State<_MeasurementEntryForm> {
     );
   }
 
-  Widget _buildPhotoPicker(AppLocalizations loc) {
-    return Row(
+  bool get _canScan =>
+      !_isSaving &&
+      !_isAveraging &&
+      !_isQueryingModbus &&
+      kModbusMeasurableTypes.contains(_type);
+
+  /// Az űrlap végén is ott van, ami az alsó sávban: fotó, OCR és mentés.
+  Widget _buildFormEndButtons(AppLocalizations loc) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (_photoPath != null)
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: Image.file(
-              File(_photoPath!),
-              width: 64,
-              height: 64,
-              fit: BoxFit.cover,
+        Row(
+          children: [
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed: _isSaving ? null : _pickPhoto,
+                icon: Icon(
+                    _photoPath == null ? Icons.camera_alt : Icons.check_circle),
+                label: Text(loc.navPhoto),
+              ),
             ),
-          ),
-        if (_photoPath != null) const SizedBox(width: 12),
-        OutlinedButton.icon(
-          onPressed: _pickPhoto,
-          icon: const Icon(Icons.camera_alt),
-          label: Text(
-            _photoPath == null ? loc.takePhotoLabel : loc.retakePhotoLabel,
-          ),
+            if (isOcrSupported) ...[
+              const SizedBox(width: 12),
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: _canScan ? _scanDisplay : null,
+                  icon: const Icon(Icons.document_scanner),
+                  label: const Text('OCR'),
+                ),
+              ),
+            ],
+          ],
+        ),
+        const SizedBox(height: 8),
+        FilledButton.icon(
+          onPressed: _isSaving ? null : _save,
+          icon: const Icon(Icons.save),
+          label: Text(loc.saveButton),
         ),
       ],
+    );
+  }
+
+  /// A ponthoz tartozó fotó; készíteni és cserélni a Fotó gombbal lehet.
+  Widget _buildPhotoPreview() {
+    final path = _photoPath;
+    if (path == null) return const SizedBox.shrink();
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(8),
+        child: Image.file(
+          File(path),
+          width: 96,
+          height: 96,
+          fit: BoxFit.cover,
+        ),
+      ),
     );
   }
 }

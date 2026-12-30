@@ -1020,6 +1020,8 @@ class _MeasurementListScreenState extends State<MeasurementListScreen> {
                                       ? loc.sampleTakenListLabel(_dateFormat.format(p.timestamp))
                                       : p.type == MeasurementType.biological
                                           ? '${bioAgentsSummary(p.bioAgents)} · ${_dateFormat.format(p.timestamp)}'
+                                          : p.type == MeasurementType.gasMeasurement
+                                              ? '${gasSummaryText(loc, p.gases)} · ${_dateFormat.format(p.timestamp)}'
                                           : '${p.type == MeasurementType.spectrum ? spectrumSummaryLine(loc, p) : displayValueText(p)} · ${_dateFormat.format(p.timestamp)}',
                                 ),
                                 trailing: Row(

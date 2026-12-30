@@ -11,6 +11,7 @@ import 'package:sqflite/sqflite.dart';
 import '../models/sample_analysis.dart';
 import '../models/instrument.dart';
 import '../models/modbus_register.dart';
+import '../models/ocr_profile.dart';
 import '../models/auto_log_position.dart';
 import '../models/map_area.dart';
 import '../models/map_measure_line.dart';
@@ -79,7 +80,9 @@ class DatabaseHelper {
   // v32: a radiation_sources nuklid-, aktivitás- és gyártási dátum-mezője
   // nullable (talált forrás). A tábla újraépítése a megnyitáskor fut, FK nélkül.
   // v33: forrásonkénti lejárati értesítés (`notify_enabled`, a meglévők bekapcsolva).
-  static const _dbVersion = 46;
+  // v47: kamerás műszerprofilok (`ocr_profiles`) és a leolvasások eredeti
+  // OCR-adatai (`measurement_points.ocr_json`).
+  static const _dbVersion = 47;
 
   /// A jelenlegi séma-verzió (a mentésfájlok kompatibilitás-ellenőrzéséhez).
   static const schemaVersion = _dbVersion;
@@ -704,6 +707,17 @@ class DatabaseHelper {
         await db.execute('ALTER TABLE instruments ADD COLUMN auto_log_lon REAL');
       }
     }
+
+    if (oldVersion < 47) {
+      // v47: kamerás (OCR) leolvasás.
+      await _createOcrProfilesTable(db);
+      final pointCols47 = (await db.rawQuery('PRAGMA table_info(measurement_points)'))
+          .map((c) => c['name'] as String)
+          .toSet();
+      if (!pointCols47.contains('ocr_json')) {
+        await db.execute('ALTER TABLE measurement_points ADD COLUMN ocr_json TEXT');
+      }
+    }
   }
 
   Future<void> _rebuildRadiationSourcesNullable(Database db) async {
@@ -1114,6 +1128,8 @@ class DatabaseHelper {
       )
     ''');
 
+    await _createOcrProfilesTable(db);
+
     await db.execute('''
       CREATE TABLE measurement_points (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -1161,6 +1177,7 @@ class DatabaseHelper {
         created_at TEXT NOT NULL,
         updated_at TEXT NOT NULL,
         group_key TEXT,
+        ocr_json TEXT,
         FOREIGN KEY (survey_session_id) REFERENCES survey_sessions (id)
           ON DELETE CASCADE,
         FOREIGN KEY (instrument_id) REFERENCES instruments (id)
@@ -2161,6 +2178,44 @@ class DatabaseHelper {
     final db = await database;
     await db.delete('instruments', where: 'id = ?', whereArgs: [id]);
     onExpiryDataChanged?.call();
+  }
+
+  // ---------------------------------------------------------------------
+  // Kamerás (OCR) műszerprofilok
+  // ---------------------------------------------------------------------
+
+  /// Csak a kijelző olvasásának beállításai; a mérések a szokásos táblában
+  /// vannak. A beállítások egy JSON-ban, hogy bővíthetők legyenek.
+  Future<void> _createOcrProfilesTable(Database db) => db.execute('''
+      CREATE TABLE IF NOT EXISTS ocr_profiles (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        instrument_id INTEGER,
+        settings TEXT NOT NULL,
+        FOREIGN KEY (instrument_id) REFERENCES instruments (id)
+          ON DELETE SET NULL
+      )
+    ''');
+
+  Future<List<OcrProfile>> getOcrProfiles() async {
+    final db = await database;
+    final rows = await db.query('ocr_profiles', orderBy: 'name ASC');
+    return rows.map(OcrProfile.fromMap).toList();
+  }
+
+  /// Új profil felvétele vagy a meglévő módosítása; a profil azonosítóját adja.
+  Future<int> saveOcrProfile(OcrProfile profile) async {
+    final db = await database;
+    final map = profile.toMap()..remove('id');
+    final id = profile.id;
+    if (id == null) return db.insert('ocr_profiles', map);
+    await db.update('ocr_profiles', map, where: 'id = ?', whereArgs: [id]);
+    return id;
+  }
+
+  Future<void> deleteOcrProfile(int id) async {
+    final db = await database;
+    await db.delete('ocr_profiles', where: 'id = ?', whereArgs: [id]);
   }
 
   // ---------------------------------------------------------------------

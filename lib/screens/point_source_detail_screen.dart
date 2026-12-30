@@ -177,6 +177,8 @@ class _PointSourceDetailScreenState extends State<PointSourceDetailScreen> {
           const SizedBox(height: 24),
           _buildCalculationPanel(loc),
           const SizedBox(height: 24),
+          FilledButton(onPressed: _saveDistance, child: Text(loc.saveButton)),
+          const SizedBox(height: 12),
           OutlinedButton.icon(
             style: OutlinedButton.styleFrom(foregroundColor: Colors.red),
             onPressed: _confirmDetach,

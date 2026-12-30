@@ -35,7 +35,7 @@
       <div class="container">
 
 <h1>RadRecon felhasználói kézikönyv</h1>
-<p>Utolsó frissítés: 2026. 12. 27.</p>
+<p>Utolsó frissítés: 2026. 12. 30.</p>
 
 <h2>Tartalom</h2>
 <ol>
@@ -68,6 +68,7 @@
 <li><strong>Nyelv:</strong> magyar, angol, német, spanyol, francia vagy olasz, vagy a telefon nyelve.</li>
 <li><strong>Megjelenés:</strong> világos, sötét vagy rendszer téma.</li>
 <li><strong>Riasztási küszöbök:</strong> mérési típusonként figyelmeztetési és riasztási szint. A figyelmeztetési szint felett az automatikus mérés kijelzője és a külső kijelzők sárgára, a riasztási szint felett pirosra váltanak, és ha egy rögzített érték eléri a riasztási szintet, az app hangjelzéssel és felugró ablakkal figyelmeztet. A figyelmeztetési szintnek kisebbnek kell lennie a riasztásinál. Üresen hagyott mező esetén az adott szint nincs használatban.</li>
+<li><strong>Kamera beállítás:</strong> a kijelző kamerás leolvasásának beállításai (Android és iPhone), lásd a 3. fejezetet. Az <strong>Előnézet</strong> lapon élő képen ellenőrizheted. A lap tetején választhatsz az általános mód és a mentett profilok között, és a kukával törölheted a kiválasztott profilt.</li>
 <li><strong>Értesítés a lejáratokról:</strong> alapból kikapcsolt. Bekapcsolva az app reggel 8:00-kor emlékeztet a források (szolgálati idő, felülvizsgálat) és a személyek (orvosi alkalmassági vizsga, oktatás) közelgő lejáratára. Megadhatod, mennyivel előbb: aznap, 1 nappal, 2 nappal vagy 1 héttel korábban. Az értesítéseket a telefon beállításaiban engedélyezni kell.</li>
 <li><strong>Cégváltás:</strong> megnyitja a cégváltót, lásd a 7. fejezetet.</li>
 <li><strong>Adatbázis mentése fájlba / Adatbázis betöltése fájlból:</strong> az összes adatot (felméréseket, pontokat, műszereket, forrásokat, személyeket, a térképen jelölt területeket, fotókat és csatolt fájlokat) egyetlen mentésfájlba menti, vagy betölt egy ilyen fájlt, például új telefonon. A betöltés felülírja az eszközön lévő összes adatot.</li>
@@ -91,7 +92,7 @@
 <li><strong>Következő / előző mérési típus</strong></li>
 <li><strong>Modbus-átlagolás indítása / kész:</strong> a befejezés elfogadja az eddig gyűjtött mintákat.</li>
 <li><strong>Forrás pozíció be/ki</strong></li>
-<li><strong>Automatikus rögzítés indítása / leállítása:</strong> a felmérések listájából megnyitja az automatikus rögzítés képernyőt, és elindítja a rögzítést. Ehhez Modbus-műszer kell.</li>
+<li><strong>Automatikus rögzítés indítása / leállítása:</strong> a felmérések listájából megnyitja az automatikus rögzítés képernyőt, és elindítja a rögzítést. Ehhez Modbus-műszer vagy az utolsó mérésnél kijelölt kamerás csatorna kell.</li>
 </ul>
 <p>Sikeres parancsnál rövid rezgés jelez. Ha a parancs az adott pillanatban nem hajtható végre, például Modbus-lekérdezés csatlakoztatott műszer nélkül, nem történik semmi.</p>
 <h3>Cég dokumentumai és engedélyei</h3>
@@ -114,6 +115,17 @@
 
 
 <p>Egy műszerhez több mennyiség is megadható. A <strong>Mért mennyiségek és regiszterek</strong> részben mérési típusonként (például dózisteljesítmény és beütésszám) egy-egy regisztert és mértékegységet állíthatsz be; típusonként legfeljebb egy regiszter adható meg. A kézi lekérdezés, az átlagolás és az automatikus rögzítés a kiválasztott típus regiszterét olvassa.</p>
+<h3 id="camera-profiles">Kamerás profilok</h3>
+<p>Androidon és iPhone-on az app a kamerával bármely műszer kijelzőjéről le tudja olvasni az értéket, hálózati kapcsolat nélkül. A kamerás profil azt írja le, hogyan kell egy adott kijelzőt olvasni. A profilokat a főoldali Beállítások <strong>Kamerás profilok</strong> sorával, a műszerlista tetején lévő kamera ikonnal vagy leolvasás közben a profilválasztó melletti ⋮ menüből nyitod meg. Újat az <strong>Új profil</strong> gombbal veszel fel, vagy a ⋮ menü <strong>Mentés új profilként</strong> pontjával a már beállított leolvasásból. Az elmentett profil szerkeszthető, másolható és törölhető; a korábbi mérések megmaradnak.</p>
+<ul>
+<li><strong>Előnézet lap:</strong> a kép bármely pontjáról húzva mozgatod a sárga keretet, valamelyik sarkánál fogva vagy két ujjal méretezed. Ha a mértékegység máshol látszik, válaszd a <strong>Külön területen</strong> lehetőséget, és húzd rá a kék keretet. A kép alatt látod, mit ismer fel az app. A keret szorosan egyetlen számot fogjon közre.</li>
+<li><strong>Mennyiség és mértékegység:</strong> dózisteljesítmény, felületi szennyezettség, beütésszám, gáz vagy meteorológia. Alapból az app csak a számot olvassa le, a kijelzőn látszó betűket kihagyja. Az egység a <strong>Kamera beállítás</strong>nál az app beállított mértékegysége, profilnál az, amit megadsz, ezért egyezzen a műszer kijelzőjével. Ha a kijelzőn egyértelműen más egység látszik, az app nem veszi át az értéket. Kérheted azt is, hogy az egységet a kijelzőről olvassa.</li>
+<li><strong>Műszer:</strong> ha a profilt műszerhez kötöd, a pontok megkapják a műszert és a kalibrációs adatait.</li>
+<li><strong>Felismerés módja:</strong> szegmenses LCD- és LED-számokhoz a <strong>Hétszegmenses</strong>, egyébként az <strong>Általános szövegfelismerés</strong> való. Alapból a hétszegmenses van beállítva.</li>
+<li><strong>Tizedesjel a kijelzőn</strong> és <strong>Tizedesjegyek száma:</strong> ha tudod, állítsd be. Az elveszett tizedesjel ellen védenek, ami legalább tízszeres hibát okozna.</li>
+<li><strong>Szükséges egyező leolvasások:</strong> az app csak ennyi egymás utáni azonos leolvasás után fogadja el az értéket (alapból 3). Egységváltásnál kétszer ennyi kell.</li>
+<li><strong>Visszaállítás alapbeállításra:</strong> a kijelölt terület és a leolvasás beállításai visszaállnak, a profil neve, műszere, mennyisége és mértékegysége megmarad. Mentéskor lesz végleges.</li>
+</ul>
 <h2 id="m4">4. Sugárforrások</h2>
 <p>A források nyilvántartása a főképernyőről nyitható meg, a forrásokat egyszer kell felvenni, és szükség szerint a mérési pontokhoz rendelhetők. Egy forrás adatai:</p>
 <ul>
@@ -182,16 +194,21 @@
 <li><strong>Mérés típusa:</strong> dózisteljesítmény, felületi szennyezettség, beütésszám (cps), neutron beütésszám (cps), mintavétel, meteorológia, <strong>vegyi anyag</strong> vagy <strong>biológiai anyag</strong>. A meteorológiai, vegyi és biológiai pontoknál nincs mért érték, és nem jelenik meg a radioaktív források szakasz.</li>
 <li><strong>Helyszín neve, mért érték és mértékegység.</strong> Minden típushoz tartozik alapértelmezett mértékegység.</li>
 <li><strong>Távolság a forrástól</strong> és <strong>nuklid</strong>, amelyekből az app gyors aktivitásbecslést ad a mért értékből.</li>
-<li><strong>Műszer:</strong> válassz a listádból, vagy vegyél fel újat a plusz gombbal. Modbus-műszernél a <strong>Modbus lekérdezés</strong> gombbal közvetlenül beolvashatod az értéket.</li>
+<li><strong>Műszer:</strong> válassz a listádból, vagy vegyél fel újat a plusz gombbal. Modbus-műszernél a <strong>Modbus lekérdezés</strong> gombbal közvetlenül beolvashatod az értéket. Az értéket a kamerával a kijelzőről is leolvashatod, lásd lent.</li>
 <li><strong>Pozíció:</strong> szélesség és hosszúság, az <strong>Élő GPS</strong> gombbal a jelenlegi pozíció, a <strong>Térképen</strong> gombbal a térképen kijelölt pozíció vehető fel.</li>
 <li><strong>Ez a forrás pozíció (max. érték):</strong> a legnagyobb mérési értékű pont megjelölése.</li>
 <li><strong>Fizikai mintavétel történt itt:</strong> add meg a tároló azonosítóját, a mennyiséget és a mintavételi módszert.</li>
-<li><strong>Megjegyzés</strong> és <strong>fotó</strong>, amelyet a kamerával készítesz vagy a galériából választasz.</li>
+<li><strong>Megjegyzés</strong> és <strong>fotó</strong>, amelyet a kamerával készítesz vagy a galériából választasz. Ehhez az alsó sávban a <strong>Fotó</strong> gombot nyomd meg.</li>
 </ul>
 <p>Ha az érték eléri vagy meghaladja a típusához megadott küszöböt, az app megjeleníti a riasztást. A pontok minden későbbi módosítása bekerül a módosítási előzményekbe, így az eredeti érték visszakövethető marad.</p>
 <h3>Egységek, hiba és átlagolás</h3>
 <p>A mért érték mellett lista segítségével másik egység is választható, a szám automatikusan átváltódik. Az érték alatt a <strong>Hiba (±)</strong> mező a mérés bizonytalanságát tartalmazza ugyanabban az egységben. Kézzel megadott értéknél kézzel írd be. A jegyzőkönyv az értéket „érték ± hiba” alakban mutatja, a CSV külön oszlopot ad neki.</p>
 <p>Modbus műszernél egyszeri lekérdezés helyett nyomd meg az <strong>Átlagoló mérés</strong> gombot. Válaszd ki az időtartamot (10 mp – 5 perc), az app másodpercenként olvassa a műszert, és mutatja az eddigi átlagot a hibájával. A <strong>Kész</strong> gomb az eddig összegyűjtött mintákat fogadja el, a Mégse eldobja őket. Az érték az átlag, a hiba az átlag standard hibája (1σ, a szórás osztva √n-nel), a minták száma és az időtartam pedig a ponttal együtt mentődik, és a jegyzőkönyvben is szerepel. A hibához legalább 2 érvényes minta kell. A hiba statisztikai: nem tartalmazza a műszer kalibrációs bizonytalanságát, és túl kicsi, ha maga a műszer simítja a kijelzett értéket.</p>
+<h3 id="camera-reading">Kijelző leolvasása kamerával</h3>
+<p>A mérési pont alsó sávjában nyomd meg az <strong>OCR</strong> gombot (Android és iPhone). Válassz profilt, vagy profil nélkül a <strong>Kamera (általános)</strong> lehetőséget, és irányítsd a keretet a számra. Az első stabil értéknél a leolvasás megáll, a telefon rezeg egyet, és az érték megmarad, akkor is, ha elmozdítod a kamerát. Az <strong>Új leolvasás</strong> gomb újraindítja. Az átvételhez nyomd meg az <strong>Érték átvétele</strong> gombot; az érték bekerül az űrlapba, ahol még módosíthatod. A gomb szürke azoknál a mérési típusoknál, amelyeket kijelzőről nem lehet leolvasni.</p>
+<p>Ha pár másodpercig nem jön össze érték, megjelenik a <strong>Próbáld ezzel</strong> gomb: ez a hétszegmenses és az általános felismerés között vált. Ha beválik és átveszed az értéket, az app legközelebb ezzel indul. A gomb kiírja, mire vált, és a Kamera beállításban kikapcsolható. A kép alatti sorban mindig látod, melyik felismerés fut, és miről váltottál; rákoppintva bármikor válthatsz.</p>
+<p>Ha a leolvasás bizonytalan, az app kiírja az okát, és nem kínálja fel az értéket. Menj közelebb, kerüld a tükröződést, vagy a <strong>Javítás</strong> gombbal írd be vagy erősítsd meg az értéket. A nem egyértelmű karaktereket és a hiányzó tizedesjelet az app soha nem pótolja. A felismert szöveg és a megbízhatóság a ponttal együtt tárolódik, és a jegyzőkönyv meg a CSV megjegyzésében is szerepel.</p>
+<p><strong>A leolvasott értéket mindig ellenőrizd a műszer kijelzőjén</strong>, különösen sugárvédelmi és ABV-helyzetben.</p>
 <h3>Nuklid-azonosítás és árnyékolás</h3>
 <p>A <strong>Nuklid-azonosítás</strong> rész rögzíti, hogy a nuklid azonosított (listából vagy egyéb), ismeretlen, vagy feltételezhetően több forrás keveréke. A mért értékből számolt aktivitásbecslés csak akkor jelenik meg, ha pontosan egy nuklid azonosított, és meg van adva a forrástól mért távolság. Az <strong>Aktivitás (árnyékolás nélkül)</strong> értéket mutatja.</p>
 <p>Ha a forrás árnyékolás mögött van, nyomd meg a <strong>Réteg hozzáadása</strong> gombot, és válaszd ki az anyagot (ólom, acél, beton, wolfram, alumínium vagy víz) és a vastagságot. Több réteg is felvehető. Az app ekkor az <strong>Árnyékolt forrás becsült aktivitását</strong> is megbecsüli. A becslés tájékoztató félértékréteg-értékekkel dolgozik, a szórt sugárzást nem veszi figyelembe, ezért inkább felülbecsli az aktivitást.</p>
@@ -232,7 +249,7 @@
 <h2 id="m12">12. Eszközök</h2>
 <p>A felmérés pontlistájának alsó sávjában a <strong>Térkép</strong>, az <strong>Auto mérés</strong> (automatikus mérés), a <strong>Személyek</strong> és a <strong>Jegyzőkönyv</strong> érhető el. A többi eszköz a felmérés menüjében (három pont) található.</p>
 <ul>
-<li><strong>Automatikus mérés:</strong> egy vagy több Modbus/TCP műszerről időközönként (legalább 1 másodperc) vagy távolságközönként (legalább 1 méter) rögzít pontokat. Az alsó sávban van az <strong>Indítás</strong> és a <strong>Leállítás</strong>, a teljes képernyős <strong>Műszer</strong> mód, a <strong>Kijelzők</strong> és a <strong>Műszerek</strong>. Mutatja a rögzített pontok számát, az utolsó értéket és a sikertelen leolvasásokat. Az app megjegyzi az utoljára indított mérés beállításait (mód, időköz vagy távolság, átlagolás, kijelölt csatornák), és legközelebb ezekkel nyílik meg. Idő alapú mérésnél kérhető átlagolt mentés, lásd lent. A naplózás csak addig működik, amíg ez a képernyő nyitva van. Ha a telefon zárolódik vagy másik appra váltasz, szünetel, és újra kell indítanod.</li>
+<li><strong>Automatikus mérés:</strong> egy vagy több Modbus/TCP műszerről időközönként (legalább 1 másodperc) vagy távolságközönként (legalább 1 méter) rögzít pontokat. Az érték a kamerából is jöhet, lásd lent. Az alsó sávban van az <strong>Indítás</strong> és a <strong>Leállítás</strong>, a teljes képernyős <strong>Műszer</strong> mód, a <strong>Kijelzők</strong> és a <strong>Műszerek</strong>. Mutatja a rögzített pontok számát, az utolsó értéket és a sikertelen leolvasásokat. Az app megjegyzi az utoljára indított mérés beállításait (mód, időköz vagy távolság, átlagolás, kijelölt csatornák), és legközelebb ezekkel nyílik meg. Idő alapú mérésnél kérhető átlagolt mentés, lásd lent. A naplózás csak addig működik, amíg ez a képernyő nyitva van. Ha a telefon zárolódik vagy másik appra váltasz, szünetel, és újra kell indítanod.</li>
 <li><strong>Távolságmérés:</strong> távolság és irány a jelenlegi pozíciódtól vagy egy választott kiindulási ponttól egy célpontig. Az <strong>Élő követés</strong> bekapcsolásakor az értékek menet közben frissülnek, a nyíl irányába haladva.</li>
 <li><strong>Izotóp kalkulátor:</strong> aktivitásból (MBq) dózisteljesítményt (µSv/h) számol adott távolságra, vagy a mért dózisteljesítményből aktivitást. Beépített nuklidok: Co-60, Cs-137, Ir-192, Ra-226, I-131, Na-22 és Am-241.</li>
 <li><strong>Bomlás-számító:</strong> adott idő utáni aktivitást, vagy a célaktivitás eléréséhez szükséges időt számol egy nuklid felezési idejéből (a listából, vagy kézzel megadott felezési idővel). Két módja van: az aktivitás t idő után, és az idő a célaktivitásig. Távolság megadásakor a dózisteljesítményt is mutatja abban a távolságban. A számítás tiszta exponenciális bomlás: a leánynuklidokat és a többi sugárzást nem veszi figyelembe.</li>
@@ -256,6 +273,9 @@
 </ul>
 <p>A pontba az átlag, a bizonytalanság (1σ, a hiba mezőben), a leolvasások száma és az átlagolás ideje kerül. A pozíció az átlagolás kezdetéé. A bizonytalanság a GUM (JCGM 100) szerinti A típusú értékelés: a leolvasások szórása osztva a minták számának négyzetgyökével. A dózisteljesítmény-mérők a kijelzett értéket simítják, ezért az egymás utáni leolvasások nem függetlenek. Az app a szomszédos leolvasások korrelációjából becsült egyenértékű mintaszámmal számol, így a bizonytalanság nem lesz a valósnál kisebb. Ha a műszer hosszabb ideig ugyanazt az értéket adja, bizonytalanság nem számolható. A kalibráció bizonytalansága nincs benne.</p>
 <p>Átlagolás közben a képernyő figyelmeztet, hogy ne mozogj, és mutatja az eltelt időt, a leolvasások számát és az aktuális bizonytalanságot. Ha a pozíció a GPS pontatlanságánál jobban, legalább 10 méterrel elmozdul, az bekerül az eseménylistába és a pont megjegyzésébe. Leállításkor a félbehagyott ablak átlaga is mentésre kerül, ha legalább 5 leolvasás van benne. A riasztás, a rezgés és a külső kijelzők átlagolás közben is minden leolvasással frissülnek. Távolság alapú mérésnél nincs átlagolás.</p>
+<h3 id="camera-logging">Rögzítés kijelzőről, kamerával</h3>
+<p>Az automatikus mérésnél a kamera a csatornák között jelenik meg, <strong>Kamera (általános)</strong> néven és az elmentett profiljaiddal. Egyszerre egy kamerás csatorna futhat, akár Modbus-műszerekkel együtt. Mérés közben látod az élő képet és az állapotot, és használhatod a <strong>Szünet</strong>, a <strong>Terület igazítása</strong> és a <strong>Javítás</strong> gombot. Az átlagolás, a dózis, a riasztás és a kijelzők ugyanúgy működnek, mint Modbus-műszernél.</p>
+<p>A profil dönti el, mikor készül pont: <strong>Időközönként</strong>, <strong>Változáskor</strong> vagy <strong>Időközönként és változáskor</strong>, megadható legkisebb jelentős változással. Az átlagolt mentés és a távolság szerinti rögzítés a saját ütemét követi. Ha nincs friss, stabil leolvasás, nem készül pont, és sikertelen olvasásnak számít. A telefont rögzítsd stabilan; a kamera csak addig működik, amíg az app előtérben van.</p>
 <h3 id="external-displays">Külső kijelzők</h3>
 <p>Az automatikus mérés megjelenített csatornájának értéke kiküldhető a TimerSidekick és a MatchSidekick LED-kijelzőire, vagy egy másik telefonra, amelyen a RadRecon kijelzőként fut. Megnyitás: a Beállításokban a <strong>Külső kijelzők</strong>, vagy az automatikus mérés alsó sávjában a <strong>Kijelzők</strong>. A Külső kijelzők alsó sávjában van a <strong>Keresés</strong>, az <strong>IP-cím</strong> megadása, a <strong>Telefon kijelző</strong> és a <strong>Kijelzés</strong>.</p>
 <ul>
@@ -291,6 +311,7 @@
 <li><strong>Nem jönnek lejárati értesítések:</strong> kapcsold be őket a beállításokban, és engedélyezd a RadRecon értesítéseit a telefon beállításaiban.</li>
 <li><strong>Rossz GPS-pontosság:</strong> használd állva a pont képernyő <strong>Átlagolt GPS</strong> gombját, lásd a 9. fejezetet.</li>
 <li><strong>A kijelző nem mutatja az értéket vagy nem reagál:</strong> a telefon és a kijelző ugyanazon a wifin legyen. Jelszóval védett kijelzőt oldj fel a jelszavával. Ha ugyanezen a telefonon fut a TimerSidekick vagy a MatchSidekick, zárd be, mert ugyanazt a hálózati portot használják. A LED-kijelzőn 1.1.20-as vagy újabb firmware kell.</li>
+<li><strong>A kamerás leolvasás nem lesz stabil:</strong> tartsd mozdulatlanul a telefont, menj közelebb, és kerüld a tükröződést. Ha a szám gyorsabban változik, mint ahogy a szükséges egyező leolvasások összegyűlnek, a profilban növeld a felismerés gyakoriságát, vagy csökkentsd az egyező leolvasások számát. Ha az egységet mindig rosszul olvassa, a profilban rendeld a felismert szöveget a helyes egységhez.</li>
 </ul>
 <p>Ha a probléma megmarad, írj a <a href="mailto:info@radrecon.hu">info@radrecon.hu</a> címre.</p>
 

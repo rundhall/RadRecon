@@ -161,6 +161,7 @@ class _GradientSearchScreenState extends State<GradientSearchScreen> {
           children: [
             DropdownButtonFormField<MeasurementType>(
               initialValue: _type,
+              isExpanded: true,
               decoration: InputDecoration(labelText: loc.measurementTypeLabel),
               items: MeasurementType.values
                   .where((t) => t.hasValue)

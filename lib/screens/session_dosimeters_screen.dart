@@ -231,6 +231,17 @@ class _DosimeterEditDialogState extends State<_DosimeterEditDialog> {
             children: [
               DropdownButtonFormField<DosimeterKind>(
                 initialValue: _kind,
+                // A hosszú típusnév ne lógjon ki: a mezőben rövidül, a
+                // lenyíló listában teljes.
+                isExpanded: true,
+                selectedItemBuilder: (context) => [
+                  for (final k in DosimeterKind.values)
+                    Text(
+                      dosimeterKindLabel(loc, k),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                ],
                 decoration: InputDecoration(
                   labelText: loc.dosimeterTypeLabel,
                   isDense: true,
@@ -258,6 +269,7 @@ class _DosimeterEditDialogState extends State<_DosimeterEditDialog> {
               const SizedBox(height: 12),
               DropdownButtonFormField<int?>(
                 initialValue: _personId,
+                isExpanded: true,
                 decoration: InputDecoration(
                   labelText: loc.dosimeterPersonLabel,
                   isDense: true,
@@ -270,7 +282,11 @@ class _DosimeterEditDialogState extends State<_DosimeterEditDialog> {
                   for (final a in widget.persons)
                     DropdownMenuItem<int?>(
                       value: a.person.id,
-                      child: Text(a.person.name),
+                      child: Text(
+                        a.person.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                 ],
                 onChanged: (v) => setState(() => _personId = v),

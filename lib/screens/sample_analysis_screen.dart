@@ -299,6 +299,7 @@ class _AnalysisFormDialogState extends State<_AnalysisFormDialog> {
             children: [
               DropdownButtonFormField<SampleAnalysisMethod>(
                 initialValue: _method,
+                isExpanded: true,
                 decoration: InputDecoration(labelText: loc.analysisMethodLabel),
                 items: [
                   for (final m in SampleAnalysisMethod.values)
@@ -335,6 +336,7 @@ class _AnalysisFormDialogState extends State<_AnalysisFormDialog> {
                 ),
                 DropdownButtonFormField<PcrOutcome>(
                   initialValue: _pcrOutcome,
+                  isExpanded: true,
                   decoration: InputDecoration(labelText: loc.pcrOutcomeLabel),
                   items: [
                     for (final o in PcrOutcome.values)

@@ -282,6 +282,7 @@ class _DistanceToolScreenState extends State<DistanceToolScreen> {
           else
             DropdownButtonFormField<MeasurementPoint>(
               initialValue: _from,
+              isExpanded: true,
               decoration: InputDecoration(labelText: loc.startPointLabel),
               items: _points
                   .map((p) => DropdownMenuItem(value: p, child: Text(_pointLabel(p))))
@@ -291,6 +292,7 @@ class _DistanceToolScreenState extends State<DistanceToolScreen> {
           const SizedBox(height: 16),
           DropdownButtonFormField<MeasurementPoint>(
             initialValue: _to,
+            isExpanded: true,
             decoration: InputDecoration(labelText: loc.targetPointLabel),
             items: _points
                 .map((p) => DropdownMenuItem(value: p, child: Text(_pointLabel(p))))

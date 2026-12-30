@@ -6,28 +6,10 @@ import 'package:modbus_client_tcp/modbus_client_tcp.dart';
 import '../l10n/app_localizations.dart';
 import '../models/instrument.dart';
 import '../models/modbus_reading.dart';
+import 'measurement_input.dart';
 
-/// Egyszeri Modbus/TCP kiolvasás eredménye.
-class ModbusReadResult {
-  final bool success;
-  final double? value;
-  final double? latitude;
-  final double? longitude;
-  final String? errorMessage;
-
-  const ModbusReadResult.ok(double this.value, {this.latitude, this.longitude})
-      : success = true,
-        errorMessage = null;
-
-  const ModbusReadResult.error(String message)
-      : success = false,
-        value = null,
-        latitude = null,
-        longitude = null,
-        errorMessage = message;
-
-  bool get hasGps => latitude != null && longitude != null;
-}
+/// Egyszeri Modbus/TCP kiolvasás eredménye: a közös mérési eredmény.
+typedef ModbusReadResult = MeasurementReadResult;
 
 ModbusFloatRegister _floatRegister(int address) => ModbusFloatRegister(
       name: 'value',
@@ -239,7 +221,7 @@ class _SharedModbusLink {
   }
 }
 
-class ModbusLiveSession {
+class ModbusLiveSession implements MeasurementInputSession {
   final _SharedModbusLink _link;
   final ModbusFloatRegister _register;
   final Instrument _instrument;
@@ -285,6 +267,7 @@ class ModbusLiveSession {
   /// többi olvasást), és egy olvasás legfeljebb néhány másodpercig tarthat,
   /// hogy a sor soha ne álljon meg.
   /// [withGps] false: csak az érték, a GPS-regisztereket nem olvassa.
+  @override
   Future<ModbusReadResult> read({bool withGps = true}) {
     return _link.run(() async {
       final gps = withGps && _instrument.isModbusGpsEnabled;
@@ -308,6 +291,10 @@ class ModbusLiveSession {
     });
   }
 
+  @override
+  bool get isPaused => false;
+
+  @override
   Future<void> close() async {
     if (_closed) return;
     _closed = true;

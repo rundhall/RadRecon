@@ -120,7 +120,16 @@ class _IsotopeCalculatorScreenState extends State<IsotopeCalculatorScreen> {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: AppBar(title: Text(loc.isotopeCalculatorTitle)),
+      appBar: AppBar(
+        title: Text(loc.isotopeCalculatorTitle),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.calculate),
+            tooltip: loc.calculateButton,
+            onPressed: _calculate,
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -137,6 +146,7 @@ class _IsotopeCalculatorScreenState extends State<IsotopeCalculatorScreen> {
           const SizedBox(height: 16),
           DropdownButtonFormField<Isotope>(
             initialValue: _isotope,
+            isExpanded: true,
             decoration: InputDecoration(labelText: loc.isotopeLabel),
             items: kKnownIsotopes
                 .map((i) => DropdownMenuItem(

@@ -11,7 +11,9 @@ import '../models/instrument.dart';
 import '../models/instrument_calibration.dart';
 import '../services/registry_csv_service.dart';
 import 'instrument_entry_screen.dart';
+import '../services/ocr/ocr_camera_session.dart';
 import 'modbus_helper_screen.dart';
+import 'ocr_profile_list_screen.dart';
 
 /// A terepre vitt műszerek listája — innen adhatók hozzá, szerkeszthetők
 /// vagy törölhetők, és ez a lista tölti fel a rögzítő képernyő
@@ -164,6 +166,16 @@ class _InstrumentListScreenState extends State<InstrumentListScreen> {
       appBar: AppBar(
         title: Text(loc.instrumentsTooltip),
         actions: [
+          if (isOcrSupported)
+            IconButton(
+              icon: const Icon(Icons.photo_camera_outlined),
+              tooltip: loc.ocrProfiles,
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const OcrProfileListScreen(),
+                ),
+              ),
+            ),
           PopupMenuButton<String>(
             enabled: !_isTransferring,
             onSelected: (action) => action == 'import' ? _importCsv() : _exportCsv(),

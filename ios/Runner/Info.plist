@@ -44,7 +44,7 @@
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>RadRecon uses the camera to photograph measurement sites.</string>
+	<string>RadRecon uses the camera to photograph measurement sites and to read values from instrument displays. Display images are processed on the device and are not stored.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>RadRecon lets you attach photos from your library to measurement points.</string>
 

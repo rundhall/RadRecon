@@ -34,7 +34,10 @@ import 'company_switch_screen.dart';
 import 'contributors_screen.dart';
 import '../services/auto_log_chart_controller.dart';
 import '../services/background_mode.dart';
+import '../services/ocr/ocr_camera_session.dart' show isOcrSupported;
 import 'external_display_screen.dart';
+import 'ocr_profile_list_screen.dart';
+import 'ocr_settings_screen.dart';
 
 /// Típusonkénti riasztási küszöbértékek beállítása. Ha egy mérési pont
 /// rögzítésekor a mért érték eléri/túllépi a küszöböt, az app figyelmeztet.
@@ -326,6 +329,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
           MaterialPageRoute<void>(builder: (_) => const ExternalDisplayScreen()),
         ),
       ),
+      if (isOcrSupported)
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.photo_camera_outlined),
+          title: Text(loc.ocrSettingsTitle),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const OcrSettingsScreen()),
+          ),
+        ),
+      if (isOcrSupported)
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.list_alt),
+          title: Text(loc.ocrProfiles),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+                builder: (_) => const OcrProfileListScreen()),
+          ),
+        ),
       tile(_SettingsCategory.background, Icons.flip_to_back, loc.bgSectionTitle),
       tile(_SettingsCategory.expiry, Icons.event_outlined, loc.expiryNotificationsSectionTitle),
       tile(_SettingsCategory.data, Icons.storage, loc.dataManagementSectionTitle),
@@ -908,6 +932,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     const SizedBox(height: 8),
                     DropdownButtonFormField<ExpiryLeadTime>(
                       initialValue: _expiryLead,
+                      isExpanded: true,
                       decoration:
                           InputDecoration(labelText: loc.expiryLeadTimeLabel),
                       items: [

@@ -15,6 +15,22 @@ const kTemperatureCanonicalUnit = '°C';
 const kPressureCanonicalUnit = 'hPa';
 const kWindCanonicalUnit = 'm/s';
 
+/// Felületi szennyezettség átváltása; ismeretlen egységnél null.
+double? convertSurfaceUnit(String from, String to, double value) {
+  UnitDef? find(String symbol) {
+    for (final u in UnitCatalog.unitsOf(UnitCategory.surfaceContamination)) {
+      if (u.symbol == symbol) return u;
+    }
+    return null;
+  }
+
+  final a = find(from);
+  final b = find(to);
+  return a == null || b == null
+      ? null
+      : UnitCatalog.convert(from: a, to: b, value: value);
+}
+
 /// Beállítható megjelenítési egységek (dózis, felületi szennyezettség,
 /// hőmérséklet, nyomás, szél). Ugyanaz a minta, mint a többi egységvezérlő.
 class DisplayUnits {
